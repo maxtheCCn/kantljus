@@ -441,6 +441,7 @@ a.ck-tile:hover{border-color:var(--glod)}
 .prt{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-height:60vh;overflow:auto}
 .nv-live .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff4a1c;animation:ping 1.6s infinite}
 .nv-live:hover{color:#ff9a66}
+.nv-live .livepaus{font:600 9.5px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:1px 6px}
 .ck-sec .cbtn.sec{min-height:50px;font-size:15px;color:var(--ink);background:var(--bg)}
 .ck-sec .cbtn.sec svg{width:18px;height:18px;color:var(--kall)}
 .ck-sec .cbtn.sec:hover{border-color:var(--kall)}
@@ -1367,7 +1368,7 @@ button.jb:hover{background:rgb(255 255 255/.04)}
     <div class="brand"><svg viewBox="13 14 372 88" aria-label="Kantljus" class="wm"><use class="b" href="#wm"/><use class="f2" href="#wm"/></svg><span class="tag">ADMIN</span></div>
     <nav class="nav" aria-label="Admin">
       <button class="nv" data-view="oversikt"><svg class="i"><use href="#i-home"/></svg>Översikt</button>
-      <button class="nv nv-live" data-livenav><svg class="i"><use href="#i-live"/></svg>Live<span class="n"><i class="livedot"></i></span></button>
+      <button class="nv nv-live paus" data-livenav><svg class="i"><use href="#i-live"/></svg>Live<span class="n"><em class="livepaus">Paus</em></span></button>
       <button class="nv" data-view="telefon"><svg class="i"><use href="#i-phone"/></svg>Telefon<span class="n" id="nTel"></span></button>
       <button class="nv" data-view="karta"><svg class="i"><use href="#i-map"/></svg>Karta</button>
       <button class="nv" data-view="ringlista"><svg class="i"><use href="#i-list"/></svg>Företag<span class="n" id="nRing"></span></button>
@@ -3429,7 +3430,20 @@ function liveHandelser() {
 const evHtml = (e, ny) => `<div class="lv-ev${ny ? ' new' : ''}" style="--c:${EV[e.typ].c}" data-tid="${e.tid}">
   <span class="ic"><svg class="i"><use href="#${EV[e.typ].ic}"/></svg>${e.avRa ? `<span class="av">${esc(ini(e.avRa))}</span>` : ''}</span><span class="tx">${EV[e.typ].t(e)}</span><span class="tm">${nar(e.tid)}</span></div>`;
 
+// Live är tillfälligt pausad: den hämtar om alla företag var 3:e sekund, vilket kan äta upp
+// databasens dagliga gratiskvot. Sätt till false när Live bara hämtar det som ändrats.
+const LIVE_PAUS = true;
 function oppnaLive() {
+  if (LIVE_PAUS) {
+    if (location.hash === '#live') history.replaceState(null, '', '#' + (S.view || 'oversikt'));
+    modal(`<div style="display:grid;gap:14px;text-align:center;justify-items:center;padding:8px 4px">
+      <span style="display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgb(255 90 31/.12);color:#ff9a62"><svg class="i" style="width:26px;height:26px"><use href="#i-live"/></svg></span>
+      <h2 style="margin:0">Live är tillfälligt stängd</h2>
+      <p style="margin:0;max-width:40ch;color:var(--mute)">Vi bygger om Live så att den blir snabbare och drar mindre data. Den är tillbaka snart. Allt annat i admin fungerar som vanligt.</p>
+      <button class="btn pri" id="livePausOk">Okej</button></div>`);
+    $('#livePausOk').onclick = stangModal;
+    return;
+  }
   LV.pa = true; LV.forst = true; LV.sett = new Set(); LV.ko = []; LV.sist = {}; LV.tkNyckel = '';
   $('#live').hidden = false; document.body.style.overflow = 'hidden'; LV.orbitStart = performance.now(); $('#lvOrbit').dataset.k = '-';
   $('#lvFeed').innerHTML = ''; $('#lvKpis').innerHTML = ''; $('#lvLead').innerHTML = '';
