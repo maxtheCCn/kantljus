@@ -1078,6 +1078,71 @@ button.jb:hover{background:rgb(255 255 255/.04)}
 .fade{animation:fade .35s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
+
+/* ================= ENHETLIG DESIGN · Översikt-känslan på varje flik ================= */
+:root{--r:20px}
+.main{background:radial-gradient(1100px 420px at 72% -14%,rgb(255 90 31/.07),transparent 70%) no-repeat,radial-gradient(800px 360px at 0% 110%,rgb(158 230 247/.025),transparent 70%) no-repeat}
+/* glödkort: kantljuset följer musen, utan pseudo-element (så befintliga ::before/::after får vara kvar) */
+:is(.card,.kpi,.cc,.vk,.exk,.skc,.kstat,.table,.rl,.prc,.mn-steg,.notice,.howto li,.mal-hero,.log,.box,.mbox,.exupp>div,.ov-kort,.telflik,.ck-tile,.ck-acc,.ct){
+  --kb:var(--s1);--kl:var(--line);
+  border-color:transparent!important;
+  background:
+    radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgb(255 120 50/.07),transparent 45%) padding-box,
+    linear-gradient(180deg,rgb(255 255 255/.028),transparent 42%) padding-box,
+    var(--kx,linear-gradient(transparent,transparent)) padding-box,
+    linear-gradient(var(--kb),var(--kb)) padding-box,
+    radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),rgb(255 170 90/.95),rgb(255 90 31/.4) 35%,transparent 65%) border-box,
+    linear-gradient(var(--kl),var(--kl)) border-box;
+}
+:is(.cc,.exk,.prc,.mn-steg,.kstat):hover{--kl:var(--line2)}
+.notice,.mbox{--kl:var(--line2)}
+.log{--kb:var(--bg);--kl:var(--line2)}
+:is(.ck-tile,.ck-acc,.ct){--kb:var(--bg);border-radius:14px}
+.ct.call{--kl:rgb(255 90 31/.35);--kx:linear-gradient(135deg,rgb(255 90 31/.14),transparent 70%)}
+.ck-tile:hover{--kl:var(--line2)}
+:is(.lv-card,.lv-k){border-color:transparent!important;background:radial-gradient(460px circle at var(--mx,-999px) var(--my,-999px),rgb(255 120 50/.08),transparent 45%) padding-box,var(--lvb) padding-box,radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),rgb(255 170 90/.9),rgb(255 90 31/.35) 35%,transparent 65%) border-box,linear-gradient(rgb(255 255 255/.08),rgb(255 255 255/.08)) border-box}
+.lv-card{--lvb:linear-gradient(rgb(14 14 17/.7),rgb(14 14 17/.7))}
+.lv-k{--lvb:linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.012))}
+.box{--kb:rgb(255 255 255/.012)}
+.exupp>div{border-radius:14px}
+.vk{--kx:linear-gradient(160deg,rgb(255 255 255/.035),transparent 60%)}
+.mal-hero{--kl:rgb(255 122 44/.35);--kx:radial-gradient(700px 260px at 0 0,rgb(255 122 44/.16),transparent 70%)}
+.prc.open{--kl:rgb(255 90 31/.45)}
+.kpi .l,.card>header h2{letter-spacing:.01em}
+.card h2{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.card>header{margin-bottom:12px}
+.kpi .v{text-shadow:0 0 40px rgb(255 120 50/.12)}
+.kpi.hot .v{background:linear-gradient(180deg,#fff,#ffd2b0);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* sidhuvud = liten himmel med horisont, samma som Översikt */
+.ringtop.vy-hero{padding:28px 30px 26px;min-height:150px;align-items:flex-end;border-color:rgb(255 255 255/.09);border-radius:22px}
+.vy-hero h2{font:600 clamp(28px,3.2vw,38px)/1.02 var(--sans);letter-spacing:-.04em}
+.vy-hero p{max-width:60ch;color:rgb(243 240 232/.72)}
+.vy-hero .ov-sky .sol{opacity:.65}
+.vy-hero .btn:not(.pri){background:rgb(12 12 13/.45);backdrop-filter:blur(8px)}
+.vy-hero .ov-sky .horisont{opacity:.85}
+/* reglage och chips med samma orange markering som flikarna */
+.chip[aria-pressed="true"]{color:var(--ink);background:rgb(255 90 31/.13);border-color:rgb(255 90 31/.45)}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:rgb(255 90 31/.16);color:var(--ink);box-shadow:inset 0 0 0 1px rgb(255 90 31/.5)}
+.in:focus{border-color:rgb(255 140 70/.75);box-shadow:0 0 0 3px rgb(255 90 31/.14),0 0 22px -6px rgb(255 90 31/.5)}
+.nv[aria-current="page"]{background:linear-gradient(90deg,rgb(255 90 31/.14),rgb(255 90 31/.02) 70%),var(--s2);box-shadow:inset 2px 0 0 var(--glod),-8px 0 18px -8px rgb(255 90 31/.9)}
+.nv[aria-current="page"] svg.i{color:#ff9a62;filter:drop-shadow(0 0 6px rgb(255 90 31/.6))}
+.rr:hover,.tr2:hover{background:linear-gradient(90deg,rgb(255 90 31/.06),transparent 60%)}
+.day{display:flex;align-items:center;gap:10px}
+.day::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+/* lådan och fönster */
+.drawer{background:radial-gradient(520px 220px at 100% 0,rgb(255 90 31/.09),transparent 70%) no-repeat,var(--s1)}
+.drawer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgb(255 122 44/.7) 30%,rgb(255 192 97/.5) 50%,rgb(255 122 44/.7) 70%,transparent);box-shadow:0 0 18px 1px rgb(255 90 31/.35);pointer-events:none}
+.dh h2{font-size:26px;letter-spacing:-.035em}
+.mbox{border-radius:22px;--kx:radial-gradient(500px 200px at 100% 0,rgb(255 90 31/.08),transparent 70%)}
+.modal{background:rgb(0 0 0/.62);backdrop-filter:blur(6px) saturate(1.2)}
+/* inflygning när man byter flik */
+.vy-start :is(.card,.kpi,.cc,.vk,.exk,.skc,.kstat,.table,.rl,.prc,.mn-steg,.notice,.howto li,.mal-hero,.ringtop,.tools,.chips,.kpis+*,.big){animation:ovIn .65s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 50ms)}
+.vy-start :is(.card,.kpi,.cc,.vk,.exk,.skc,.kstat,.table,.rl,.prc,.mn-steg,.mal-hero) :is(.card,.kpi,.cc,.vk,.exk,.skc,.kstat,.table,.rl,.prc,.mn-steg,.big){animation:none}
+.vy-start :is(.rr,.tr2,.post,.feed>*){animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--j,0) * 28ms + 120ms)}
+@media (prefers-reduced-motion:reduce){.vy-start *{animation:none!important}}
+@media (max-width:820px){.ringtop.vy-hero{padding:22px 18px 20px;min-height:120px}.vy-hero h2{font-size:28px}}
+
 /* ---------- mobil ---------- */
 @media (max-width:1080px){
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1658,13 +1723,52 @@ function render(anim = true) {
   const v = $('#view');
   const telFlikar = iTelefon(S.view) ? `<div class="telflik" role="tablist" aria-label="Telefon">${TELEFON.map(([k, t]) => `<button role="tab" data-telflik="${k}" aria-selected="${S.view === k}">${t}${tal[k] ? `<span class="mono">${tal[k]}</span>` : ''}</button>`).join('')}</div>` : '';
   v.innerHTML = telFlikar + ({ oversikt: vyOversikt, ring: vyRing, tillbaka: vyTillbaka, karta: vyKarta, manus: vyManus, ringlista: vyRinglista, samtal: vySamtal, kunder: vyKunder, exempel: vyExempel, ekonomi: vyEkonomi, promptar: vyPromptar, skills: vySkills, valv: vyValv, mal: vyMal })[S.view]();
-  if (anim) v.classList.remove('fade'), void v.offsetWidth, v.classList.add('fade');
+  const nyVy = S.view !== OV.forra;
+  vyHimmel(v);
+  glodInit();
+  if (anim && nyVy && S.view !== 'oversikt') vyFlyg(v);
+  else if (anim && !v.classList.contains('vy-start')) v.classList.remove('fade'), void v.offsetWidth, v.classList.add('fade');
   $$('[data-telflik]', v).forEach((b) => b.onclick = () => ga(b.dataset.telflik));
   koppla(v);
   OV.forra = S.view;
 }
 
-/* ================= ÖVERSIKT ================= */
+
+/* ================= ENHETLIG DESIGN ================= */
+const GLOD = '.ov-k,.card,.kpi,.cc,.vk,.exk,.skc,.kstat,.table,.rl,.prc,.mn-steg,.notice,.howto li,.mal-hero,.log,.box,.mbox,.exupp>div,.ov-kort,.telflik,.ck-tile,.ck-acc,.ct,.lv-card,.lv-k';
+const FLYG = '.card,.kpi,.cc,.vk,.exk,.skc,.kstat,.table,.rl,.prc,.mn-steg,.notice,.howto li,.mal-hero,.ringtop,.tools,.chips,.big';
+function glodInit() {
+  if (OV.glod) return;
+  OV.glod = true;
+  let raf = 0, ex = 0, ey = 0;
+  const rita = () => {
+    raf = 0;
+    const H = innerHeight;
+    for (const k of document.querySelectorAll(GLOD)) {
+      const r = k.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > H || !r.width) continue;
+      k.style.setProperty('--mx', `${ex - r.left}px`); k.style.setProperty('--my', `${ey - r.top}px`);
+    }
+  };
+  document.addEventListener('pointermove', (e) => { ex = e.clientX; ey = e.clientY; if (!raf) raf = requestAnimationFrame(rita); }, { passive: true });
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(rita); }, { passive: true, capture: true });
+}
+function vyHimmel(rot) {
+  const h = himmel();
+  for (const t of rot.querySelectorAll('.ringtop')) {
+    if (t.closest('.drawer,.modal')) continue;
+    t.classList.add('ov-k', 'vy-hero'); t.classList.remove(...[...t.classList].filter((c) => c.startsWith('himmel-'))); t.classList.add(`himmel-${h}`);
+    if (!t.querySelector(':scope>.ov-sky')) t.insertAdjacentHTML('afterbegin', '<div class="ov-sky" aria-hidden="true"><i class="sol"></i><i class="stj"></i><i class="horisont"></i></div>');
+  }
+}
+function vyFlyg(v) {
+  const top = [...v.querySelectorAll(FLYG)].filter((el) => !el.parentElement.closest(FLYG) && !el.closest('.telflik'));
+  top.forEach((el, i) => el.style.setProperty('--i', Math.min(i, 12)));
+  [...v.querySelectorAll('.rr,.tr2,.post,.feed>*')].slice(0, 16).forEach((el, j) => el.style.setProperty('--j', j));
+  v.classList.remove('fade', 'vy-start'); void v.offsetWidth; v.classList.add('vy-start');
+  clearTimeout(OV.vt); OV.vt = setTimeout(() => v.classList.remove('vy-start'), 1800);
+}
+
 /* ================= ÖVERSIKT ================= */
 // Bento-layout: himmel som följer klockan, din dag, ringar, Stockholm i mörker, åtgärder, siffror, projekt, flöde och era sajter.
 const OV = { forra: '', karta: null, kartaEl: null, lager: null, mark: new Map(), port: null, portNyckel: '' };
@@ -1848,19 +1952,7 @@ function vyOversikt() {
 }
 function ovMontera(v) {
   const forst = OV.forra !== 'oversikt';
-  // Kantljus-glöd som följer musen
-  if (!OV.glod) {
-    OV.glod = true;
-    let raf = 0, ex = 0, ey = 0;
-    document.addEventListener('pointermove', (e) => {
-      ex = e.clientX; ey = e.clientY;
-      if (raf || S.view !== 'oversikt') return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        for (const k of $$('.ov-k')) { const r = k.getBoundingClientRect(); k.style.setProperty('--mx', `${ex - r.left}px`); k.style.setProperty('--my', `${ey - r.top}px`); }
-      });
-    }, { passive: true });
-  }
+  glodInit();
   $$('[data-ov="ny"]', v).forEach((b) => b.onclick = () => laggTillKund());
   const kt = $('.ov-karta', v);
   if (kt) kt.onkeydown = (e) => { if (e.key === 'Enter') ga('karta'); };
@@ -1965,6 +2057,7 @@ function vyRinglista() {
   const cnt = (k) => S.data.filter((f) => f.status === k).length;
   const chip = (k, t, c) => `<button class="chip" data-st="${k}" aria-pressed="${S.f.st === k}">${c ? `<i style="--c:${c}"></i>` : ''}${t}<span class="mono">${k === 'alla' ? S.data.length : k === 'aktiva' ? S.data.filter((f) => f.status !== 'kund' && f.status !== 'nej').length : cnt(k)}</span></button>`;
   return `
+  <div class="ringtop"><div><h2>Företag</h2><p>Alla företag ni har ringt eller ska ringa. Sök, filtrera och tryck på ett för att logga ett samtal.</p></div></div>
   <div class="tools">
     <label class="search"><span class="sr">Sök</span><svg class="i"><use href="#i-search"/></svg><input class="in" id="q" placeholder="Sök företag, nummer eller vad de sa…" value="${esc(S.f.q)}"><kbd>/</kbd></label>
     <select class="in" id="ans" aria-label="Ansvarig"><option value="alla">Alla i teamet</option>${TEAM.map((p) => `<option value="${p.n}" ${S.f.ans === p.n ? 'selected' : ''}>${p.n}</option>`).join('')}</select>
@@ -1999,6 +2092,7 @@ function vySamtal() {
     if (g && g.d === d) g.l.push(s); else grupper.push({ d, l: [s] });
   }
   return `
+  <div class="ringtop"><div><h2>Samtal</h2><p>Alla samtal teamet har loggat, nyast först.</p></div></div>
   <div class="chips"><button class="chip" data-lp="alla" aria-pressed="${S.logPerson === 'alla'}">Alla</button>${TEAM.map((p) => `<button class="chip" data-lp="${p.n}" aria-pressed="${S.logPerson === p.n}">${p.n}<span class="mono">${allaSamtal().filter((s) => s.av === p.n).length}</span></button>`).join('')}</div>
   <section class="card">${grupper.length ? grupper.map((g) => `<div class="day">${dagNamn(g.d)} · ${g.l.length} samtal</div><div class="feed">${g.l.map(feedRad).join('')}</div>`).join('')
     : '<div class="empty"><b>Inga samtal här än</b>Samtal som loggas på ett företag visas här.</div>'}</section>`;
@@ -2036,6 +2130,7 @@ function vyKunder() {
       ${KFAS_GRUPP.map((g) => `<optgroup label="${g.t}">${g.l.map(([v, t]) => `<option value="${v}" ${f.kund?.fas === v ? 'selected' : ''}>${t}</option>`).join('')}</optgroup>`).join('')}
     </select>`;
   return `
+  <div class="ringtop"><div><h2>Kunder</h2><p>Allt ni har sålt, vad det är värt och var varje projekt står just nu.</p></div></div>
   <div class="kpis">
     <div class="kpi hot"><span class="l">Totalt kundvärde</span><span class="v" style="font-size:clamp(26px,7vw,34px);white-space:nowrap">${kr(totalt)}</span><span class="s">${kr(engang)} engång${manad ? ` + ${kr(manad)}/mån i ett år` : ''}</span></div>
     <div class="kpi"><span class="l">Kunder</span><span class="v">${alla.length}</span><span class="s">${kr(inbetalt)} betalt hittills</span></div>
@@ -2502,7 +2597,7 @@ function vyValv() {
       ${s ? `<p class="dim">Senast: ${esc(s.av)} ${nar(s.tid)}${s.sa ? ' – ' + esc(s.sa.slice(0, 120)) : ''}</p>` : ''}
       <div class="vk-fot"><span class="mono dim">${v ? `In av ${esc(v.av)} ${nar(v.tid)}` : ''}</span><button class="btn ghost sm" data-valvut="${f.id}">Ta ut ur valvet</button></div>
     </article>`; }).join('')}</div>`
-  : `<div class="tom" style="padding:60px 20px"><b>Valvet är tomt</b>Öppna ett företag i Att ringa och tryck på <em>Lägg i valvet</em> under knapparna.</div>`}`;
+  : `<div class="card empty" style="padding:60px 20px"><b>Valvet är tomt</b>Öppna ett företag i Att ringa och tryck på <em>Lägg i valvet</em> under knapparna.</div>`}`;
 }
 
 /* Tackade ja → fyll i kundformuläret (det mesta är redan ifyllt) */
@@ -3097,6 +3192,7 @@ function vyEkonomi() {
   }
   const tecken = (n) => (n < 0 ? '−' : '+') + kr(Math.abs(n));
   return `
+  <div class="ringtop"><div><h2>Ekonomi</h2><p>Pengar in och pengar ut, månad för månad.</p></div></div>
   <div class="tools"><div class="seg" role="group" aria-label="Period">${[['manad', 'Denna månad'], ['ar', 'I år'], ['allt', 'Allt']].map(([k, t]) => `<button type="button" data-period="${k}" aria-pressed="${S.period === k}">${t}</button>`).join('')}</div></div>
   <div class="kpis">
     <div class="kpi hot"><span class="l">Kvar i företaget</span><span class="v">${saldo < 0 ? '−' : ''}${kr(Math.abs(saldo))}</span><span class="s">intäkter minus uttag, totalt</span></div>
