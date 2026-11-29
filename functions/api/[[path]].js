@@ -88,6 +88,7 @@ async function skapaTabeller(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS exempel (id TEXT PRIMARY KEY, meta TEXT NOT NULL, skapad INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS sidor (id TEXT PRIMARY KEY, meta TEXT NOT NULL, skapad INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS exempel_delar (id TEXT NOT NULL, nr INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (id, nr))'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS betyg (id TEXT PRIMARY KEY, data TEXT NOT NULL, tid INTEGER NOT NULL)'),
   ]);
   tabellerKlara = true;
 }
@@ -400,6 +401,83 @@ export async function onRequest({ request, env, params }) {
         if (!rad) return svar({ fel: 'Nyckeln finns inte' }, 404);
         if (rad.person !== person && person !== 'Max') return svar({ fel: 'Bara Max kan stänga av andras nycklar' }, 403);
         await env.DB.prepare('UPDATE nycklar SET aktiv = 0 WHERE hash = ?').bind(rad.hash).run();
+        return svar({ ok: true });
+      }
+      return svar({ fel: 'Finns inte' }, 404);
+    }
+
+    // ---------- Page Rater ----------
+    // Servern hämtar bara sidan och skickar den vidare. Själva granskningen görs i webbläsaren,
+    // så att varje anrop håller sig långt under gratisplanens 10 ms CPU-tid.
+    if (delar[0] === 'rater') {
+      if (viaNyckel) return svar({ fel: 'Page Rater finns bara inne i admin' }, 403);
+      if (delar[1] === 'hamta' && delar.length === 2 && metod === 'GET') {
+        let mal;
+        try { mal = new URL((url.searchParams.get('url') || '').trim()); } catch { return svar({ fel: 'Det där ser inte ut som en hemsideadress' }, 400); }
+        const vard = mal.hostname.toLowerCase();
+        if (!/^https?:$/.test(mal.protocol) || mal.username || mal.password || !vard.includes('.') || /^[\d.]+$/.test(vard) || vard.includes(':') || /(^|\.)(localhost|local|internal|lan|home)$/.test(vard)) {
+          return svar({ fel: 'Det där ser inte ut som en hemsideadress' }, 400);
+        }
+        const UA = 'Mozilla/5.0 (compatible; KantljusPageRater/1.0; +https://kantljus.se)';
+        const hamta = (u, ms, extra = {}) => {
+          const ac = new AbortController();
+          const t = setTimeout(() => ac.abort(), ms);
+          return fetch(u, { redirect: 'follow', ...extra, signal: ac.signal, headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5', 'accept-language': 'sv-SE,sv;q=0.9,en;q=0.5' } }).finally(() => clearTimeout(t));
+        };
+        const t0 = Date.now();
+        let r;
+        try { r = await hamta(mal.href, 12000); }
+        catch (e) { return svar({ fel: e?.name === 'AbortError' ? 'Sidan svarade inte på 12 sekunder.' : 'Hittade ingen sida på den adressen.', typ: e?.name === 'AbortError' ? 'seg' : 'ingen' }, 502); }
+        const ms = Date.now() - t0;
+        const typ = r.headers.get('content-type') || '';
+        if (typ && !/html|xml|text\/plain/i.test(typ)) { r.body?.cancel(); return svar({ fel: 'Länken går till en fil, inte en hemsida.', typ: 'fil' }, 415); }
+        const langd = +(r.headers.get('content-length') || 0);
+        if (langd > 4e6) { r.body?.cancel(); return svar({ fel: 'Sidan är för stor för att betygsättas (över 4 MB).', typ: 'stor' }, 413); }
+        let slut;
+        try { slut = new URL(r.url || mal.href); } catch { slut = mal; }
+        const [tillHttps, robots, sitemap] = await Promise.all([
+          slut.protocol === 'https:'
+            ? hamta('http://' + slut.host + '/', 6000, { redirect: 'manual' }).then((x) => { x.body?.cancel(); return /^https:/i.test(x.headers.get('location') || ''); }).catch(() => null)
+            : Promise.resolve(false),
+          hamta(slut.origin + '/robots.txt', 5000).then(async (x) => { if (!x.ok) { x.body?.cancel(); return ''; } const t = (await x.text()).slice(0, 20000); return /<html/i.test(t) ? '' : t; }).catch(() => ''),
+          hamta(slut.origin + '/sitemap.xml', 5000).then((x) => { const ok = x.ok && /xml/i.test(x.headers.get('content-type') || ''); x.body?.cancel(); return ok; }).catch(() => false),
+        ]);
+        const H = (n) => (r.headers.get(n) || '').slice(0, 200);
+        const meta = {
+          url: mal.href, slut: slut.href, status: r.status, ms, typ, https: slut.protocol === 'https:', tillHttps,
+          robots: !!robots, sitemap: sitemap || /^\s*sitemap\s*:/im.test(robots),
+          h: { server: H('server'), driven: H('x-powered-by'), robots: H('x-robots-tag'), hsts: !!H('strict-transport-security'), andrad: H('last-modified') },
+        };
+        // Skicka vidare sidan som den är (max 4 MB), utan att servern läser igenom den.
+        let n = 0;
+        const tak = new TransformStream({ transform(bit, c) { n += bit.byteLength; if (n > 4e6) { c.terminate(); return; } c.enqueue(bit); } });
+        r.body ? r.body.pipeTo(tak.writable).catch(() => {}) : tak.writable.close();
+        return new Response(tak.readable, { status: 200, headers: { 'content-type': 'application/octet-stream', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-rater': encodeURIComponent(JSON.stringify(meta)) } });
+      }
+      if (delar.length === 1 && metod === 'GET') {
+        const { results } = await env.DB.prepare('SELECT data FROM betyg ORDER BY tid DESC LIMIT 40').all();
+        return svar(results.map((x) => JSON.parse(x.data)));
+      }
+      if (!person) return svar({ fel: 'Välj vem du är först' }, 403);
+      if (delar.length === 1 && metod === 'POST') {
+        const text = await request.text();
+        if (text.length > 30000) return svar({ fel: 'För stort' }, 413);
+        let b;
+        try { b = JSON.parse(text); } catch { return svar({ fel: 'Ogiltig data' }, 400); }
+        if (!b || typeof b !== 'object' || typeof b.url !== 'string' || !Number.isFinite(b.poang)) return svar({ fel: 'Ogiltig data' }, 400);
+        const id = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        const tid = Date.now();
+        const rad = { ...b, id, av: person, tid: new Date(tid).toISOString(), poang: Math.max(0, Math.min(100, Math.round(b.poang))) };
+        await env.DB.prepare('INSERT INTO betyg (id, data, tid) VALUES (?, ?, ?)').bind(id, JSON.stringify(rad), tid).run();
+        await env.DB.prepare('DELETE FROM betyg WHERE id NOT IN (SELECT id FROM betyg ORDER BY tid DESC LIMIT 300)').run();
+        return svar(rad);
+      }
+      if (delar.length === 2 && metod === 'DELETE' && /^b[a-z0-9]{6,20}$/.test(delar[1])) {
+        const rad = await env.DB.prepare('SELECT data FROM betyg WHERE id = ?').bind(delar[1]).first();
+        if (!rad) return svar({ ok: true });
+        const d = JSON.parse(rad.data);
+        if (d.av !== person && person !== 'Max') return svar({ fel: 'Bara den som gjorde betyget (eller Max) kan ta bort det' }, 403);
+        await env.DB.prepare('DELETE FROM betyg WHERE id = ?').bind(delar[1]).run();
         return svar({ ok: true });
       }
       return svar({ fel: 'Finns inte' }, 404);

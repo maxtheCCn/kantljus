@@ -1101,6 +1101,74 @@ button.jb:hover{background:rgb(255 255 255/.04)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
 
+
+/* ---------- Page Rater ---------- */
+.rt-sok{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;margin-bottom:16px}
+.rt-sok>.i{width:20px;height:20px;color:var(--mute);flex:none}
+.rt-sok .in{flex:1;min-width:0;border:0;background:transparent;font-size:17px;padding:12px 4px;box-shadow:none!important}
+.rt-sok .btn{min-height:46px;padding:0 22px}
+.rt-scan{display:flex;align-items:center;gap:28px;padding:28px;margin-bottom:16px}
+.rt-scan b{font-size:18px}
+.rt-radar{position:relative;flex:none;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgb(255 90 31/.18),transparent 70%);color:#ff9a62}
+.rt-radar .i{width:34px;height:34px}
+.rt-radar i{position:absolute;inset:0;border-radius:50%;border:2px solid rgb(255 106 44/.7);animation:ring 1.8s cubic-bezier(.2,.6,.3,1) infinite}
+.rt-radar i+i{animation-delay:.9s}
+.rt-steg{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font:500 13px var(--mono);color:var(--dim)}
+.rt-steg li{display:flex;align-items:center;gap:10px;transition:color .3s}
+.rt-steg li i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.rt-steg li.klar{color:var(--mute)}.rt-steg li.klar i{background:var(--ok)}
+.rt-steg li.nu{color:var(--ink)}.rt-steg li.nu i{background:#ff7a2c;box-shadow:0 0 10px #ff7a2c;animation:ping 1.2s infinite}
+.rt-fel{margin-bottom:16px;--kl:rgb(255 90 74/.4)}
+.rt-fel b{font-size:18px}.rt-fel p{margin:6px 0 0}
+.rt-res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;padding:26px 30px;margin-bottom:14px;--kx:radial-gradient(500px 260px at 0 50%,color-mix(in srgb,var(--rc) 16%,transparent),transparent 70%)}
+.rt-poang{position:relative;width:180px;height:180px}
+.rt-ring.stor{width:100%;height:100%;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--rc) 55%,transparent))}
+.rt-ring .fg{animation:rtFyll 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rtFyll{from{stroke-dashoffset:var(--C)}}
+.rt-tal{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rt-tal b{font:600 60px/1 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.rt-tal span{font:500 12px var(--mono);color:var(--mute);margin-top:4px}
+.rt-grad{font:600 13px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+.rt-om h3{margin:6px 0 2px;font:600 clamp(24px,2.6vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.rt-om h3 a{color:inherit;text-decoration:none}
+.rt-om h3 a:hover{color:#ffb07a}
+.rt-om>p{margin:4px 0 0}
+.rt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rt-dom{margin-top:14px!important;font-size:15px;color:var(--ink)}
+.rt-for{font-size:14px;color:var(--mute)}
+.rt-not{font-size:13px;color:#ffc061}
+.rt-kat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.rt-k{display:grid;gap:6px;padding:14px 16px}
+.rt-k .l{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.rt-k b{font:600 28px/1 var(--sans);letter-spacing:-.03em}
+.rt-k b small{font-size:14px;color:var(--dim);font-weight:500}
+.rt-bar{height:6px;border-radius:9px;background:rgb(255 255 255/.06);overflow:hidden}
+.rt-bar i{display:block;height:100%;border-radius:inherit;background:var(--kc);box-shadow:0 0 12px var(--kc);animation:rtBar 1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rtBar{from{width:0}}
+.rt-lista{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;align-items:start}
+.rt-lista ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rt-p{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 4px;border-top:1px solid var(--line)}
+.rt-p:first-child{border-top:0}
+.rt-p b{display:block;font-weight:600;font-size:15px}
+.rt-p span:not(.rt-dot){display:block;color:var(--mute);font-size:13.5px;line-height:1.45;margin-top:2px}
+.rt-dot{width:9px;height:9px;border-radius:50%;margin-top:6px}
+.rt-p.bad .rt-dot{background:#ff5a4a;box-shadow:0 0 10px rgb(255 90 74/.7)}
+.rt-p.ok .rt-dot{background:var(--ok);box-shadow:0 0 10px rgb(69 201 127/.6)}
+.rt-p em{font:600 12px var(--mono);font-style:normal;color:#ff8a7a;margin-top:3px}
+.rt-sag{margin-bottom:14px;--kx:linear-gradient(120deg,rgb(255 90 31/.09),transparent 60%)}
+.rt-sag p{margin:0;font-size:17px;line-height:1.55;color:var(--ink)}
+.rt-hist{display:grid;gap:2px}
+.rt-h{display:grid;grid-template-columns:44px minmax(0,1fr) auto 34px;gap:14px;align-items:center;padding:8px 8px;border-radius:12px;cursor:pointer}
+.rt-h:hover{background:linear-gradient(90deg,rgb(255 90 31/.06),transparent 70%)}
+.rt-h .t b{display:block;font-weight:600}
+.rt-h .t span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-h .m{font:500 12px var(--mono);color:var(--dim);white-space:nowrap}
+.rt-hp{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.rt-hp svg{position:absolute;inset:0;width:100%;height:100%}
+.rt-hp b{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.rt-kat{grid-template-columns:repeat(3,minmax(0,1fr))}.rt-lista{grid-template-columns:1fr}}
+@media (max-width:620px){.rt-res{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 18px}.rt-chips{justify-content:center}.rt-kat{grid-template-columns:repeat(2,minmax(0,1fr))}.rt-sok{padding:8px 8px 8px 14px}.rt-sok .btn{padding:0 14px}.rt-h{grid-template-columns:40px minmax(0,1fr) 30px}.rt-h .m{display:none}.rt-scan{gap:18px;padding:20px}}
+
 /* ================= ENHETLIG DESIGN · Översikt-känslan på varje flik ================= */
 :root{--r:20px}
 .main{background:radial-gradient(1100px 420px at 72% -14%,rgb(255 90 31/.07),transparent 70%) 0 0/100% 700px no-repeat}
@@ -1244,6 +1312,7 @@ button.jb:hover{background:rgb(255 255 255/.04)}
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol>
 <symbol id="i-bild" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4.5 3.5"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.2 17.5a8.6 8.6 0 1 1 15.6 0"/><path d="M12 13.2l4.2-4.4"/><circle cx="12" cy="13.6" r="1.4"/></symbol>
 <symbol id="i-mal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
 </defs>
@@ -1279,6 +1348,7 @@ button.jb:hover{background:rgb(255 255 255/.04)}
       <button class="nv" data-view="telefon"><svg class="i"><use href="#i-phone"/></svg>Telefon<span class="n" id="nTel"></span></button>
       <button class="nv" data-view="karta"><svg class="i"><use href="#i-map"/></svg>Karta</button>
       <button class="nv" data-view="ringlista"><svg class="i"><use href="#i-list"/></svg>Företag<span class="n" id="nRing"></span></button>
+      <button class="nv" data-view="rater"><svg class="i"><use href="#i-gauge"/></svg>Page Rater</button>
       <button class="nv" data-view="kunder" id="navKund" hidden><svg class="i"><use href="#i-star"/></svg>Kunder<span class="n" id="nKund"></span></button>
       <button class="nv" data-view="exempel"><svg class="i"><use href="#i-bild"/></svg>Exempel</button>
       <button class="nv" data-view="ekonomi"><svg class="i"><use href="#i-wallet"/></svg>Ekonomi</button>
@@ -1374,7 +1444,7 @@ const ST = {
 const FLODE = ['att_ringa', 'inget_svar', 'aterkom', 'intresserad', 'mote', 'offert', 'kund'];
 const UTFALL = ['inget_svar', 'aterkom', 'intresserad', 'mote', 'offert', 'kund', 'nej'];
 const TJANSTER = ['Hemsida', 'Webbshop', 'Logga', 'SEO', 'Drift', 'Grafisk reklam', 'Video'];
-const VIEWS = { oversikt: 'Översikt', ring: 'Att ringa', tillbaka: 'Ring tillbaka', karta: 'Karta', manus: 'Manus', ringlista: 'Företag', samtal: 'Samtal', kunder: 'Kunder', exempel: 'Exempel', ekonomi: 'Ekonomi', promptar: 'Promptar', skills: 'Skills', valv: 'Valvet', mal: 'Mål' };
+const VIEWS = { oversikt: 'Översikt', ring: 'Att ringa', tillbaka: 'Ring tillbaka', karta: 'Karta', manus: 'Manus', ringlista: 'Företag', samtal: 'Samtal', kunder: 'Kunder', exempel: 'Exempel', ekonomi: 'Ekonomi', promptar: 'Promptar', skills: 'Skills', valv: 'Valvet', mal: 'Mål', rater: 'Page Rater' };
 const BETALSATT = ['Swish', 'Faktura', 'Annat'];
 const GRUNDARE = ['Max', 'William', 'John-John'];
 
@@ -1532,6 +1602,7 @@ function toast(t, err) {
 function setSync(ok, t) { $('#sync').classList.toggle('off', !ok); $('#syncT').textContent = t; }
 function modal(html, cls) { const b = $('#mbox'); b.className = 'mbox' + (cls ? ' ' + cls : ''); b.innerHTML = html; $('#modal').classList.add('on'); setTimeout(() => $('#mbox [autofocus]')?.focus(), 30); }
 function stangModal() { S.ckId = null; $('#modal').classList.remove('on'); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-rater]'); if (!b) return; const f = S.data.find((x) => x.id === b.dataset.rater); if (!f?.webb) return; e.preventDefault(); stangModal(); stangLada(); rtKor(f.webb, f.id); });
 $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal' && S.me) stangModal(); });
 
 /* ================= INLOGGNING ================= */
@@ -1742,7 +1813,7 @@ function render(anim = true) {
   $('#nKund').textContent = S.data.filter((f) => f.status === 'kund').length || '';
   const v = $('#view');
   const telFlikar = iTelefon(S.view) ? `<div class="telflik" role="tablist" aria-label="Telefon">${TELEFON.map(([k, t]) => `<button role="tab" data-telflik="${k}" aria-selected="${S.view === k}">${t}${tal[k] ? `<span class="mono">${tal[k]}</span>` : ''}</button>`).join('')}</div>` : '';
-  v.innerHTML = telFlikar + ({ oversikt: vyOversikt, ring: vyRing, tillbaka: vyTillbaka, karta: vyKarta, manus: vyManus, ringlista: vyRinglista, samtal: vySamtal, kunder: vyKunder, exempel: vyExempel, ekonomi: vyEkonomi, promptar: vyPromptar, skills: vySkills, valv: vyValv, mal: vyMal })[S.view]();
+  v.innerHTML = telFlikar + ({ oversikt: vyOversikt, ring: vyRing, tillbaka: vyTillbaka, karta: vyKarta, manus: vyManus, ringlista: vyRinglista, samtal: vySamtal, kunder: vyKunder, exempel: vyExempel, ekonomi: vyEkonomi, promptar: vyPromptar, skills: vySkills, valv: vyValv, mal: vyMal, rater: vyRater })[S.view]();
   const nyVy = S.view !== OV.forra;
   vyHimmel(v);
   glodInit();
@@ -2328,6 +2399,7 @@ function ringKort(id) {
         <div class="ck-grid">
           <a class="ck-tile" href="${karta}" target="_blank" rel="noopener"><svg class="i"><use href="#i-globe"/></svg><span><small>Adress</small>${esc(f.ort || 'Visa på kartan')}</span><em>Karta ↗</em></a>
           <a class="ck-tile" href="${f.webb ? esc(/^https?:/.test(f.webb) ? f.webb : 'https://' + f.webb) : sok}" target="_blank" rel="noopener"><svg class="i"><use href="#i-search"/></svg><span><small>Hemsida${f.hemsidaBetyg ? ` · betyg ${esc(f.hemsidaBetyg)}/5` : ''}</small>${f.webb ? esc(f.webb.replace(/^https?:\/\//, '')) : f.hemsidaNotis ? 'Ingen hemsida' : 'Kolla deras sajt innan du ringer'}</span><em>${f.webb ? 'Öppna ↗' : 'Googla ↗'}</em></a>
+          ${f.webb ? (() => { const sb = (RT.hist || []).find((x) => x.foretag_id === f.id || x.doman === rtDoman(f.webb)); return `<button type="button" class="ck-tile" data-rater="${f.id}"><svg class="i"><use href="#i-gauge"/></svg><span><small>Page Rater</small>${sb ? `${sb.poang}/100 · ${rtBetyg(sb.poang).t}` : 'Betygsätt sajten'}</span><em>${sb ? 'Igen' : 'Kör'} →</em></button>`; })() : ''}
           ${f.hemsidaNotis ? `<div class="ck-tile ck-wide" style="grid-column:1/-1;border-color:rgb(255 90 31/.35);background:linear-gradient(100deg,rgb(255 90 31/.08),transparent 70%),var(--bg)"><svg class="i" style="color:#ff9a66"><use href="#i-search"/></svg><span><small>Vad som är dåligt med sajten</small>${esc(f.hemsidaNotis)}</span></div>` : ''}
           <div class="ck-tile"><svg class="i"><use href="#i-cal"/></svg><span><small>Status</small>${st[1]}${hist.length ? ' · ' + nar(hist[0].tid) : ''}</span></div>
           <div class="ck-tile"><svg class="i"><use href="#i-chat"/></svg><span><small>Samtal hittills</small>${hist.length ? hist.length + (hist.length === 1 ? ' samtal' : ' samtal') : 'Inga än'}</span></div>
@@ -3760,6 +3832,7 @@ function koppla(v) {
       svg.onpointermove = visa; svg.onpointerdown = visa; svg.onpointerleave = gom;
     }
   }
+  if (S.view === 'rater') raterKoppla(v);
   if (S.view === 'exempel') {
     const inp = $('#exFil', v);
     if (inp) inp.onchange = () => { const f = [...inp.files]; inp.value = ''; if (f.length) laddaUppExempel(f); };
@@ -3864,7 +3937,7 @@ function ritaLada() {
       <div class="ct call"><small>Telefon</small>${tel ? `<a href="tel:${esc(tel)}">${esc(f.telefon)}</a>` : '<span class="dim">—</span>'}</div>
       <div class="ct"><small>Kontaktperson</small><span>${esc(f.kontakt || '—')}</span></div>
       <div class="ct"><small>E-post</small>${f.epost ? `<a href="mailto:${esc(f.epost)}">${esc(f.epost)}</a>` : '<span class="dim">—</span>'}</div>
-      <div class="ct"><small>Webbplats</small>${f.webb ? `<a href="${esc(/^https?:/.test(f.webb) ? f.webb : 'https://' + f.webb)}" target="_blank" rel="noopener">${esc(f.webb.replace(/^https?:\/\//, ''))}</a>` : '<span class="dim">—</span>'}</div>
+      <div class="ct"><small>Webbplats</small>${f.webb ? `<a href="${esc(/^https?:/.test(f.webb) ? f.webb : 'https://' + f.webb)}" target="_blank" rel="noopener">${esc(f.webb.replace(/^https?:\/\//, ''))}</a> <button class="lnk" data-rater="${f.id}">Betygsätt</button>` : '<span class="dim">—</span>'}</div>
       <div class="ct pris"><small>Diskuterat pris</small>${f.pris ? `<b>${prisText(f)}</b>` : `<button class="lank" id="dPris">Lägg till pris</button>`}</div>
     </div>
 
@@ -4132,6 +4205,287 @@ async function hamtaExempel() {
   EXV.hamtar = false;
   if (S.view === 'exempel' || S.view === 'oversikt') render(false);
 }
+
+/* ================= PAGE RATER ================= */
+const RT = { url: '', laddar: false, steg: 0, res: null, fel: null, hist: null, foretag: null, sparadId: null };
+const RT_STEG = ['Hämtar sidan', 'Kollar mobilen', 'Kollar säkerheten', 'Kollar Google', 'Kollar kontaktvägar', 'Räknar ihop betyget'];
+const rtDoman = (u) => { try { return new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
+const rtBetyg = (p) => p >= 85 ? { t: 'Riktigt bra', c: '#45c97f' } : p >= 70 ? { t: 'Helt okej', c: '#ffc061' } : p >= 50 ? { t: 'Behöver jobbas på', c: '#ff9a52' } : { t: 'Dålig', c: '#ff5a4a' };
+const rtForetag = (u) => { const d = rtDoman(u); return d ? S.data.find((f) => f.webb && rtDoman(f.webb) === d) : null; };
+
+async function hamtaBetyg() {
+  if (S.demo) { RT.hist = RT.hist || []; return; }
+  try { RT.hist = await api('/rater'); } catch { RT.hist = RT.hist || []; }
+  if (S.view === 'rater') render(false);
+}
+
+/* Själva granskningen – körs i webbläsaren (gratis och snabbt) */
+function rtAnalys(html, m) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const lag = html.toLowerCase();
+  const KAT = { mobil: 'Mobil', sakerhet: 'Säkerhet', google: 'Google', fart: 'Hastighet', kontakt: 'Kontakt', modern: 'Uppdaterad' };
+  const kat = Object.fromEntries(Object.keys(KAT).map((k) => [k, { k, t: KAT[k], p: 0, max: 0 }]));
+  const dalig = [], bra = [];
+  const k = (id, max, fick, ok, bad) => {
+    fick = Math.max(0, Math.min(max, fick));
+    kat[id].max += max; kat[id].p += fick;
+    if (fick >= max) { if (ok) bra.push({ ...ok, k: id }); }
+    else if (bad) dalig.push({ ...bad, k: id, vikt: max - fick });
+  };
+  const $q = (sel) => [...doc.querySelectorAll(sel)];
+  const metaN = (n) => (doc.querySelector(`meta[name="${n}" i]`)?.getAttribute('content') || '').trim();
+  const metaP = (n) => (doc.querySelector(`meta[property="${n}" i]`)?.getAttribute('content') || '').trim();
+  const skript = $q('script[src]').length;
+  const bilder = $q('img');
+  // ren text
+  const kropp = doc.body ? doc.body.cloneNode(true) : doc.createElement('body');
+  kropp.querySelectorAll('script,style,noscript,template,svg').forEach((e) => e.remove());
+  const text = (kropp.textContent || '').replace(/\s+/g, ' ').trim();
+  const ord = text ? text.split(' ').length : 0;
+  const jsTung = ord < 80 && $q('script').length > 4;
+  const ar = new Date().getFullYear();
+
+  // --- byggd med
+  const gen = metaN('generator');
+  const BYGG = [[/wixstatic|wix\.com|x-wix/, 'Wix'], [/simplesite/, 'SimpleSite'], [/hemsida24/, 'Hemsida24'], [/squarespace/, 'Squarespace'], [/cdn\.shopify|shopify/, 'Shopify'], [/webnode/, 'Webnode'], [/jimdo/, 'Jimdo'], [/site123/, 'SITE123'], [/strikingly/, 'Strikingly'], [/weebly/, 'Weebly'], [/img1\.wsimg\.com|godaddy/, 'GoDaddy'], [/zyrosite|hostinger/, 'Hostinger'], [/one\.com|webcreator/, 'one.com'], [/wp-content|wp-includes/, 'WordPress'], [/joomla/i, 'Joomla'], [/drupal/, 'Drupal'], [/webflow/, 'Webflow'], [/framer/, 'Framer']];
+  const byggd = (BYGG.find(([re]) => re.test(lag) || re.test(gen.toLowerCase())) || [])[1] || (gen ? gen.split(/[\s;]/)[0] : '');
+
+  // --- MOBIL (25)
+  const vp = metaN('viewport');
+  k('mobil', 20, /width\s*=\s*device-width/i.test(vp) ? 20 : 0,
+    { t: 'Anpassad för mobil', d: 'Sidan säger åt telefonen att visa den i rätt storlek.' },
+    { t: 'Inte anpassad för mobil', d: 'Sidan saknar inställningen som gör att den passar telefoner. På mobilen blir allt pyttelitet och man måste zooma.', sag: 'den inte fungerar bra på mobilen' });
+  const fastBredd = [...html.matchAll(/<(?:table|div|body)[^>]*\bwidth\s*[=:]\s*["']?\s*(\d{3,4})\s*(?:px)?/gi)].map((x) => +x[1]).filter((n) => n >= 700);
+  k('mobil', 5, fastBredd.length ? 0 : 5, null,
+    { t: 'Fast bredd', d: `Delar av sidan är låsta till ${Math.max(...fastBredd)} pixlar, så de går utanför skärmen på en telefon.`, sag: /width\s*=\s*device-width/i.test(vp) ? 'sidan går utanför skärmen på mobilen' : '' });
+
+  // --- SÄKERHET (15)
+  k('sakerhet', 10, m.https ? 10 : 0,
+    { t: 'Säker anslutning (https)', d: 'Sidan har hänglåset i webbläsaren.' },
+    { t: 'Inte säker – saknar https', d: 'Webbläsaren visar ”Inte säker” bredvid adressen. Det skrämmer bort besökare och Google rankar ner sidan.', sag: 'webbläsaren varnar för att sidan inte är säker' });
+  if (m.https) k('sakerhet', 3, m.tillHttps === false ? 0 : 3, null,
+    { t: 'Ingen automatisk https', d: 'Skriver man in adressen utan https hamnar man på den osäkra versionen av sidan.' });
+  else k('sakerhet', 3, 0, null, null);
+  const blandat = m.https && $q('img[src^="http:"],script[src^="http:"],link[href^="http:"][rel~="stylesheet"],iframe[src^="http:"]').length;
+  k('sakerhet', 2, m.https && !blandat ? 2 : 0, null,
+    m.https ? { t: 'Blandat innehåll', d: 'Vissa bilder eller filer laddas utan https. Då kan hänglåset försvinna.' } : null);
+
+  // --- GOOGLE (20)
+  const titel = (doc.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
+  k('google', 4, !titel ? 0 : titel.length < 10 || titel.length > 70 ? 2 : 4,
+    { t: 'Bra sidtitel', d: `”${titel.slice(0, 70)}”` },
+    !titel ? { t: 'Saknar sidtitel', d: 'Sidan har ingen titel. Det är den som syns som blå länk i Google.', sag: 'sidan saknar en titel i Google' }
+      : { t: titel.length < 10 ? 'För kort sidtitel' : 'För lång sidtitel', d: `”${titel.slice(0, 80)}${titel.length > 80 ? '…' : ''}” – bäst är 10–70 tecken med vad ni gör och var.` });
+  const besk = metaN('description');
+  k('google', 4, !besk ? 0 : besk.length < 50 || besk.length > 170 ? 2 : 4,
+    { t: 'Har beskrivning för Google', d: 'Texten som syns under länken i sökresultaten.' },
+    !besk ? { t: 'Ingen beskrivning för Google', d: 'Google får hitta på en egen text under länken i sökresultaten, ofta något rörigt.', sag: 'ni inte har någon beskrivning i Google' }
+      : { t: 'Beskrivningen för Google är ' + (besk.length < 50 ? 'för kort' : 'för lång'), d: 'Bäst är 50–170 tecken.' });
+  const h1 = $q('h1').length;
+  k('google', 3, h1 ? 3 : 0, { t: 'Har en huvudrubrik', d: 'Google förstår vad sidan handlar om.' },
+    { t: 'Ingen huvudrubrik', d: 'Sidan saknar en riktig huvudrubrik (h1), så Google har svårare att förstå vad den handlar om.' });
+  const utanAlt = bilder.filter((b) => !(b.getAttribute('alt') || '').trim()).length;
+  k('google', 2, !bilder.length || utanAlt / bilder.length <= 0.2 ? 2 : utanAlt / bilder.length <= 0.5 ? 1 : 0, null,
+    { t: 'Bilder saknar beskrivning', d: `${utanAlt} av ${bilder.length} bilder saknar alt-text, som Google och synskadade behöver.` });
+  k('google', 1, doc.documentElement.getAttribute('lang') ? 1 : 0, null, { t: 'Språket är inte angivet', d: 'Sidan berättar inte att den är på svenska.' });
+  k('google', 2, (m.sitemap ? 1 : 0) + (m.robots ? 1 : 0), null,
+    { t: m.sitemap ? 'Ingen robots.txt' : 'Ingen sitemap', d: 'En karta över sidorna som hjälper Google att hitta allt.' });
+  const og = metaP('og:image') && (metaP('og:title') || titel);
+  k('google', 2, og ? 2 : 0, { t: 'Snygg när den delas', d: 'Har bild och titel när länken delas i sociala medier.' },
+    { t: 'Tråkig när den delas', d: 'Saknar bild och titel för när länken skickas på Messenger, sms eller Facebook.' });
+  const noindex = /noindex/i.test(metaN('robots')) || /noindex/i.test(m.h?.robots || '');
+  k('google', 2, noindex ? 0 : 2, null, { t: 'Dold för Google', d: 'Sidan ber Google att inte visa den i sökresultaten (noindex).', sag: 'sidan inte syns på Google' });
+
+  // --- HASTIGHET (15)
+  const sek = (m.ms / 1000).toLocaleString('sv-SE', { maximumFractionDigits: 1 });
+  k('fart', 6, m.ms < 600 ? 6 : m.ms < 1200 ? 4 : m.ms < 2500 ? 2 : 0,
+    { t: 'Snabb server', d: `Svarade på ${sek} sekunder.` },
+    { t: 'Långsam att svara', d: `Servern tog ${sek} sekunder på sig innan sidan ens började laddas.`, sag: 'sidan laddar långsamt' });
+  const kb = Math.round(m.bytes / 1024);
+  k('fart', 3, kb < 150 ? 3 : kb < 500 ? 2 : 0, null, { t: 'Tung sida', d: `Bara själva koden är ${kb} kB, innan bilder och annat.` });
+  k('fart', 3, skript <= 15 ? 3 : skript <= 30 ? 1 : 0, null, { t: 'Många skript', d: `Sidan laddar ${skript} skriptfiler. Det gör den seg, särskilt på mobil.` });
+  const lazy = bilder.filter((b) => b.getAttribute('loading') === 'lazy').length;
+  k('fart', 2, bilder.length <= 6 || lazy ? 2 : 0, null, { t: 'Alla bilder laddas på en gång', d: `Alla ${bilder.length} bilder laddas direkt, även de man inte ser än.` });
+  k('fart', 1, /\.(webp|avif)\b/i.test(lag) || !bilder.length ? 1 : 0, null, { t: 'Gamla bildformat', d: 'Inga moderna bildformat (WebP/AVIF), som gör bilderna mycket mindre.' });
+
+  // --- KONTAKT (15)
+  const tel = $q('a[href^="tel:" i]').length;
+  const harNummer = /(?:\+46|\b0)\s?\d{1,3}[\s-]?\d{2,3}[\s-]?\d{2}[\s-]?\d{2}\b/.test(text);
+  k('kontakt', 5, tel ? 5 : 0, { t: 'Klickbart telefonnummer', d: 'Man kan trycka på numret för att ringa direkt från mobilen.' },
+    harNummer || jsTung ? { t: 'Numret går inte att trycka på', d: 'På mobilen ska man kunna trycka på telefonnumret för att ringa direkt.', sag: 'man inte kan trycka på telefonnumret i mobilen' }
+      : { t: 'Hittade inget telefonnummer', d: 'Det syns inget telefonnummer på startsidan.', sag: 'det är svårt att hitta ert telefonnummer' });
+  const mejl = $q('a[href^="mailto:" i]').length || /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(text) || $q('form').some((f) => f.querySelector('textarea,input[type="email"]'));
+  k('kontakt', 3, mejl ? 3 : 0, { t: 'Mejl eller kontaktformulär', d: 'Det går att skriva till företaget.' }, { t: 'Inget sätt att skriva', d: 'Ingen mejladress eller kontaktformulär på startsidan.' });
+  const adress = /google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl/i.test(lag) || /\b\d{3}\s?\d{2}\s+[A-ZÅÄÖ][a-zåäö]+/.test(text);
+  k('kontakt', 3, adress ? 3 : 0, { t: 'Adress eller karta', d: 'Det går att se var företaget finns.' }, { t: 'Ingen adress eller karta', d: 'Det framgår inte var företaget ligger.', sag: 'det inte syns var ni ligger' });
+  k('kontakt', 2, /öppet|öppettider|opening hours|mån(dag)?\s*[-–]\s*fre(dag)?/i.test(text) ? 2 : 0, { t: 'Öppettider', d: 'Kunder ser när de kan komma.' }, { t: 'Inga öppettider', d: 'Det står inte när företaget har öppet.' });
+  k('kontakt', 2, /facebook\.com|instagram\.com|tiktok\.com|linkedin\.com/i.test(lag) ? 2 : 0, null, { t: 'Inga sociala medier', d: 'Ingen länk till Instagram eller Facebook.' });
+
+  // --- UPPDATERAD (10)
+  const arsTal = [...html.matchAll(/(?:©|&copy;|&#169;|copyright|\(c\))[^0-9<]{0,40}((?:19|20)\d{2})(?:\s*[-–]\s*((?:19|20)\d{2}))?/gi)].map((x) => +(x[2] || x[1])).filter((y) => y <= ar);
+  const senast = arsTal.length ? Math.max(...arsTal) : 0;
+  if (senast) k('modern', 5, senast >= ar - 1 ? 5 : senast >= ar - 3 ? 2 : 0,
+    { t: 'Ser uppdaterad ut', d: `Det står ${senast} längst ner.` },
+    { t: `Det står ${senast} längst ner`, d: `Det ser ut som att sidan inte har rörts sedan ${senast}. Besökare märker sånt.`, sag: `det står ${senast} längst ner på sidan` });
+  else k('modern', 5, 3, null, null);
+  const gammalt = [[/<font[\s>]/i, '<font>-taggar'], [/<center[\s>]/i, '<center>-taggar'], [/<marquee/i, 'rullande text'], [/<frameset|<frame\s/i, 'ramar (frames)'], [/\.swf\b|shockwave-flash/i, 'Flash'], [/jquery[.-]?1\.\d/i, 'gammal jQuery'], [/\bbgcolor\s*=/i, 'gamla färgattribut']].filter(([re]) => re.test(html)).map(([, t]) => t);
+  const tabeller = (lag.match(/<table/g) || []).length;
+  if (tabeller >= 4 && (lag.match(/<div/g) || []).length < tabeller * 3) gammalt.push('tabeller som layout');
+  k('modern', 5, gammalt.length ? (gammalt.length === 1 ? 2 : 0) : 5,
+    { t: 'Modern kod', d: 'Ingen gammal teknik hittades.' },
+    { t: 'Gammal teknik', d: `Sidan använder ${gammalt.join(', ')}, som slutade användas för länge sedan.`, sag: 'sidan är byggd med gammal teknik' });
+
+  const poang = Math.round(Object.values(kat).reduce((a, x) => a + x.p, 0));
+  dalig.sort((a, b) => b.vikt - a.vikt);
+  return {
+    poang, kat: Object.values(kat).map((x) => ({ k: x.k, t: x.t, p: Math.round(x.p), max: x.max })),
+    dalig, bra, info: { titel, byggd, ms: m.ms, kb, ord, skript, bilder: bilder.length, https: m.https, jsTung, status: m.status },
+  };
+}
+function rtSagSa(r) {
+  const s = r.dalig.filter((x) => x.sag).slice(0, 3).map((x) => x.sag);
+  if (!s.length) return 'Jag kollade på er hemsida och den ser faktiskt riktigt bra ut! Vi gör också reklam, som korta videor och annonser. Är det något ni skulle vara intresserade av?';
+  const lista = s.length === 1 ? s[0] : s.slice(0, -1).join(', ') + ' och ' + s[s.length - 1];
+  return `Jag kollade på er hemsida och såg att ${lista}. Det kan göra att ni tappar kunder. Vi gör snygga hemsidor som funkar på mobilen. Får jag visa ett förslag?`;
+}
+async function rtKor(url, foretagId) {
+  url = (url || '').trim();
+  if (!url) return;
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  RT.url = url; RT.res = null; RT.fel = null; RT.laddar = true; RT.steg = 0; RT.sparadId = null;
+  RT.foretag = foretagId || rtForetag(url)?.id || null;
+  if (S.view !== 'rater') ga('rater'); else render(false);
+  clearInterval(RT.t); RT.t = setInterval(() => { RT.steg = Math.min(RT_STEG.length - 1, RT.steg + 1); const el = $('#rtSteg'); if (el) rtStegRita(el); }, 420);
+  const start = performance.now();
+  try {
+    if (S.demo) throw Object.assign(new Error('Page Rater fungerar bara när du är inloggad på riktigt, inte i demoläget.'), { typ: 'demo' });
+    const r = await fetch('/api/rater/hamta?url=' + encodeURIComponent(url), { credentials: 'same-origin' });
+    if (r.status === 401) { visaLogin('Du har loggats ut. Logga in igen.'); throw new Error('Inte inloggad'); }
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.fel || 'Något gick fel'), { typ: j.typ }); }
+    const m = JSON.parse(decodeURIComponent(r.headers.get('x-rater') || '%7B%7D'));
+    const buf = await r.arrayBuffer();
+    m.bytes = buf.byteLength;
+    const huvud = new TextDecoder('latin1').decode(buf.slice(0, 3000));
+    let cs = (/charset=([\w-]+)/i.exec(m.typ || '') || /<meta[^>]+charset=["']?([\w-]+)/i.exec(huvud) || [])[1] || 'utf-8';
+    let html;
+    try { html = new TextDecoder(cs.toLowerCase()).decode(buf); } catch { html = new TextDecoder('utf-8').decode(buf); }
+    if (m.status === 404 || m.status === 410) throw Object.assign(new Error('Sidan finns inte (fel 404). Antingen är adressen fel, eller så har företaget ingen fungerande hemsida.'), { typ: 'ingen' });
+    if (m.status >= 400 && /just a moment|cf-chl|captcha|attention required/i.test(html)) throw Object.assign(new Error('Sidan blockerar automatiska besök, så den gick inte att betygsätta. Öppna den själv och kolla.'), { typ: 'blockerad' });
+    if (m.status >= 500) throw Object.assign(new Error(`Sidan är trasig just nu (fel ${m.status}). Det är i sig ett bra samtalsämne!`), { typ: 'trasig' });
+    if (!html.trim()) throw Object.assign(new Error('Sidan var tom.'), { typ: 'tom' });
+    const res = rtAnalys(html, m);
+    res.url = m.slut || url; res.doman = rtDoman(res.url);
+    const vanta = 1500 - (performance.now() - start);
+    if (vanta > 0) await new Promise((x) => setTimeout(x, vanta));
+    RT.res = res;
+    if (!S.demo) {
+      const f = RT.foretag ? S.data.find((x) => x.id === RT.foretag) : null;
+      api('/rater', { method: 'POST', body: JSON.stringify({ url: res.url, doman: res.doman, poang: res.poang, titel: res.info.titel.slice(0, 120), byggd: res.info.byggd, foretag_id: f?.id || '', foretag: f?.namn || '', res }) })
+        .then((rad) => { RT.sparadId = rad.id; RT.hist = [rad, ...(RT.hist || []).filter((x) => x.id !== rad.id)]; if (S.view === 'rater' && !RT.laddar) rtHistRita(); })
+        .catch(() => {});
+    }
+  } catch (e) {
+    RT.fel = { t: e.message, typ: e.typ || '' };
+  }
+  clearInterval(RT.t); RT.laddar = false;
+  if (S.view === 'rater') render(false);
+}
+function rtStegRita(el) {
+  el.innerHTML = RT_STEG.map((t, i) => `<li class="${i < RT.steg ? 'klar' : i === RT.steg ? 'nu' : ''}"><i></i>${t}</li>`).join('');
+}
+function rtRing(p, c, stor) {
+  const r = stor ? 70 : 15, sw = stor ? 10 : 4, C = 2 * Math.PI * r, w = (r + sw) * 2;
+  return `<svg class="rt-ring${stor ? ' stor' : ''}" viewBox="0 0 ${w} ${w}" aria-hidden="true"><circle cx="${w / 2}" cy="${w / 2}" r="${r}" fill="none" stroke="rgb(255 255 255/.07)" stroke-width="${sw}"/><circle class="fg" cx="${w / 2}" cy="${w / 2}" r="${r}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p / 100)).toFixed(1)}" style="--C:${C.toFixed(1)}" transform="rotate(-90 ${w / 2} ${w / 2})"/></svg>`;
+}
+function rtResultat(r) {
+  const b = rtBetyg(r.poang);
+  const f = RT.foretag ? S.data.find((x) => x.id === RT.foretag) : null;
+  const rad = (x, typ) => `<li class="rt-p ${typ}"><span class="rt-dot"></span><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div>${typ === 'bad' ? `<em>−${x.vikt}</em>` : ''}</li>`;
+  const sag = rtSagSa(r);
+  return `
+  <section class="card rt-res" style="--rc:${b.c}">
+    <div class="rt-poang">${rtRing(r.poang, b.c, true)}<div class="rt-tal"><b data-rttal="${r.poang}">${r.poang}</b><span>av 100</span></div></div>
+    <div class="rt-om">
+      <span class="rt-grad" style="color:${b.c}">${b.t}</span>
+      <h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.doman)} ↗</a></h3>
+      ${r.info.titel ? `<p class="dim">${esc(r.info.titel.slice(0, 120))}</p>` : ''}
+      <div class="rt-chips">
+        ${r.info.byggd ? `<span class="tag">Byggd med ${esc(r.info.byggd)}</span>` : ''}
+        <span class="tag">${r.info.https ? 'https' : 'http – inte säker'}</span>
+        <span class="tag">Svarade på ${(r.info.ms / 1000).toLocaleString('sv-SE', { maximumFractionDigits: 1 })} s</span>
+        <span class="tag">${r.info.kb} kB kod</span>
+      </div>
+      <p class="rt-dom">${r.poang < 70 ? 'Bra läge att ringa. Sidan har tydliga brister som ni kan fixa.' : r.poang < 85 ? 'Okej sida, men det finns saker att förbättra.' : 'Stark sida. Prata hellre om reklam och videor än om en ny hemsida.'}</p>
+      ${f ? `<p class="rt-for">Hör ihop med <button class="lnk" data-open="${f.id}">${esc(f.namn)}</button></p>` : ''}
+      ${r.info.jsTung ? '<p class="rt-not">Sidan byggs upp med JavaScript, så en del innehåll gick inte att läsa. Betyget kan bli lite för lågt.</p>' : ''}
+    </div>
+  </section>
+  <div class="rt-kat">${r.kat.map((x) => { const c = rtBetyg((x.p / x.max) * 100).c; return `<div class="card rt-k" style="--kc:${c}"><span class="l">${x.t}</span><b>${x.p}<small>/${x.max}</small></b><span class="rt-bar"><i style="width:${(x.p / x.max) * 100}%"></i></span></div>`; }).join('')}</div>
+  <div class="rt-lista">
+    <section class="card"><header><h2>Det här är dåligt</h2><span class="mono dim">${r.dalig.length}</span></header>${r.dalig.length ? `<ul>${r.dalig.map((x) => rad(x, 'bad')).join('')}</ul>` : '<p class="dim">Hittade inget dåligt. Imponerande!</p>'}</section>
+    <section class="card"><header><h2>Det här är bra</h2><span class="mono dim">${r.bra.length}</span></header>${r.bra.length ? `<ul>${r.bra.map((x) => rad(x, 'ok')).join('')}</ul>` : '<p class="dim">Tyvärr inte mycket.</p>'}</section>
+  </div>
+  <section class="card rt-sag">
+    <header><h2>Säg så här i samtalet</h2><button class="btn ghost sm" id="rtKopiera" style="margin-left:auto"><svg class="i"><use href="#i-copy"/></svg>Kopiera</button></header>
+    <p>”${esc(sag)}”</p>
+  </section>`;
+}
+function rtHist() {
+  const l = RT.hist;
+  if (!l) return '<p class="dim">Laddar …</p>';
+  if (!l.length) return '<p class="dim">Inga betyg än. Klistra in en hemsida ovanför så hamnar den här.</p>';
+  return `<div class="rt-hist">${l.map((x) => { const b = rtBetyg(x.poang); return `<div class="rt-h" data-rth="${x.id}" role="button" tabindex="0">
+    <span class="rt-hp" style="--rc:${b.c}">${rtRing(x.poang, b.c)}<b>${x.poang}</b></span>
+    <span class="t"><b>${esc(x.doman || rtDoman(x.url))}</b><span>${esc(x.foretag || x.titel || '')}</span></span>
+    <span class="m">${esc(x.av || '')} · ${nar(x.tid)}</span>
+    ${x.av === S.me || S.me === 'Max' ? `<button class="ico sm" data-rtdel="${x.id}" aria-label="Ta bort betyget"><svg class="i"><use href="#i-x"/></svg></button>` : '<span></span>'}
+  </div>`; }).join('')}</div>`;
+}
+function rtHistRita() { const el = $('#rtHist'); if (el) { el.innerHTML = rtHist(); raterKopplaHist(el); } }
+function vyRater() {
+  if (!RT.hist) hamtaBetyg();
+  const typer = { ingen: 'Ingen hemsida hittades', seg: 'Sidan är för långsam', blockerad: 'Sidan stängde dörren', trasig: 'Sidan är trasig', demo: 'Demoläge' };
+  return `
+  <div class="ringtop"><div><h2>Page Rater</h2><p>Klistra in en hemsida så betygsätter admin den på några sekunder. Du ser vad som är dåligt, vad som är bra och vad du kan säga i samtalet.</p></div></div>
+  <form class="card rt-sok" id="rtForm" autocomplete="off">
+    <svg class="i"><use href="#i-globe"/></svg>
+    <input class="in" id="rtUrl" name="url" placeholder="Klistra in en adress, t.ex. pizzerianapoli.se" value="${esc(RT.url.replace(/^https:\/\//, ''))}" inputmode="url" spellcheck="false" ${RT.laddar ? 'disabled' : ''}>
+    <button class="btn pri" ${RT.laddar ? 'disabled' : ''}><svg class="i"><use href="#i-gauge"/></svg>${RT.laddar ? 'Betygsätter …' : 'Betygsätt'}</button>
+  </form>
+  ${RT.laddar ? `<section class="card rt-scan"><div class="rt-radar"><i></i><i></i><svg class="i"><use href="#i-gauge"/></svg></div><div><b>Betygsätter ${esc(rtDoman(RT.url))}</b><ol id="rtSteg" class="rt-steg"></ol></div></section>`
+    : RT.fel ? `<section class="card rt-fel"><b>${typer[RT.fel.typ] || 'Det gick inte'}</b><p>${esc(RT.fel.t)}</p>${RT.fel.typ === 'ingen' ? '<p class="dim">Har företaget ingen fungerande hemsida? Då är det ju perfekt läge att ringa.</p>' : ''}</section>`
+    : RT.res ? rtResultat(RT.res) : ''}
+  <section class="card"><header><h2>Senaste betygen</h2><span class="mono dim">hela teamet</span></header><div id="rtHist">${rtHist()}</div></section>`;
+}
+function raterKopplaHist(rot) {
+  $$('[data-rth]', rot).forEach((el) => {
+    const visa = () => { const x = (RT.hist || []).find((h) => h.id === el.dataset.rth); if (!x?.res) return; RT.res = x.res; RT.url = x.url; RT.fel = null; RT.foretag = x.foretag_id || null; RT.sparadId = x.id; render(false); scrollTo({ top: 0, behavior: 'smooth' }); };
+    el.onclick = (e) => { if (!e.target.closest('[data-rtdel]')) visa(); };
+    el.onkeydown = (e) => { if (e.key === 'Enter') visa(); };
+  });
+  $$('[data-rtdel]', rot).forEach((b) => b.onclick = async () => {
+    const id = b.dataset.rtdel;
+    try { await api('/rater/' + id, { method: 'DELETE' }); RT.hist = RT.hist.filter((x) => x.id !== id); rtHistRita(); toast('Betyget togs bort'); }
+    catch (e) { toast(e.message, true); }
+  });
+}
+function raterKoppla(v) {
+  const form = $('#rtForm', v);
+  form.onsubmit = (e) => { e.preventDefault(); rtKor($('#rtUrl', v).value); };
+  if (!RT.laddar && !RT.res) setTimeout(() => $('#rtUrl', v)?.focus(), 50);
+  const st = $('#rtSteg', v); if (st) rtStegRita(st);
+  $('#rtKopiera', v)?.addEventListener('click', async () => { if (await kopiera(rtSagSa(RT.res))) toast('Kopierat'); });
+  $$('[data-open]', v).forEach((b) => b.onclick = () => oppna(b.dataset.open));
+  raterKopplaHist(v);
+  const tal = $('[data-rttal]', v);
+  if (tal && !tal.dataset.klar) {
+    tal.dataset.klar = 1;
+    const mal = +tal.dataset.rttal, t0 = performance.now();
+    const steg = (t) => { const p = Math.min(1, (t - t0) / 1100); tal.textContent = Math.round(mal * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(steg); };
+    requestAnimationFrame(steg);
+  }
+}
+
 function vyExempel() {
   if (EXV.lista === null) setTimeout(hamtaExempel);
   const l = EXV.lista || [];
