@@ -2255,11 +2255,6 @@ function vyRing() {
   const tb = S.data.filter(iTillbaka).length;
   const idagRingda = allaSamtal().filter((s) => s.tid >= idag() && s.av === S.me).length;
   return `
-  ${l.length ? `<ol class="howto">
-    <li><b>1</b><span>Tryck på <em>Klicka för mer information</em> vid ett företag.</span></li>
-    <li><b>2</b><span>Tryck på <em>Ringer just nu</em>. Telefonen ringer upp och teamet ser att du ringer.</span></li>
-    <li><b>3</b><span>Efter samtalet: <em>Tackade ja</em> (fyll i kunduppgifterna) eller <em>Tackade nej</em>. Svarade de inte, eller bad de dig ringa senare, hamnar företaget under <em>Ring tillbaka</em>.</span></li>
-  </ol>` : ''}
   <div class="ringtop"><div><h2>${l.length ? `${l.length} nummer att ringa` : 'Inga nya nummer att ringa'}</h2>
     <p>${l.length ? `Nya företag som ingen har ringt än · du har ringt ${idagRingda} idag` : 'Lägg till nummer så dyker de upp här.'}${tb ? ` · <button class="lnk" data-go="tillbaka">${tb} att ringa tillbaka</button>` : ''}</p></div>
     ${l.length ? '' : '<button class="btn pri" data-addnr><svg class="i"><use href="#i-plus"/></svg>Lägg till nummer</button>'}</div>
