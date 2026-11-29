@@ -361,9 +361,31 @@ button.row:hover{background:var(--s2);border-radius:10px}
 @keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
 @keyframes burst{0%{box-shadow:0 0 0 0 var(--c),0 0 90px var(--c)}100%{box-shadow:0 0 0 80px transparent,0 0 90px var(--c)}}
 #lvConf{position:fixed;inset:0;z-index:96;pointer-events:none;width:100vw;height:100vh}
-@media (max-width:1280px){.lv-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lv-center{grid-column:1/-1;order:-1}}
-@media (max-width:1080px){.live{grid-template-rows:auto}.lv-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.lv-main{grid-template-columns:minmax(0,1fr)}.lv-date{display:none}#lvFeed{max-height:62vh;min-height:220px}.lv-ticker{position:sticky;bottom:0}}
-@media (max-width:620px){.lv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-kpis .lv-k:last-child{grid-column:1/-1}.lv-top .hide-s{display:none}.lv-mini{grid-template-columns:1fr 1fr 1fr}.lv-mini b{font-size:15px}}
+/* Live 2.0 */
+.lv-k{grid-template-rows:auto auto auto;align-content:start}
+.lv-k .dl{font:500 12px var(--mono);color:var(--mute);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-k .dl.upp{color:var(--ok)}.lv-k .dl.ned{color:#e8806f}
+.lv-k .sp{position:absolute;right:16px;top:14px;width:min(34%,120px);height:30px;overflow:visible;pointer-events:none}
+.lv-k .v{position:relative;z-index:1}
+.lv-k .sp .a{fill:color-mix(in srgb,var(--c) 18%,transparent)}
+.lv-k .sp .ln{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--c))}
+.lv-center .lv-goal{width:min(100%,clamp(240px,37vh,420px));margin:auto}
+.lv-hours{height:clamp(90px,13vh,130px);margin-top:12px}
+.lv-hours .c{font:600 11px var(--mono);color:#ffb07a;min-height:13px;font-variant-numeric:tabular-nums}
+.lv-hours .b{max-width:28px}
+.lv-mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lv-mini b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lv-mini .rek.idag{border-color:rgb(255 192 97/.5);background:linear-gradient(135deg,rgb(255 192 97/.16),transparent);box-shadow:0 0 30px -10px rgb(255 192 97/.8)}
+.lv-mini .rek.idag b{color:#ffd28a}
+@media (max-width:1600px){.lv-mini{grid-template-columns:1fr 1fr}.lv-k[data-k="kr"] .sp{opacity:.55}}
+@media (max-height:950px) and (min-width:1081px){.lv-k{padding:12px 16px 13px;gap:4px}.lv-k .v{font-size:clamp(30px,3.4vw,48px)}.lv-lb{gap:4px}.lv-row{padding:4px 8px}.lv-center .lv-goal{width:min(100%,clamp(200px,31vh,360px))}}
+.lv-hor{position:absolute;left:0;right:0;bottom:44px;height:1px;background:linear-gradient(90deg,transparent,rgb(255 122 44/.75) 25%,rgb(255 200 120/.9) 50%,rgb(255 122 44/.75) 75%,transparent);box-shadow:0 0 16px 1px rgb(255 90 31/.55)}
+.lv-hor::before{content:"";position:absolute;left:10%;right:10%;bottom:0;height:160px;background:radial-gradient(ellipse at 50% 100%,rgb(255 110 40/.16),transparent 70%)}
+.lv-ticker .lab{background:#0a0a0c}
+.lv-ticker .lab::after{content:"";position:absolute;left:100%;top:0;bottom:0;width:48px;background:linear-gradient(90deg,#0a0a0c,transparent);pointer-events:none}
+@media (max-width:1280px){.lv-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lv-center{grid-column:1/-1;order:-1}.lv-center .lv-goal{width:min(100%,clamp(220px,34vh,340px))}}
+@media (max-width:1080px){.live{display:flex;flex-direction:column}.live>*{flex:none}.lv-main,.lv-side,.lv-card{min-height:auto}.lv-side{grid-template-rows:auto auto}.lv-ticker{margin-top:auto}.lv-hor{display:none}.live{grid-template-rows:auto}.lv-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.lv-main{grid-template-columns:minmax(0,1fr)}.lv-date{display:none}#lvFeed{max-height:62vh;min-height:220px}.lv-ticker{position:sticky;bottom:0}}
+@media (max-width:620px){.lv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.lv-kpis .lv-k:last-child{grid-column:1/-1}.lv-top .hide-s{display:none}.lv-mini{grid-template-columns:1fr 1fr}.lv-mini b{font-size:15px}.lv-k .sp{width:34%;height:26px;top:12px;right:12px}.lv-k .dl{font-size:11px}.lv-k .l em{display:none}}
 @media (prefers-reduced-motion:reduce){.lv-orb,.lv-ring::before,.lv-ring::after,.lv-orbit,.lv-orbit .o .av,.lv-bg::before,.lv-tk{animation:none!important}}
 
 .mbox.wide{width:min(1080px,100%);min-height:min(720px,calc(100dvh - 40px));padding:0;gap:0;display:block}
@@ -1292,7 +1314,7 @@ button.jb:hover{background:rgb(255 255 255/.04)}
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="live" id="live" hidden aria-label="Live dashboard">
-  <div class="lv-bg"><canvas id="lvEmbers"></canvas><span class="lv-orb"></span><span class="lv-orb b"></span><span class="lv-orb c"></span></div>
+  <div class="lv-bg"><canvas id="lvEmbers"></canvas><span class="lv-orb"></span><span class="lv-orb b"></span><span class="lv-orb c"></span><i class="lv-hor"></i></div>
   <header class="lv-top">
     <svg viewBox="13 14 372 88" class="wm" aria-label="Kantljus"><use class="b" href="#wm"/><use class="f2" href="#wm"/></svg>
     <span class="lv-pill"><i></i>LIVE</span>
@@ -1316,7 +1338,7 @@ button.jb:hover{background:rgb(255 255 255/.04)}
         <div class="lv-goal-in"><span class="gn odo" id="lvGoalN"></span><span class="of">av <span id="lvGoalMal">50</span> samtal idag</span><span class="left" id="lvGoalLeft"></span></div>
       </div>
       <div class="lv-hours" id="lvHours"></div>
-      <div class="lv-mini"><div><span class="l">Senaste ja</span><b id="lvLastJa">–</b></div><div><span class="l">Svarade</span><b id="lvHit">0 %</b></div><div><span class="l">Senaste timmen</span><b id="lvPace">0</b></div></div>
+      <div class="lv-mini"><div><span class="l">Senaste ja</span><b id="lvLastJa">–</b></div><div><span class="l">Svarade</span><b id="lvHit">0 %</b></div><div><span class="l">Senaste timmen</span><b id="lvPace">0</b></div><div class="rek"><span class="l">Dagsrekord</span><b id="lvRek">–</b></div></div>
     </section>
     <div class="lv-side">
       <section class="lv-card"><h3><span style="width:7px;height:7px;border-radius:50%;background:#ff4a1c;display:inline-block;animation:ping 1.6s infinite"></span>Ringer just nu</h3><div class="lv-now" id="lvNow"></div><div class="lv-jobb" id="lvJobb"></div></section>
@@ -3370,6 +3392,46 @@ function liveMini() {
   const svarade = samt.filter((s) => s.utfall !== 'inget_svar').length;
   $('#lvHit').textContent = samt.length ? Math.round((svarade / samt.length) * 100) + ' %' : '–';
   $('#lvPace').textContent = allaSamtal().filter((s) => Date.now() - new Date(s.tid) < 36e5).length + ' samtal';
+  const dagar = new Map();
+  for (const s of allaSamtal()) { const d = isoDag(new Date(s.tid)); dagar.set(d, (dagar.get(d) || 0) + 1); }
+  let bast = ['', 0];
+  for (const [d, n] of dagar) if (n > bast[1] || (n === bast[1] && d === d0)) bast = [d, n];
+  const rek = $('#lvRek'), arIdag = bast[0] === d0 && bast[1] > 0;
+  rek.parentElement.classList.toggle('idag', arIdag);
+  rek.textContent = bast[1] ? (arIdag ? `${bast[1]} · idag!` : `${bast[1]} · ${new Date(bast[0]).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short' })}`) : '–';
+}
+function kurva(v) {
+  const mx = Math.max(1, ...v), n = v.length - 1 || 1;
+  const pt = v.map((y, i) => [(i / n) * 100, 30 - (y / mx) * 26]);
+  const d = pt.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join('');
+  return `<path class="a" d="${d}L100 32L0 32Z"/><path class="ln" d="${d}" vector-effect="non-scaling-stroke"/>`;
+}
+/* Jämför med samma tid igår (och samma dag förra månaden) + minikurvor */
+function liveJamfor(samt, intj) {
+  const nu = new Date(), igar = new Date(nu - 864e5), d0 = idag(), d1 = isoDag(igar), grans = igar.toISOString();
+  const alla = allaSamtal();
+  const ig = alla.filter((s) => s.tid >= d1 && s.tid < d0 && s.tid <= grans);
+  const diff = (a, b, ord) => { const x = a - b; return { t: x ? `${x > 0 ? '+' : '−'}${Math.abs(x)} ${ord}` : `samma som igår`, c: x > 0 ? 'upp' : x < 0 ? 'ned' : '' }; };
+  const tim = Array.from({ length: 12 }, (_, i) => i + 8);
+  const nuH = nu.getHours(), timNu = tim.filter((t) => t <= nuH);
+  // dagen hittills, ackumulerat: kurvan växer under dagen
+  const perTim = (l) => { if (timNu.length < 2) return null; let x = 0; return timNu.map((t) => (x += l.filter((s) => new Date(s.tid).getHours() === t).length)); };
+  const o = {
+    samtal: { ...diff(samt.length, ig.length, 'mot igår'), sp: perTim(samt) },
+    ja: { ...diff(unikaForetag(samt.filter(jaNu)), unikaForetag(ig.filter(jaNu)), 'mot igår'), sp: perTim(samt.filter(jaNu)) },
+    nej: { ...diff(unikaForetag(samt.filter(nejNu)), unikaForetag(ig.filter(nejNu)), 'mot igår'), sp: perTim(samt.filter(nejNu)) },
+  };
+  o.nej.c = '';
+  const vecka = isoDag(new Date(nu - 7 * 864e5));
+  const nyaK = unikaForetag(alla.filter((s) => s.tid >= vecka && s.utfall === 'kund'));
+  o.kunder = { t: nyaK ? `+${nyaK} senaste veckan` : 'Nästa kan bli din', c: nyaK ? 'upp' : '' };
+  const [m0] = periodGrans('manad'), [f0, f1] = periodGrans('manad', 1), dag = nu.getDate();
+  const forra = S.poster.filter((p) => p.typ === 'in' && p.datum >= f0 && p.datum < f1 && +p.datum.slice(8, 10) <= dag).reduce((a, p) => a + p.belopp, 0);
+  const dagar = Array.from({ length: dag }, (_, i) => i + 1);
+  let sum = 0;
+  const kum = dagar.map((d) => (sum += S.poster.filter((p) => p.typ === 'in' && p.datum >= m0 && +p.datum.slice(8, 10) === d).reduce((a, p) => a + p.belopp, 0)));
+  o.kr = { t: forra || intj ? (intj >= forra ? `+${kr(intj - forra)} mot förra månaden` : `−${kr(forra - intj)} mot förra månaden`) : 'Första pengarna väntar', c: intj > forra ? 'upp' : intj < forra ? 'ned' : '', sp: kum.length > 1 ? kum : null };
+  return o;
 }
 function liveRita() {
   if (!LV.pa) return;
@@ -3389,11 +3451,17 @@ function liveRita() {
   ];
   const box = $('#lvKpis');
   if (!box.children.length) {
-    box.innerHTML = k.map(([id, l, , suf, c]) => { const klick = ['samtal', 'ja', 'nej', 'kunder'].includes(id) && (id !== 'kunder' || kanKunder()); return `<${klick ? 'button type="button"' : 'div'} class="lv-k${klick ? ' klick' : ''}" data-k="${id}" style="--c:${c}"><span class="l">${l}${klick ? '<em>Visa</em>' : ''}</span><span class="v"><span class="odo" data-v></span>${suf ? `<small>${suf}</small>` : ''}</span></${klick ? 'button' : 'div'}>`; }).join('');
+    box.innerHTML = k.map(([id, l, , suf, c]) => { const klick = ['samtal', 'ja', 'nej', 'kunder'].includes(id) && (id !== 'kunder' || kanKunder()); return `<${klick ? 'button type="button"' : 'div'} class="lv-k${klick ? ' klick' : ''}" data-k="${id}" style="--c:${c}"><span class="l">${l}${klick ? '<em>Visa</em>' : ''}</span><span class="v"><span class="odo" data-v></span>${suf ? `<small>${suf}</small>` : ''}</span><span class="dl" data-dl></span><svg class="sp" data-sp viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"></svg></${klick ? 'button' : 'div'}>`; }).join('');
     $$('.lv-k.klick', box).forEach((b) => b.onclick = () => liveLista(b.dataset.k));
   }
+  const ext = liveJamfor(samt, intj);
   for (const [id, , v] of k) {
     const el = $(`[data-k="${id}"]`, box);
+    const x = ext[id] || {};
+    const dl = $('[data-dl]', el);
+    if (dl.dataset.t !== (x.t || '')) { dl.dataset.t = x.t || ''; dl.className = 'dl' + (x.c ? ' ' + x.c : ''); dl.innerHTML = x.t || '&nbsp;'; }
+    const sp = $('[data-sp]', el), spK = (x.sp || []).join();
+    if (sp.dataset.k !== spK) { sp.dataset.k = spK; sp.innerHTML = x.sp ? kurva(x.sp) : ''; }
     if (LV.sist[id] !== v) {
       odo($('[data-v]', el), v);
       if (!LV.forst) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 1400); }
@@ -3427,8 +3495,8 @@ function liveRita() {
   const per = tim.map((t) => samt.filter((s) => new Date(s.tid).getHours() === t).length);
   const maxH = Math.max(3, ...per);
   const hb = $('#lvHours');
-  if (!hb.children.length) hb.innerHTML = tim.map((t) => `<div class="h" data-h="${t}"><span class="b" style="height:3px"></span><span class="lb">${t % 2 === 0 ? pad(t) : '&nbsp;'}</span></div>`).join('');
-  tim.forEach((t, i) => { const el = $(`[data-h="${t}"]`, hb); el.classList.toggle('nu', t === nuH); el.title = `${pad(t)}–${pad(t + 1)}: ${per[i]} samtal`; requestAnimationFrame(() => ($('.b', el).style.height = Math.max(3, (per[i] / maxH) * 56) + 'px')); });
+  if (!hb.children.length) hb.innerHTML = tim.map((t) => `<div class="h" data-h="${t}"><span class="c"></span><span class="b" style="height:3px"></span><span class="lb">${t % 2 === 0 ? pad(t) : '&nbsp;'}</span></div>`).join('');
+  tim.forEach((t, i) => { const el = $(`[data-h="${t}"]`, hb); el.classList.toggle('nu', t === nuH); el.title = `${pad(t)}–${pad(t + 1)}: ${per[i]} samtal`; $('.c', el).textContent = per[i] || ''; requestAnimationFrame(() => ($('.b', el).style.height = Math.max(3, (per[i] / maxH) * 56) + 'px')); });
   liveMini();
   // --- händelser
   const feed = $('#lvFeed');
