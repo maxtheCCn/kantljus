@@ -1905,7 +1905,14 @@ async function ovKarta(v) {
     OV.mark.set(f.id, { m, k });
   }
   for (const [id, x] of OV.mark) if (!synliga.has(id)) { OV.lager.removeLayer(x.m); OV.mark.delete(id); }
-  if (!OV.anpassad && pts.length) { OV.anpassad = true; OV.karta.fitBounds(pts, { padding: [30, 30], maxZoom: 15 }); }
+  if (!OV.anpassad && pts.length) {
+    // Fokusera där de flesta ligger: ta bort prickar som ligger långt från mitten (fel adresser, andra städer)
+    const med = (l) => { const x = [...l].sort((a, b) => a - b); return x[Math.floor(x.length / 2)]; };
+    const mla = med(pts.map((p) => p[0])), mln = med(pts.map((p) => p[1]));
+    const nara = pts.filter(([la, ln]) => Math.abs(la - mla) < 0.025 && Math.abs(ln - mln) < 0.05);
+    OV.anpassad = true;
+    OV.karta.fitBounds(nara.length >= 3 ? nara : pts, { padding: [24, 24], maxZoom: 15 });
+  }
 }
 function ovPort(v) {
   const host = $('#ovPort', v);
