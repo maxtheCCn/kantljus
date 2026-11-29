@@ -1102,6 +1102,29 @@ button.jb:hover{background:rgb(255 255 255/.04)}
 
 
 
+/* ---------- Page Rater i samtalskortet ---------- */
+.ck-rtk{grid-column:1/-1;--kl:rgb(255 90 31/.35);--kx:linear-gradient(100deg,rgb(255 90 31/.1),transparent 70%);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ck-rtk .i{color:#ff9a62}
+.ck-rtk:disabled{opacity:.7;cursor:progress}
+.ck-rt{grid-column:1/-1;border:1px solid var(--line2);border-radius:14px;background:var(--bg);padding:14px 16px}
+.ck-rt-load{display:flex;align-items:center;gap:14px}
+.ck-rt-load .rt-radar{width:44px;height:44px}
+.ck-rt-load .rt-radar .i{width:20px;height:20px}
+.ck-rt-msg b{display:block;font-size:15px}
+.ck-rt-msg p{margin:4px 0 10px;color:var(--mute);font-size:13.5px;line-height:1.45}
+.ck-rt-msg p a{color:#ffb07a}
+.ck-rt-k{display:flex;gap:8px;flex-wrap:wrap}
+.ck-rt-in{display:flex;gap:8px;margin-bottom:8px}
+.ck-rt-in .in{flex:1;min-width:0}
+.ck-rt-top{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center}
+.ck-rt-ring{width:52px;height:52px}
+.ck-rt-ring b{font-size:15px}
+.ck-rt-top div b{display:block;font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.ck-rt-top div a{display:block;font-weight:600;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck-rt-top div small{display:block;color:var(--dim);font-size:12px}
+.ck-rt-res ul{margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:3px;font-size:13.5px;color:var(--mute)}
+.ck-rt-res ul li::marker{color:#ff5a4a}
+.ck-rt-sag{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgb(255 90 31/.07);font-size:13.5px;line-height:1.5;color:var(--ink)}
 /* ---------- Page Rater ---------- */
 .rt-sok{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 20px;margin-bottom:16px}
 .rt-sok>.i{width:20px;height:20px;color:var(--mute);flex:none}
@@ -1602,6 +1625,7 @@ function toast(t, err) {
 function setSync(ok, t) { $('#sync').classList.toggle('off', !ok); $('#syncT').textContent = t; }
 function modal(html, cls) { const b = $('#mbox'); b.className = 'mbox' + (cls ? ' ' + cls : ''); b.innerHTML = html; $('#modal').classList.add('on'); setTimeout(() => $('#mbox [autofocus]')?.focus(), 30); }
 function stangModal() { S.ckId = null; $('#modal').classList.remove('on'); }
+document.addEventListener('click', (e) => { const k = e.target.closest('[data-rtkort]'); if (k) { e.preventDefault(); rtKortKor(k.dataset.rtkort); } });
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-rater]'); if (!b) return; const f = S.data.find((x) => x.id === b.dataset.rater); if (!f?.webb) return; e.preventDefault(); stangModal(); stangLada(); rtKor(f.webb, f.id); });
 $('#modal').addEventListener('mousedown', (e) => { if (e.target.id === 'modal' && S.me) stangModal(); });
 
@@ -2346,6 +2370,7 @@ function ringKort(id) {
   const f = S.data.find((x) => x.id === id);
   if (!f) return;
   S.ckId = id;
+  setTimeout(() => { if (RT.hist) rtKortRita(id); else hamtaBetyg().then(() => rtKortRita(id)); }, 0);
   const tel = siffror(f.telefon);
   const upptagen = ringerAktiv(f) && f.ringer.av !== S.me;
   const min = ringerAktiv(f) && f.ringer.av === S.me;
@@ -2399,7 +2424,8 @@ function ringKort(id) {
         <div class="ck-grid">
           <a class="ck-tile" href="${karta}" target="_blank" rel="noopener"><svg class="i"><use href="#i-globe"/></svg><span><small>Adress</small>${esc(f.ort || 'Visa på kartan')}</span><em>Karta ↗</em></a>
           <a class="ck-tile" href="${f.webb ? esc(/^https?:/.test(f.webb) ? f.webb : 'https://' + f.webb) : sok}" target="_blank" rel="noopener"><svg class="i"><use href="#i-search"/></svg><span><small>Hemsida${f.hemsidaBetyg ? ` · betyg ${esc(f.hemsidaBetyg)}/5` : ''}</small>${f.webb ? esc(f.webb.replace(/^https?:\/\//, '')) : f.hemsidaNotis ? 'Ingen hemsida' : 'Kolla deras sajt innan du ringer'}</span><em>${f.webb ? 'Öppna ↗' : 'Googla ↗'}</em></a>
-          ${f.webb ? (() => { const sb = (RT.hist || []).find((x) => x.foretag_id === f.id || x.doman === rtDoman(f.webb)); return `<button type="button" class="ck-tile" data-rater="${f.id}"><svg class="i"><use href="#i-gauge"/></svg><span><small>Page Rater</small>${sb ? `${sb.poang}/100 · ${rtBetyg(sb.poang).t}` : 'Betygsätt sajten'}</span><em>${sb ? 'Igen' : 'Kör'} →</em></button>`; })() : ''}
+          ${(() => { const sb = rtSenast(f); return `<button type="button" class="ck-tile ck-rtk" data-rtkort="${f.id}"><svg class="i"><use href="#i-gauge"/></svg><span><small>Page Rater${sb ? ` · senast ${sb.poang}/100` : ''}</small>${f.webb ? 'Betygsätt deras sajt' : 'Hitta och betygsätt deras sajt'}</span><em>${sb ? 'Igen →' : 'Kör →'}</em></button>`; })()}
+          <div class="ck-rt" id="ckRt" hidden></div>
           ${f.hemsidaNotis ? `<div class="ck-tile ck-wide" style="grid-column:1/-1;border-color:rgb(255 90 31/.35);background:linear-gradient(100deg,rgb(255 90 31/.08),transparent 70%),var(--bg)"><svg class="i" style="color:#ff9a66"><use href="#i-search"/></svg><span><small>Vad som är dåligt med sajten</small>${esc(f.hemsidaNotis)}</span></div>` : ''}
           <div class="ck-tile"><svg class="i"><use href="#i-cal"/></svg><span><small>Status</small>${st[1]}${hist.length ? ' · ' + nar(hist[0].tid) : ''}</span></div>
           <div class="ck-tile"><svg class="i"><use href="#i-chat"/></svg><span><small>Samtal hittills</small>${hist.length ? hist.length + (hist.length === 1 ? ' samtal' : ' samtal') : 'Inga än'}</span></div>
@@ -4358,6 +4384,22 @@ async function rtKor(url, foretagId) {
   clearInterval(RT.t); RT.t = setInterval(() => { RT.steg = Math.min(RT_STEG.length - 1, RT.steg + 1); const el = $('#rtSteg'); if (el) rtStegRita(el); }, 420);
   const start = performance.now();
   try {
+    const { m, html } = await rtHamta(url);
+    const res = rtAnalys(html, m);
+    res.url = m.slut || url; res.doman = rtDoman(res.url);
+    const vanta = 1500 - (performance.now() - start);
+    if (vanta > 0) await new Promise((x) => setTimeout(x, vanta));
+    RT.res = res;
+    rtSpara(res, RT.foretag ? S.data.find((x) => x.id === RT.foretag) : null);
+  } catch (e) {
+    RT.fel = { t: e.message, typ: e.typ || '' };
+  }
+  clearInterval(RT.t); RT.laddar = false;
+  if (S.view === 'rater') render(false);
+}
+/* Hämtar en sida via servern och avkodar den rätt (även gamla sidor i latin-1) */
+async function rtHamta(url) {
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
     if (S.demo) throw Object.assign(new Error('Page Rater fungerar bara när du är inloggad på riktigt, inte i demoläget.'), { typ: 'demo' });
     const r = await fetch('/api/rater/hamta?url=' + encodeURIComponent(url), { credentials: 'same-origin' });
     if (r.status === 401) { visaLogin('Du har loggats ut. Logga in igen.'); throw new Error('Inte inloggad'); }
@@ -4373,22 +4415,96 @@ async function rtKor(url, foretagId) {
     if (m.status >= 400 && /just a moment|cf-chl|captcha|attention required/i.test(html)) throw Object.assign(new Error('Sidan blockerar automatiska besök, så den gick inte att betygsätta. Öppna den själv och kolla.'), { typ: 'blockerad' });
     if (m.status >= 500) throw Object.assign(new Error(`Sidan är trasig just nu (fel ${m.status}). Det är i sig ett bra samtalsämne!`), { typ: 'trasig' });
     if (!html.trim()) throw Object.assign(new Error('Sidan var tom.'), { typ: 'tom' });
-    const res = rtAnalys(html, m);
-    res.url = m.slut || url; res.doman = rtDoman(res.url);
-    const vanta = 1500 - (performance.now() - start);
-    if (vanta > 0) await new Promise((x) => setTimeout(x, vanta));
-    RT.res = res;
-    if (!S.demo) {
-      const f = RT.foretag ? S.data.find((x) => x.id === RT.foretag) : null;
-      api('/rater', { method: 'POST', body: JSON.stringify({ url: res.url, doman: res.doman, poang: res.poang, titel: res.info.titel.slice(0, 120), byggd: res.info.byggd, foretag_id: f?.id || '', foretag: f?.namn || '', res }) })
-        .then((rad) => { RT.sparadId = rad.id; RT.hist = [rad, ...(RT.hist || []).filter((x) => x.id !== rad.id)]; if (S.view === 'rater' && !RT.laddar) rtHistRita(); })
-        .catch(() => {});
+    return { m, html };
+}
+function rtSpara(res, f) {
+  if (S.demo) return;
+  api('/rater', { method: 'POST', body: JSON.stringify({ url: res.url, doman: res.doman, poang: res.poang, titel: res.info.titel.slice(0, 120), byggd: res.info.byggd, foretag_id: f?.id || '', foretag: f?.namn || '', res }) })
+    .then((rad) => { RT.sparadId = rad.id; RT.hist = [rad, ...(RT.hist || []).filter((x) => x.id !== rad.id)]; if (S.view === 'rater' && !RT.laddar) rtHistRita(); })
+    .catch(() => {});
+}
+
+/* ---- Page Rater direkt i samtalskortet: letar upp sajten och betygsätter den ---- */
+const RTK = {};
+const rtSenast = (f) => (RT.hist || []).find((x) => x.foretag_id === f.id || (f.webb && x.doman === rtDoman(f.webb)));
+const GENERISKA = new Set(['pizzeria', 'restaurang', 'restaurant', 'frisor', 'frisör', 'salong', 'cafe', 'café', 'kafe', 'bageri', 'konditori', 'butik', 'studio', 'klinik', 'tandvard', 'tandvård', 'bar', 'och', 'the', 'stockholm', 'sverige', 'service', 'group', 'gruppen']);
+function rtMatch(f, html) {
+  const sidaSiffror = html.replace(/\D/g, '');
+  let t = (f.telefon || '').replace(/\D/g, '');
+  if (t.startsWith('46')) t = t.slice(2);
+  t = t.replace(/^0+/, '');
+  if (t.length >= 7 && sidaSiffror.includes(t)) return 'saker';
+  const lag = html.toLowerCase();
+  const ord = (f.namn || '').toLowerCase().split(/[^a-zåäöéü0-9]+/).filter((w) => w.length >= 4 && !GENERISKA.has(w));
+  return ord.length && ord.some((w) => lag.includes(w)) ? 'trolig' : null;
+}
+async function rtKortKor(fid, egenUrl) {
+  const f = S.data.find((x) => x.id === fid);
+  if (!f) return;
+  const st = RTK[fid] = { laddar: true, steg: egenUrl || f.webb ? 'Hämtar deras sajt' : 'Letar efter deras hemsida' };
+  rtKortRita(fid);
+  try {
+    if (S.demo) throw new Error('Page Rater fungerar bara när du är inloggad på riktigt, inte i demoläget.');
+    let kand;
+    if (egenUrl) kand = [egenUrl];
+    else if (f.webb) kand = [f.webb];
+    else kand = (await api('/rater/hitta?namn=' + encodeURIComponent(f.namn || '') + '&ort=' + encodeURIComponent(f.ort || ''))).kandidater || [];
+    let bast = null, sistaFel = null;
+    for (const u of kand.slice(0, 6)) {
+      st.steg = 'Kollar ' + rtDoman(u); rtKortRita(fid);
+      let h;
+      try { h = await rtHamta(u); } catch (e) { sistaFel = e; continue; }
+      const match = egenUrl || f.webb ? 'saker' : rtMatch(f, h.html);
+      if (match === 'saker') { bast = { u, h }; break; }
+      if (match === 'trolig' && !bast) bast = { u, h, fraga: true };
     }
-  } catch (e) {
-    RT.fel = { t: e.message, typ: e.typ || '' };
+    if (!bast) { Object.assign(st, { laddar: false, ingen: true, fel: (egenUrl || f.webb) && sistaFel ? sistaFel.message : '' }); rtKortRita(fid); return; }
+    if (bast.fraga) { Object.assign(st, { laddar: false, fraga: bast }); rtKortRita(fid); return; }
+    await rtKortKlar(fid, bast);
+  } catch (e) { Object.assign(st, { laddar: false, ingen: true, fel: e.message }); rtKortRita(fid); }
+}
+async function rtKortKlar(fid, bast) {
+  const f = S.data.find((x) => x.id === fid), st = RTK[fid];
+  const res = rtAnalys(bast.h.html, bast.h.m);
+  res.url = bast.h.m.slut || bast.u; res.doman = rtDoman(res.url);
+  Object.assign(st, { laddar: false, fraga: null, ingen: false, fel: '', res });
+  rtKortRita(fid);
+  rtSpara(res, f);
+  if (f && !f.webb) { try { await db.spara({ ...f, webb: res.doman }); } catch {} }
+}
+function rtKortRita(fid) {
+  const el = $('#ckRt');
+  if (!el || S.ckId !== fid) return;
+  const f = S.data.find((x) => x.id === fid);
+  const st = RTK[fid];
+  const sb = !st && f ? rtSenast(f) : null;
+  const knapp = $('[data-rtkort]');
+  if (knapp) { knapp.disabled = !!st?.laddar; $('em', knapp).textContent = st?.laddar ? '…' : st?.res || sb ? 'Igen →' : 'Kör →'; }
+  if (!st && !sb?.res) { el.hidden = true; return; }
+  el.hidden = false;
+  const sok = 'https://www.google.com/search?q=' + encodeURIComponent((f?.namn || '') + ' ' + (f?.ort || 'Stockholm'));
+  if (st?.laddar) { el.innerHTML = `<div class="ck-rt-load"><span class="rt-radar"><i></i><i></i><svg class="i"><use href="#i-gauge"/></svg></span><b>${esc(st.steg)} …</b></div>`; return; }
+  if (st?.fraga) {
+    el.innerHTML = `<div class="ck-rt-msg"><b>Hittade troligen deras sajt</b><p><a href="${esc(st.fraga.h.m.slut || st.fraga.u)}" target="_blank" rel="noopener">${esc(rtDoman(st.fraga.u))} ↗</a> – telefonnumret stod inte på sidan, så kolla att det är rätt.</p><div class="ck-rt-k"><button class="btn pri sm" data-rtja>Ja, betygsätt den</button><button class="btn ghost sm" data-rtnej>Nej, fel sajt</button></div></div>`;
+    $('[data-rtja]', el).onclick = () => rtKortKlar(fid, st.fraga);
+    $('[data-rtnej]', el).onclick = () => { Object.assign(st, { fraga: null, ingen: true }); rtKortRita(fid); };
+    return;
   }
-  clearInterval(RT.t); RT.laddar = false;
-  if (S.view === 'rater') render(false);
+  if (st?.ingen) {
+    el.innerHTML = `<div class="ck-rt-msg"><b>${st.fel ? 'Det gick inte att betygsätta' : 'Hittade ingen hemsida automatiskt'}</b><p>${st.fel ? esc(st.fel) : 'Kanske har de ingen alls – då är det perfekt läge att ringa. Vet du adressen? Klistra in den här.'}</p>
+      <form class="ck-rt-in" data-rtegen><input class="in" name="u" placeholder="deras-sajt.se" inputmode="url" spellcheck="false"><button class="btn pri sm">Betygsätt</button></form>
+      <a class="lnk" href="${sok}" target="_blank" rel="noopener">Sök efter dem på Google ↗</a></div>`;
+    $('[data-rtegen]', el).onsubmit = (e) => { e.preventDefault(); const u = e.target.u.value.trim(); if (u) rtKortKor(fid, u); };
+    return;
+  }
+  const r = st?.res || sb.res, b = rtBetyg(r.poang);
+  el.innerHTML = `<div class="ck-rt-res" style="--rc:${b.c}">
+    <div class="ck-rt-top"><span class="rt-hp ck-rt-ring">${rtRing(r.poang, b.c)}<b>${r.poang}</b></span>
+      <div><b style="color:${b.c}">${b.t}</b><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.doman)} ↗</a>${sb && !st ? `<small>${esc(sb.av || '')} betygsatte ${nar(sb.tid)}</small>` : ''}</div>
+      <button class="btn ghost sm" data-rtfull>Visa allt</button></div>
+    ${r.dalig.length ? `<ul>${r.dalig.slice(0, 3).map((x) => `<li>${esc(x.t)}</li>`).join('')}</ul>` : ''}
+    <p class="ck-rt-sag">”${esc(rtSagSa(r))}”</p></div>`;
+  $('[data-rtfull]', el).onclick = () => { RT.res = r; RT.url = r.url; RT.fel = null; RT.laddar = false; RT.foretag = fid; stangModal(); ga('rater'); };
 }
 function rtStegRita(el) {
   el.innerHTML = RT_STEG.map((t, i) => `<li class="${i < RT.steg ? 'klar' : i === RT.steg ? 'nu' : ''}"><i></i>${t}</li>`).join('');

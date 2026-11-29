@@ -411,6 +411,52 @@ export async function onRequest({ request, env, params }) {
     // så att varje anrop håller sig långt under gratisplanens 10 ms CPU-tid.
     if (delar[0] === 'rater') {
       if (viaNyckel) return svar({ fel: 'Page Rater finns bara inne i admin' }, 403);
+      const UA = 'Mozilla/5.0 (compatible; KantljusPageRater/1.0; +https://kantljus.se)';
+      const hamta = (u, ms, extra = {}) => {
+        const ac = new AbortController();
+        const t = setTimeout(() => ac.abort(), ms);
+        return fetch(u, { redirect: 'follow', ...extra, signal: ac.signal, headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5', 'accept-language': 'sv-SE,sv;q=0.9,en;q=0.5' } }).finally(() => clearTimeout(t));
+      };
+      // GET /api/rater/hitta?namn=&ort= – gissar företagets hemsida (gratis: provar adresser utifrån namnet + OpenStreetMap).
+      // Vilken av dem som är rätt avgörs i webbläsaren genom att leta efter företagets telefonnummer på sidan.
+      if (delar[1] === 'hitta' && delar.length === 2 && metod === 'GET') {
+        const namn = (url.searchParams.get('namn') || '').slice(0, 120);
+        const ort = (url.searchParams.get('ort') || '').slice(0, 160);
+        const ren = (x) => x.toLowerCase().replace(/[åäà]/g, 'a').replace(/[öø]/g, 'o').replace(/[éèë]/g, 'e').replace(/ü/g, 'u').replace(/&/g, ' och ').replace(/[^a-z0-9]+/g, ' ').trim();
+        const BORT = new Set(['ab', 'hb', 'kb', 'aktiebolag', 'handelsbolag', 'ek', 'ekonomisk', 'forening', 'i', 'sverige', 'sweden']);
+        const ord = ren(namn).split(' ').filter((w) => w && !BORT.has(w)).slice(0, 4);
+        if (!ord.length) return svar({ kandidater: [] });
+        const stad = ren(ort).split(' ').filter((w) => /^[a-z]{3,}$/.test(w)).pop() || '';
+        const bas = [ord.join('')];
+        if (ord.length > 1) bas.push(ord.join('-'));
+        if (ord.includes('och')) bas.push(ord.filter((w) => w !== 'och').join(''));
+        if (stad && !ord.includes(stad)) bas.push(ord.join('') + stad);
+        const ok = (x) => x.length >= 3 && x.length <= 40;
+        const domaner = [...new Set([...bas.filter(ok).map((x) => x + '.se'), ...bas.slice(0, 2).filter(ok).flatMap((x) => [x + '.com', x + '.nu'])])].slice(0, 8);
+        const prova = async (d) => {
+          for (const proto of ['https://', 'http://']) {
+            try {
+              const r = await hamta(proto + d + '/', 6000);
+              r.body?.cancel();
+              if (r.status === 530) return null;
+              if (r.ok && /html/i.test(r.headers.get('content-type') || 'html')) return r.url || proto + d + '/';
+            } catch {}
+          }
+          return null;
+        };
+        const osmAc = new AbortController();
+        const osmT = setTimeout(() => osmAc.abort(), 5000);
+        const osm = fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&extratags=1&limit=3&countrycodes=se&q=' + encodeURIComponent(namn + (stad ? ', ' + stad : '')),
+          { signal: osmAc.signal, headers: { 'User-Agent': 'kantljus-admin/1 (https://kantljus.se)', Referer: 'https://kantljus.se/' } })
+          .then((r) => (r.ok ? r.json() : [])).then((l) => l.map((x) => x?.extratags?.website || x?.extratags?.['contact:website']).filter((w) => typeof w === 'string' && /^https?:\/\//i.test(w))).catch(() => []).finally(() => clearTimeout(osmT));
+        const [fran, hittade] = await Promise.all([osm, Promise.all(domaner.map(prova))]);
+        const sett = new Set(), kandidater = [];
+        for (const u of [...fran, ...hittade.filter(Boolean)]) {
+          let h; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch { continue; }
+          if (!sett.has(h)) { sett.add(h); kandidater.push(u); }
+        }
+        return svar({ kandidater: kandidater.slice(0, 6), provade: domaner });
+      }
       if (delar[1] === 'hamta' && delar.length === 2 && metod === 'GET') {
         let mal;
         try { mal = new URL((url.searchParams.get('url') || '').trim()); } catch { return svar({ fel: 'Det där ser inte ut som en hemsideadress' }, 400); }
@@ -418,12 +464,6 @@ export async function onRequest({ request, env, params }) {
         if (!/^https?:$/.test(mal.protocol) || mal.username || mal.password || !vard.includes('.') || /^[\d.]+$/.test(vard) || vard.includes(':') || /(^|\.)(localhost|local|internal|lan|home)$/.test(vard)) {
           return svar({ fel: 'Det där ser inte ut som en hemsideadress' }, 400);
         }
-        const UA = 'Mozilla/5.0 (compatible; KantljusPageRater/1.0; +https://kantljus.se)';
-        const hamta = (u, ms, extra = {}) => {
-          const ac = new AbortController();
-          const t = setTimeout(() => ac.abort(), ms);
-          return fetch(u, { redirect: 'follow', ...extra, signal: ac.signal, headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5', 'accept-language': 'sv-SE,sv;q=0.9,en;q=0.5' } }).finally(() => clearTimeout(t));
-        };
         const t0 = Date.now();
         let r;
         try { r = await hamta(mal.href, 12000); }
