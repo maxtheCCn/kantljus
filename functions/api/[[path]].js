@@ -429,6 +429,8 @@ export async function onRequest({ request, env, params }) {
         try { r = await hamta(mal.href, 12000); }
         catch (e) { return svar({ fel: e?.name === 'AbortError' ? 'Sidan svarade inte på 12 sekunder.' : 'Hittade ingen sida på den adressen.', typ: e?.name === 'AbortError' ? 'seg' : 'ingen' }, 502); }
         const ms = Date.now() - t0;
+        // 530 = Cloudflare hittade ingen server bakom adressen (domänen pekar ingenstans)
+        if (r.status === 530) { r.body?.cancel(); return svar({ fel: 'Hittade ingen sida på den adressen.', typ: 'ingen' }, 502); }
         const typ = r.headers.get('content-type') || '';
         if (typ && !/html|xml|text\/plain/i.test(typ)) { r.body?.cancel(); return svar({ fel: 'Länken går till en fil, inte en hemsida.', typ: 'fil' }, 415); }
         const langd = +(r.headers.get('content-length') || 0);
