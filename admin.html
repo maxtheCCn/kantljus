@@ -541,6 +541,156 @@ article.cc:focus-visible{outline:2px solid var(--glod);outline-offset:2px}
 .telflik .mono{font-size:11.5px;color:var(--dim);padding:1px 7px;border-radius:999px;background:rgb(255 255 255/.06)}
 .telflik button[aria-selected="true"] .mono{color:#ffb37a;background:rgb(255 90 31/.18)}
 @media (max-width:820px){.telflik{width:auto;margin-inline:-2px}.telflik button{flex:1;justify-content:center;padding:9px 10px;font-size:13.5px}}
+.ov{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;grid-auto-flow:dense}
+.ov-k{position:relative;isolation:isolate;background:linear-gradient(180deg,rgb(255 255 255/.025),transparent 40%),var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px 22px;min-width:0;overflow:hidden}
+.ov-k::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),rgb(255 170 90/.95),rgb(255 90 31/.4) 35%,transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.ov-k::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgb(255 120 50/.07),transparent 45%);pointer-events:none;z-index:0}
+.ov-k>*{position:relative;z-index:1}
+.ov-k>header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ov-k>header h2{margin:0;font:600 15px/1.2 var(--sans);letter-spacing:-.01em}
+.ov-k>header .mono{margin-left:auto;color:var(--dim);font-size:12px}
+.ov-start .ov-k{animation:ovIn .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 60ms)}
+@keyframes ovIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.ov-hero{grid-column:1/-1;padding:34px 36px 30px;min-height:250px;border-color:rgb(255 255 255/.09)}
+.ov-sky{position:absolute!important;inset:0;z-index:0!important;pointer-events:none}
+.ov-sky i{position:absolute;display:block}
+.ov-sky .sol{width:420px;height:420px;border-radius:50%;right:6%;top:-140px;filter:blur(10px);opacity:.9}
+.ov-sky .stj{inset:0;opacity:0;background-image:radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 64%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 41% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 42%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 66% 12%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 79% 58%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 88% 28%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 94% 72%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 78%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 35% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 86%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 50% 70%,#fff 50%,transparent 51%);animation:ovBlink 5s ease-in-out infinite alternate}
+@keyframes ovBlink{from{filter:brightness(.6)}to{filter:brightness(1.3)}}
+.ov-sky .horisont{left:-10%;right:-10%;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ff7a2c 30%,#ffc061 50%,#ff7a2c 70%,transparent);box-shadow:0 0 30px 6px rgb(255 110 40/.45),0 0 80px 20px rgb(255 90 31/.18)}
+.himmel-natt .ov-sky{background:radial-gradient(900px 300px at 70% 120%,rgb(255 90 31/.14),transparent 70%),linear-gradient(180deg,#05060c,#0b0d18)}
+.himmel-natt .stj,.himmel-kvall .stj{opacity:.85}
+.himmel-natt .sol{background:radial-gradient(circle at 40% 40%,#e9ecff,#9aa6ff 30%,transparent 60%);width:120px;height:120px;top:26px;right:9%;opacity:.55;filter:blur(1px)}
+.himmel-gryning .ov-sky{background:radial-gradient(800px 280px at 80% 110%,rgb(255 150 90/.45),transparent 70%),linear-gradient(180deg,#1b1530,#3a2340 55%,#5a2f36)}
+.himmel-gryning .sol{background:radial-gradient(circle,#ffd29a,rgb(255 140 70/.6) 35%,transparent 65%);top:auto;bottom:-260px}
+.himmel-dag .ov-sky{background:radial-gradient(700px 300px at 85% -10%,rgb(255 200 120/.28),transparent 70%),linear-gradient(180deg,#14161d,#1a1a1f)}
+.himmel-dag .sol{background:radial-gradient(circle,rgb(255 214 150/.55),rgb(255 150 70/.18) 40%,transparent 65%)}
+.himmel-skymning .ov-sky{background:radial-gradient(900px 320px at 78% 115%,rgb(255 110 40/.55),transparent 70%),linear-gradient(180deg,#151026,#3b1d2a 60%,#5c2620)}
+.himmel-skymning .sol{background:radial-gradient(circle,#ffb070,rgb(255 90 31/.5) 35%,transparent 65%);top:auto;bottom:-250px}
+.himmel-kvall .ov-sky{background:radial-gradient(900px 300px at 70% 120%,rgb(255 90 31/.25),transparent 70%),linear-gradient(180deg,#07081a,#151230 70%,#221630)}
+.himmel-kvall .sol{background:radial-gradient(circle at 40% 40%,#f3f0ff,#b9b3ff 30%,transparent 60%);width:110px;height:110px;top:28px;right:10%;opacity:.5;filter:blur(1px)}
+.ov-hero-in{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;height:100%}
+.ov-hej{display:grid;gap:10px;max-width:600px;flex:1 1 420px}
+.ov-datum{color:rgb(255 255 255/.6);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ov-hej h1{margin:0;font:600 clamp(34px,5vw,58px)/1.02 var(--sans);letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.ov-hej p{margin:0;font-size:16.5px;color:rgb(255 255 255/.75)}
+.ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ov-stor{min-height:50px;padding:0 22px;font-size:16px;box-shadow:0 14px 40px -14px rgb(255 90 31/.9)}
+.ov-cta-n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;margin-left:4px;border-radius:999px;background:rgb(0 0 0/.25);font:600 12.5px var(--mono)}
+.ov-cta .ghost{min-height:50px;padding:0 18px;background:rgb(255 255 255/.06);backdrop-filter:blur(6px);border:1px solid rgb(255 255 255/.12)}
+.ov-team{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border-radius:18px;background:rgb(10 10 14/.35);backdrop-filter:blur(10px);border:1px solid rgb(255 255 255/.08)}
+.ov-tm{display:grid;justify-items:center;align-content:start;gap:4px;width:58px;padding:6px 2px;border-radius:12px;font-size:12px;color:rgb(255 255 255/.8)}
+.ov-tm .av{width:36px;height:36px;font-size:12px;box-shadow:0 0 0 2px rgb(255 255 255/.08)}
+.ov-tm small{font-size:10.5px;height:13px;color:var(--dim)}
+.ov-tm{min-width:0}
+.ov-tm>span:not(.av){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.ov-tm.ringer .av{box-shadow:0 0 0 2px #45c97f,0 0 18px #45c97f;animation:ovPuls 1.8s infinite}
+.ov-tm.ringer small{color:#7fe3a7}
+.ov-tm.jobbar .av{box-shadow:0 0 0 2px #ff7a2c,0 0 16px rgb(255 122 44/.8)}
+.ov-tm.jobbar small{color:#ffb37a}
+@keyframes ovPuls{50%{box-shadow:0 0 0 2px #45c97f,0 0 4px #45c97f}}
+.ov-dag{grid-column:span 5}
+.ov-ringar{grid-column:span 3;display:flex;flex-direction:column}
+.ov-karta{grid-column:span 4;grid-row:span 2;padding:0;cursor:pointer;min-height:420px}
+.ov-tal{grid-column:span 8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0}
+.ov-atg{grid-column:span 5}
+.ov-flode{grid-column:span 4}
+.ov-topp{grid-column:span 3}
+.ov-proj,.ov-port{grid-column:1/-1}
+.ov-lista{display:grid;gap:4px}
+.ov-rad{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px;margin:0 -10px;border-radius:12px;text-align:left;transition:background .15s}
+.ov-rad:hover{background:rgb(255 255 255/.045)}
+.ov-rad .t{display:grid;min-width:0}
+.ov-rad b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-rad small{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-ik{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.ov-ik .i{width:17px;height:17px}
+.ov-pil{width:16px;height:16px;color:var(--dim);transform:rotate(-90deg);transition:transform .15s,color .15s}
+.ov-rad:hover .ov-pil{color:var(--ink);transform:rotate(-90deg) translateY(2px)}
+.ov-prick{width:9px;height:9px;border-radius:50%;margin:0 4px;background:var(--c);box-shadow:0 0 12px var(--c)}
+.ov-tomt{display:grid;gap:4px;padding:18px 0 6px;color:var(--mute);font-size:14px}
+.ov-tomt b{color:var(--ink);font-size:15.5px}
+.ov-ringbox{position:relative;display:grid;place-items:center;flex:1;min-height:170px}
+.ov-rsvg{width:min(190px,100%);height:auto;overflow:visible}
+.ov-rsvg circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ov-rsvg .rb{stroke:rgb(255 255 255/.06)}
+.ov-rsvg .rf{stroke:var(--c);stroke-dashoffset:var(--v);filter:drop-shadow(0 0 6px var(--c));transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ov-start .ov-rsvg .rf{animation:ovRing 1.4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.25s + var(--d))}
+@keyframes ovRing{from{stroke-dashoffset:var(--o)}to{stroke-dashoffset:var(--v)}}
+.ov-rmitt{position:absolute;display:flex;align-items:baseline;gap:1px}
+.ov-rmitt b{font:600 30px var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ov-rmitt small{color:var(--mute);font-size:14px}
+.ov-rleg{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13px}
+.ov-rleg li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;color:var(--mute)}
+.ov-rleg i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.ov-rleg b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ov-kartahost{position:absolute!important;inset:0;z-index:0!important}
+.ov-kmap,.ov-kmap.leaflet-container{position:absolute;inset:0;background:#0c0c0f}
+.ov-kmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.75) contrast(.95) saturate(.25)}
+.ov-karta::after{background:linear-gradient(180deg,rgb(12 12 14/.15),transparent 30%,transparent 55%,rgb(12 12 14/.92)),radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgb(255 120 50/.1),transparent 45%);z-index:2}
+.ov-karta-txt{position:absolute!important;left:22px;right:22px;bottom:18px;z-index:4!important;display:grid;gap:2px;pointer-events:none}
+.ov-karta-txt .mono{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#ffb37a}
+.ov-karta-txt b{font:600 40px/1 var(--sans);letter-spacing:-.04em}
+.ov-karta-txt small{color:var(--mute);font-size:13px}
+.ovp{display:block;position:relative;width:8px;height:8px;margin:3px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);opacity:.9}
+.ovp.akt{width:10px;height:10px;margin:2px}
+.ovp.akt::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);animation:kpuls 2s infinite}
+.ov-st{position:relative;display:grid;gap:4px;padding:18px 20px 0;border-left:1px solid var(--line);min-width:0;overflow:hidden}
+.ov-st:first-child{border-left:0}
+.ov-st .l{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.ov-st>b{font:600 clamp(26px,2.6vw,34px)/1.05 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ov-st-u{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.ov-d{font:600 12px var(--mono);color:var(--mute)}
+.ov-d.up{color:#6fe0a0}
+.ov-d.down{color:#ff8a8a}
+.ov-gn{display:block;width:calc(100% + 40px);height:40px;margin:8px -20px 0}
+.ov-gn polyline{fill:none;stroke:var(--c);stroke-width:1.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px var(--c));opacity:.85}
+.ov-live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:#7ad7ff}
+.ov-live i{width:7px;height:7px;border-radius:50%;background:#5ac8ff;animation:mnblink 1.6s infinite}
+.ov-hand{display:grid;gap:2px}
+.ov-h{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px;padding:7px 8px;margin:0 -8px;border-radius:10px;text-align:left;font-size:13.5px;color:var(--mute)}
+.ov-h:hover{background:rgb(255 255 255/.04)}
+.ov-h .av{width:26px;height:26px;font-size:10px}
+.ov-hp{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.ov-h .t{display:grid;min-width:0}
+.ov-h .t>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-h b{color:var(--ink);font-weight:600}
+.ov-h small{font-size:11.5px;color:var(--dim)}
+.ov-tlista{display:grid;gap:4px}
+.ov-tr{display:grid;grid-template-columns:18px auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;font-size:14px}
+.ov-tr .av{width:28px;height:28px;font-size:10px}
+.ov-pl{font:600 12px var(--mono);color:var(--dim);text-align:center}
+.ov-tr .t{display:grid;min-width:0}
+.ov-tr .t b{font-weight:600}
+.ov-tr .t small{font-size:11.5px;color:#ffcf5a}
+.ov-tal2{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.ov-tal2 b{font-size:16px;color:#6fe0a0}
+.ov-tal2 small{color:var(--dim);font-size:12px;min-width:18px;text-align:right}
+.ov-tr.etta .ov-pl{color:#ffcf5a}
+.ov-tr.etta .av{box-shadow:0 0 0 2px #ffcf5a,0 0 14px rgb(255 207 90/.6)}
+.ov-kol{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.ov-kolumn{flex:1 0 210px;max-width:280px;display:grid;gap:8px;align-content:start;padding:12px;border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,transparent),transparent 120px),rgb(255 255 255/.015);border:1px solid rgb(255 255 255/.05);scroll-snap-align:start}
+.ov-kh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:2px}
+.ov-kh i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.ov-kh small{margin-left:auto;font:500 11.5px var(--mono);color:var(--dim)}
+.ov-kort{display:grid;gap:4px;padding:11px 12px;border-radius:12px;text-align:left;background:var(--s1);border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.ov-kort:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);transform:translateY(-1px)}
+.ov-kort b{font-size:14px;font-weight:600}
+.ov-kort small{font-size:12px;color:var(--mute)}
+.ov-kort span{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.ov-kort .av{width:22px;height:22px;font-size:9px}
+.ov-kort em{font:500 12px var(--mono);font-style:normal;color:var(--dim)}
+.ov-porthost{margin:0 -22px -20px;padding:0 22px 20px;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 40px),transparent)}
+.ov-portrad{display:flex;gap:14px;width:max-content}
+.ov-sajt{display:grid;gap:8px;width:260px;text-align:left}
+.ov-ram{display:block;position:relative;width:260px;height:170px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line2);box-shadow:0 18px 40px -22px #000;transition:transform .25s,box-shadow .25s}
+.ov-sajt:hover .ov-ram{transform:translateY(-3px);box-shadow:0 24px 50px -20px rgb(255 90 31/.5)}
+.ov-ram iframe{width:1300px;height:850px;border:0;transform:scale(.2);transform-origin:0 0;pointer-events:none}
+.ov-ram img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ov-sajt b{font-size:13.5px;font-weight:600;padding-left:2px}
+@media (max-width:1240px){.ov-dag{grid-column:span 7}.ov-ringar{grid-column:span 5}.ov-karta{grid-column:span 12;grid-row:auto;min-height:300px}.ov-tal{grid-column:span 12}.ov-atg{grid-column:span 6}.ov-flode{grid-column:span 6}.ov-topp{grid-column:span 12}}
+@media (max-width:760px){.ov{gap:12px}.ov>*{grid-column:1/-1!important}.ov-hero{padding:24px 20px;min-height:0}.ov-team{width:100%;justify-content:space-between;padding:8px}.ov-tm{width:auto;flex:1}.ov-tal{grid-template-columns:repeat(2,minmax(0,1fr))}.ov-st:nth-child(3){border-left:0}.ov-st:nth-child(n+3){border-top:1px solid var(--line)}.ov-karta{min-height:260px}.ov-k{padding:16px}.ov-tal,.ov-karta{padding:0}.ov-porthost{margin:0 -16px -16px;padding:0 16px 16px}}
+@media (prefers-reduced-motion:reduce){.ov-start .ov-k,.ov-start .ov-rsvg .rf,.ov-sky .stj,.ov-tm.ringer .av{animation:none}}
 .mal-hero{position:relative;overflow:hidden;padding:28px 30px 24px;border:1px solid rgb(255 122 44/.35);border-radius:var(--r);background:radial-gradient(700px 260px at 0 0,rgb(255 122 44/.16),transparent 70%),var(--s1);display:grid;gap:16px;margin-bottom:16px}
 .mal-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#ffb37a}
 .mal-siffra{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -1511,69 +1661,272 @@ function render(anim = true) {
   if (anim) v.classList.remove('fade'), void v.offsetWidth, v.classList.add('fade');
   $$('[data-telflik]', v).forEach((b) => b.onclick = () => ga(b.dataset.telflik));
   koppla(v);
+  OV.forra = S.view;
 }
 
 /* ================= ÖVERSIKT ================= */
+/* ================= ÖVERSIKT ================= */
+// Bento-layout: himmel som följer klockan, din dag, ringar, Stockholm i mörker, åtgärder, siffror, projekt, flöde och era sajter.
+const OV = { forra: '', karta: null, kartaEl: null, lager: null, mark: new Map(), port: null, portNyckel: '' };
+const dagSedan = (iso) => (iso ? (Date.now() - new Date(iso).getTime()) / dagMs : 0);
+function himmel() {
+  const t = new Date().getHours() + new Date().getMinutes() / 60;
+  return t < 5 ? 'natt' : t < 8.5 ? 'gryning' : t < 16 ? 'dag' : t < 19 ? 'skymning' : t < 22 ? 'kvall' : 'natt';
+}
+function ring(r, andel, c, i) {
+  const o = 2 * Math.PI * r;
+  return `<circle r="${r}" class="rb"/><circle r="${r}" class="rf" style="--c:${c};--o:${o.toFixed(1)};--v:${(o * (1 - Math.min(1, Math.max(0, andel)))).toFixed(1)};--d:${i * 0.12}s" stroke-dasharray="${o.toFixed(1)}"/>`;
+}
+function gnista(serie, c) {
+  const max = Math.max(1, ...serie), w = 120, h = 34;
+  const pts = serie.map((v, i) => `${((i / (serie.length - 1)) * w).toFixed(1)},${(h - 3 - (v / max) * (h - 8)).toFixed(1)}`);
+  return `<svg class="ov-gn" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(' ')}" style="--c:${c}"/><circle cx="${pts.at(-1).split(',')[0]}" cy="${pts.at(-1).split(',')[1]}" r="2.6" style="fill:${c}"/></svg>`;
+}
+const delta = (nu, fore, enhet = '') => {
+  if (!nu && !fore) return '<span class="ov-d">Inget än</span>';
+  if (!fore) return `<span class="ov-d up">Nytt${enhet}</span>`;
+  const p = Math.round(((nu - fore) / fore) * 100);
+  return `<span class="ov-d ${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '↑' : '↓'} ${Math.abs(p)} %</span>`;
+};
 function vyOversikt() {
+  if (SIDV.lista === null) setTimeout(hamtaSidor);
+  if (EXV.lista === null && !EXV.hamtar) setTimeout(hamtaExempel);
+  const nu = new Date(), dag = idag(), me = S.me;
+  const timme = nu.getHours();
+  const halsning = timme < 5 ? 'God natt' : timme < 10 ? 'God morgon' : timme < 13 ? 'Hej' : timme < 18 ? 'God eftermiddag' : timme < 22 ? 'God kväll' : 'Sent ute';
   const samtal = allaSamtal();
   const v0 = veckostart(0).toISOString(), v1 = veckostart(-1).toISOString();
-  const denna = samtal.filter((s) => s.tid >= v0);
-  const forra = samtal.filter((s) => s.tid >= v1 && s.tid < v0);
-  const ringda = S.data.filter((f) => (f.samtal || []).length).length;
-  const moten = S.data.filter((f) => f.status === 'mote' || f.status === 'offert').length;
+  const iDagSt = samtal.filter((s) => s.tid.slice(0, 10) === dag);
+  const sammaDagForra = samtal.filter((s) => s.tid.slice(0, 10) === plusDagar(-7));
+  const jaV = samtal.filter((s) => s.tid >= v0 && JA.includes(s.utfall)).length;
+  const jaF = samtal.filter((s) => s.tid >= v1 && s.tid < v0 && JA.includes(s.utfall)).length;
+  const inV = S.poster.filter((p) => p.typ === 'in' && p.datum >= isoDag(veckostart(0))).reduce((a, p) => a + p.belopp, 0);
+  const inF = S.poster.filter((p) => p.typ === 'in' && p.datum >= isoDag(veckostart(-1)) && p.datum < isoDag(veckostart(0))).reduce((a, p) => a + p.belopp, 0);
   const kunder = S.data.filter((f) => f.status === 'kund');
-  const kundVecka = kunder.filter((f) => (f.kund?.sedan || '') >= isoDag(veckostart(0))).length;
-  const diff = denna.length - forra.length;
-  const timme = new Date().getHours();
-  const halsning = timme < 5 ? 'God natt' : timme < 10 ? 'God morgon' : timme < 13 ? 'Hej' : timme < 18 ? 'God eftermiddag' : 'God kväll';
+  const man0 = dag.slice(0, 7), manF = isoDag(new Date(nu.getFullYear(), nu.getMonth() - 1, 15)).slice(0, 7);
+  const nyaM = kunder.filter((f) => (f.kund?.sedan || '').slice(0, 7) === man0).length;
+  const nyaF = kunder.filter((f) => (f.kund?.sedan || '').slice(0, 7) === manF).length;
+  const dagar14 = [...Array(14)].map((_, i) => plusDagar(i - 13));
+  const spSamtal = dagar14.map((d) => samtal.filter((s) => s.tid.slice(0, 10) === d).length);
+  const spJa = dagar14.map((d) => samtal.filter((s) => s.tid.slice(0, 10) === d && JA.includes(s.utfall)).length);
+  const spIn = dagar14.map((d) => S.poster.filter((p) => p.typ === 'in' && p.datum === d).reduce((a, p) => a + p.belopp, 0));
+  const spKund = dagar14.map((d) => kunder.filter((f) => (f.kund?.sedan || '') === d).length);
 
-  const att = S.data.filter((f) => f.nasta && f.nasta <= plusDagar(2) && f.status !== 'kund' && f.status !== 'nej')
-    .sort((a, b) => (a.nasta < b.nasta ? -1 : 1)).slice(0, 8);
-  const flode = FLODE.map((k) => ({ k, n: S.data.filter((f) => f.status === k).length }));
-  const maxF = Math.max(1, ...flode.map((x) => x.n));
-  const nej = S.data.filter((f) => f.status === 'nej').length;
-  const perP = TEAM.map((p) => ({ p, n: denna.filter((s) => s.av === p.n).length })).sort((a, b) => b.n - a.n);
-  const maxP = Math.max(1, ...perP.map((x) => x.n));
-  const traff = ringda ? Math.round((S.data.filter((f) => ['intresserad', 'mote', 'offert', 'kund'].includes(f.status)).length / ringda) * 100) : 0;
+  // Din dag
+  const tillbakaNu = S.data.filter((f) => iTillbaka(f) && (!f.nasta || f.nasta <= dag));
+  const moten = S.data.filter((f) => f.status === 'mote' && f.nasta && f.nasta >= dag && f.nasta <= plusDagar(1));
+  const minaProjekt = kunder.filter((f) => (f.ansvarig === me || !f.ansvarig) && ['ska_borja', 'arbetar', 'andringar', 'andrar', 'demo_gors', 'grafik_gors', 'video_gors'].includes(f.kund?.fas));
+  const attRinga = S.data.filter(iRinglistan).length;
+  const dagLista = [
+    ...moten.map((f) => ({ ikon: 'i-cal', c: '#b48cff', t: `Möte med ${f.namn}`, s: f.nasta === dag ? 'idag' : 'imorgon', open: f.id })),
+    ...(tillbakaNu.length ? [{ ikon: 'i-back', c: '#5ac8ff', t: `Ring tillbaka ${tillbakaNu.length} företag`, s: tillbakaNu.slice(0, 3).map((f) => f.namn).join(', ') + (tillbakaNu.length > 3 ? ' …' : ''), go: 'tillbaka' }] : []),
+    ...minaProjekt.slice(0, 3).map((f) => ({ ikon: 'i-edit', c: KFAS[f.kund.fas].c, t: f.namn, s: KFAS[f.kund.fas].t, open: f.id })),
+    ...(attRinga ? [{ ikon: 'i-phone', c: '#ff7a2c', t: `${attRinga} företag att ringa`, s: 'Nya samtal i Telefon', go: 'ring' }] : []),
+  ].slice(0, 5);
+  const sammanfatt = [tillbakaNu.length ? `${tillbakaNu.length} att ringa tillbaka` : '', moten.length ? `${moten.length} möte${moten.length > 1 ? 'n' : ''}` : '', minaProjekt.length ? `${minaProjekt.length} projekt som väntar på dig` : ''].filter(Boolean);
 
-  return `
-  <div class="hello"><div><h2>${halsning}${S.me ? ', ' + esc(S.me) : ''}.</h2>
-  <p>${S.data.filter(iRinglistan).length ? `<button class="btn pri sm" data-go="ring" style="margin-right:10px;vertical-align:1px"><svg class="i"><use href="#i-phone"/></svg>${S.data.filter(iRinglistan).length} att ringa</button>` : ''}${att.length ? `Du har <b style="color:var(--ink);font-weight:500">${att.length}</b> uppföljningar de närmaste dagarna.` : 'Inga uppföljningar väntar. Dags att ringa några nya?'}</p></div>
-  <span class="mono dim">${new Date().toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' })} · v.${veckonr()}</span></div>
-  ${S.jobbar.length ? `<section class="jobb"><h3><span class="jprick"></span>Jobbar just nu</h3><div class="jlist">${S.jobbar.map((j) => jobbRad(j)).join('')}</div></section>` : ''}
-  <div class="kpis">
-    <div class="kpi hot"><span class="l">Samtal i veckan</span><span class="v">${denna.length}</span>
-      <span class="s">${forra.length || denna.length ? `<span class="${diff >= 0 ? 'up' : 'down'}">${diff >= 0 ? '+' : '−'}${Math.abs(diff)}</span> mot förra veckan` : 'Inga samtal än'}</span></div>
-    <div class="kpi"><span class="l">Ringda företag</span><span class="v">${ringda}</span><span class="s">av ${S.data.length} i listan</span></div>
-    <div class="kpi"><span class="l">Möten & offerter</span><span class="v">${moten}</span><span class="s">${traff}% av ringda är intresserade</span></div>
-    <div class="kpi"><span class="l">Kunder</span><span class="v">${kunder.length}</span><span class="s">${kundVecka ? `<span class="up">+${kundVecka}</span> nya i veckan` : kr(betaltKunder()) + ' totalt'}</span></div>
-  </div>
+  // Behöver åtgärd
+  const atg = [];
+  const sena = S.data.filter((f) => iTillbaka(f) && f.nasta && f.nasta < dag);
+  if (sena.length) atg.push({ c: '#ff6b6b', t: sena.length === 1 ? '1 ring tillbaka är försenad' : `${sena.length} ring tillbaka är försenade`, s: sena.slice(0, 3).map((f) => f.namn).join(', '), go: 'tillbaka', n: sena.length });
+  const demoTyst = kunder.filter((f) => ['demo_skickad', 'demo_svar', 'exempel_skickade'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 5);
+  if (demoTyst.length) atg.push({ c: '#b48cff', t: demoTyst.length === 1 ? `${demoTyst[0].namn} har inte svarat på demo eller exempel` : `${demoTyst.length} har inte svarat på demo eller exempel`, s: 'Över 5 dagar sedan', open: demoTyst[0].id, n: demoTyst.length });
+  const fast = kunder.filter((f) => KFAS[f.kund?.fas] && !['live', 'betald', 'avslutad', 'underhall', 'pausad', 'annons_live'].includes(f.kund.fas) && dagSedan(f.kund.fasTid) > 7);
+  if (fast.length) atg.push({ c: '#ffcf5a', t: fast.length === 1 ? `${fast[0].namn} har stått still i över en vecka` : `${fast.length} projekt har stått still i över en vecka`, s: fast.slice(0, 3).map((f) => f.namn).join(', '), open: fast[0].id, n: fast.length });
+  const obetalt = kunder.filter((f) => kVarde(f) > betalt(f.id) && ['faktura', 'paminnelse', 'live', 'hemsida_klar', 'redo'].includes(f.kund?.fas));
+  if (obetalt.length) atg.push({ c: '#45c97f', t: `${kr(obetalt.reduce((a, f) => a + kVarde(f) - betalt(f.id), 0))} väntar på betalning`, s: obetalt.slice(0, 3).map((f) => f.namn).join(', '), go: 'ekonomi', n: obetalt.length });
+  const ejLive = kunder.filter((f) => ['hemsida_klar', 'redo'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 3);
+  if (ejLive.length) atg.push({ c: '#5ac8ff', t: ejLive.length === 1 ? `Hemsidan för ${ejLive[0].namn} är klar men inte publicerad` : `${ejLive.length} klara hemsidor är inte publicerade`, s: ejLive.map((f) => f.namn).join(', '), open: ejLive[0].id, n: ejLive.length });
+  const utanStatus = kunder.filter((f) => !KFAS[f.kund?.fas]);
+  if (utanStatus.length) atg.push({ c: '#9aa0a6', t: utanStatus.length === 1 ? `${utanStatus[0].namn} saknar status` : `${utanStatus.length} kunder saknar status`, s: utanStatus.slice(0, 3).map((f) => f.namn).join(', '), go: 'kunder', n: utanStatus.length });
 
-  <div class="grid2">
-    <section class="card"><header><svg class="i"><use href="#i-cal"/></svg><h2>Att följa upp</h2><span class="mono">idag + 2 dagar</span></header>
-      <div class="list">${att.length ? att.map((f) => `
-        <button class="row" data-open="${f.id}">${avatar(f.ansvarig)}<span class="t"><b>${esc(f.namn)}</b><small>${esc(f.nastaNotis || senaste(f)?.sa || f.bransch || '')}</small></span>${pill(f.status)}${forfaller(f.nasta)}</button>`).join('')
-        : `<div class="empty"><b>Allt är uppföljt</b>Sätt ett datum när du loggar ett samtal så hamnar det här.</div>`}</div>
-    </section>
-    <section class="card"><header><svg class="i"><use href="#i-list"/></svg><h2>Säljtratt</h2><span class="mono">${S.data.length} företag</span></header>
-      <div class="bars">${flode.map((x) => `
-        <button class="bar" data-filter="${x.k}" title="${ST[x.k].t}: ${x.n} företag"><span class="lab"><span class="pill" style="--c:${ST[x.k].c};padding:0;border:0;background:none"><i></i></span>${ST[x.k].t}</span><span class="tr"><span class="fl" style="width:${(x.n / maxF) * 100}%"></span></span><span class="num">${x.n}</span></button>`).join('')}
-        ${nej ? `<button class="bar" data-filter="nej" title="Nej tack: ${nej}"><span class="lab dim">Nej tack</span><span class="tr" style="background:none"></span><span class="num dim">${nej}</span></button>` : ''}
+  // Ringar
+  const intakt = S.poster.filter((p) => p.typ === 'in').reduce((a, p) => a + p.belopp, 0);
+  const r1 = kanMal() ? { t: 'Mot 50 000 kr', v: exMoms(intakt), m: MAL.belopp, c: '#ff7a2c', txt: kr(exMoms(intakt)) } : { t: 'Nya kunder i månaden', v: nyaM, m: 4, c: '#ff7a2c', txt: `${nyaM} av 4` };
+  const r2 = { t: 'Samtal idag', v: iDagSt.length, m: LV.mal || 40, c: '#5ac8ff', txt: `${iDagSt.length} av ${LV.mal || 40}` };
+  const r3 = { t: 'Ja i veckan', v: jaV, m: 5, c: '#45c97f', txt: `${jaV} av 5` };
+
+  // Teamet
+  const team = TEAM.map((p) => {
+    const ringer = S.data.find((f) => f.ringer?.av === p.n && dagSedan(f.ringer.tid) < 1 / 48);
+    const jobb = S.jobbar.find((j) => j.person === p.n);
+    return { p, st: ringer ? 'ringer' : jobb ? 'jobbar' : '', txt: ringer ? `Ringer ${ringer.namn}` : jobb ? jobb.vad : '' };
+  });
+
+  // Projekt
+  const kolumner = [...KFAS_GRUPP.filter((g) => g.k !== 'efter'), { k: 'ingen', t: 'Ingen status', c: '#5b5f66' }]
+    .map((g) => ({ ...g, l: kunder.filter((f) => (g.k === 'ingen' ? !KFAS[f.kund?.fas] : KFAS[f.kund?.fas]?.g === g.k)) }))
+    .filter((g) => g.l.length);
+
+  // Händer nu
+  const hand = [
+    ...samtal.slice(0, 20).map((s) => ({ tid: s.tid, av: s.av, c: JA.includes(s.utfall) ? '#45c97f' : s.utfall === 'nej' ? '#ff6b6b' : '#5ac8ff', t: `${JA.includes(s.utfall) ? 'fick ja från' : s.utfall === 'nej' ? 'fick nej från' : s.utfall === 'aterkom' ? 'ska ringa tillbaka' : 'ringde'} <b>${esc(s.f.namn)}</b>`, open: s.f.id })),
+    ...S.poster.filter((p) => p.typ === 'in').slice(0, 10).map((p) => ({ tid: p.skapad_tid || p.datum + 'T12:00:00', av: p.skapad_av, c: '#ffcf5a', t: `fick in <b>${kr(p.belopp)}</b>${p.kund_namn ? ' från ' + esc(p.kund_namn) : ''}`, go: 'ekonomi' })),
+    ...kunder.filter((f) => f.kund?.fasTid).map((f) => ({ tid: f.kund.fasTid, av: f.kund.fasAv, c: KFAS[f.kund.fas]?.c || '#9aa0a6', t: `satte <b>${esc(f.namn)}</b> till ${esc(KFAS[f.kund.fas]?.t.toLowerCase() || 'ingen status')}`, open: f.id })),
+    ...(SIDV.lista || []).map((m) => ({ tid: m.tid, av: m.av, c: '#5ac8ff', t: `lade in hemsidan för <b>${esc(m.titel)}</b>`, open: m.kund_id })),
+  ].filter((x) => x.tid).sort((a, b) => (a.tid < b.tid ? 1 : -1)).slice(0, 9);
+
+  // Topplista (veckan)
+  const topp = TEAM.map((p) => {
+    const s = samtal.filter((x) => x.tid >= v0 && x.av === p.n);
+    const k = S.poster.filter((x) => x.typ === 'in' && x.datum >= isoDag(veckostart(0)) && (S.data.find((f) => f.id === x.kund_id)?.ansvarig || x.skapad_av) === p.n).reduce((a, x) => a + x.belopp, 0);
+    return { p, n: s.length, ja: s.filter((x) => JA.includes(x.utfall)).length, k };
+  }).sort((a, b) => b.ja - a.ja || b.n - a.n || b.k - a.k);
+
+  const sidor = (SIDV.lista || []).slice(0, 6);
+  const bilder = (EXV.lista || []).filter((x) => x.thumb).slice(0, 8);
+  const pa = S.data.filter((f) => f.plats && Number.isFinite(f.plats.lat)).length;
+
+  return `<div class="ov">
+  <section class="ov-k ov-hero himmel-${himmel()}" style="--i:0">
+    <div class="ov-sky" aria-hidden="true"><i class="sol"></i><i class="stj"></i><i class="horisont"></i></div>
+    <div class="ov-hero-in">
+      <div class="ov-hej">
+        <span class="mono ov-datum">${nu.toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long' })} · v.${veckonr()}</span>
+        <h1>${halsning}${me ? ', ' + esc(me) : ''}.</h1>
+        <p>${sammanfatt.length ? 'Idag: ' + sammanfatt.join(' · ') + '.' : attRinga ? `${attRinga} företag väntar på ett samtal.` : 'Allt är gjort. Lägg till nya företag att ringa.'}</p>
+        <div class="ov-cta"><button class="btn pri ov-stor" data-go="ring"><svg class="i"><use href="#i-phone"/></svg>Börja ringa${attRinga ? `<span class="ov-cta-n">${attRinga}</span>` : ''}</button><button class="btn ghost" data-ov="ny"><svg class="i"><use href="#i-plus"/></svg>Lägg till en kund</button></div>
       </div>
-    </section>
-  </div>
+      <div class="ov-team">${team.map((x) => `<div class="ov-tm ${x.st}" title="${esc(x.p.full)}${x.txt ? ' · ' + esc(x.txt) : ''}">${avatar(x.p.n)}<span>${esc(x.p.n)}</span><small>${x.st === 'ringer' ? 'Ringer' : x.st === 'jobbar' ? 'Jobbar' : ''}</small></div>`).join('')}</div>
+    </div>
+  </section>
 
-  <div class="grid2">
-    <section class="card"><header><svg class="i"><use href="#i-chat"/></svg><h2>Senaste samtalen</h2><button class="btn ghost sm" style="margin-left:auto" data-go="samtal">Visa alla</button></header>
-      <div class="feed">${samtal.length ? samtal.slice(0, 6).map(feedRad).join('') : `<div class="empty"><b>Inga samtal än</b>Öppna ett företag i ringlistan och logga ditt första samtal.</div>`}</div>
-    </section>
-    <section class="card"><header><svg class="i"><use href="#i-phone"/></svg><h2>Veckans ringare</h2><span class="mono">antal samtal</span></header>
-      <div class="bars">${perP.map((x) => `
-        <div class="bar" title="${esc(x.p.full)}: ${x.n} samtal"><span class="lab">${avatar(x.p.n)}<span style="color:var(--ink)">${esc(x.p.n)}</span></span><span class="tr"><span class="fl" style="width:${(x.n / maxP) * 100}%"></span></span><span class="num">${x.n}</span></div>`).join('')}
-      </div>
-    </section>
+  <section class="ov-k ov-dag" style="--i:1">
+    <header><h2>Din dag</h2><span class="mono">${me ? esc(me) : 'Välj vem du är'}</span></header>
+    ${dagLista.length ? `<div class="ov-lista">${dagLista.map((x) => `<button class="ov-rad" ${x.open ? `data-open="${x.open}"` : `data-go="${x.go}"`}><span class="ov-ik" style="--c:${x.c}"><svg class="i"><use href="#${x.ikon}"/></svg></span><span class="t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><svg class="i ov-pil"><use href="#i-chev"/></svg></button>`).join('')}</div>`
+      : `<div class="ov-tomt"><b>Inget på schemat</b>Allt är gjort för idag.</div>`}
+  </section>
+
+  <section class="ov-k ov-ringar" style="--i:2">
+    <header><h2>Ringar</h2></header>
+    <div class="ov-ringbox"><svg viewBox="-60 -60 120 120" class="ov-rsvg" aria-hidden="true"><g transform="rotate(-90)">${ring(52, r1.v / r1.m, r1.c, 0)}${ring(40, r2.v / r2.m, r2.c, 1)}${ring(28, r3.v / r3.m, r3.c, 2)}</g></svg>
+      <span class="ov-rmitt"><b data-tal="${Math.round(Math.min(1, r1.v / r1.m) * 100)}">${Math.round(Math.min(1, r1.v / r1.m) * 100)}</b><small>%</small></span></div>
+    <ul class="ov-rleg">${[r1, r2, r3].map((r) => `<li><i style="--c:${r.c}"></i><span>${r.t}</span><b>${r.txt}</b></li>`).join('')}</ul>
+  </section>
+
+  <section class="ov-k ov-karta" style="--i:3" data-go="karta" role="link" tabindex="0" aria-label="Öppna kartan">
+    <div class="ov-kartahost" id="ovKarta"></div>
+    <div class="ov-karta-txt"><span class="mono">Stockholm</span><b>${pa}</b><small>företag på kartan · ${iDagSt.length} samtal idag</small></div>
+  </section>
+
+  <section class="ov-k ov-tal" style="--i:4">
+    ${[
+      { l: 'Samtal idag', v: iDagSt.length, d: delta(iDagSt.length, sammaDagForra.length), sp: spSamtal, c: '#5ac8ff', s: 'mot samma dag förra veckan' },
+      { l: 'Ja i veckan', v: jaV, d: delta(jaV, jaF), sp: spJa, c: '#45c97f', s: 'mot förra veckan' },
+      { l: 'Intäkter i veckan', v: inV, kr: 1, d: delta(inV, inF), sp: spIn, c: '#ffcf5a', s: 'mot förra veckan' },
+      { l: 'Nya kunder', v: nyaM, d: delta(nyaM, nyaF), sp: spKund, c: '#ff7a2c', s: 'den här månaden' },
+    ].map((x) => `<div class="ov-st"><span class="l">${x.l}</span><b data-tal="${x.v}" ${x.kr ? 'data-kr' : ''}>${x.kr ? kr(x.v) : x.v}</b><span class="ov-st-u">${x.d}<small>${x.s}</small></span>${gnista(x.sp, x.c)}</div>`).join('')}
+  </section>
+
+  <section class="ov-k ov-atg" style="--i:5">
+    <header><h2>Behöver åtgärd</h2><span class="mono">${atg.length || ''}</span></header>
+    ${atg.length ? `<div class="ov-lista">${atg.map((x) => `<button class="ov-rad" ${x.open ? `data-open="${x.open}"` : `data-go="${x.go}"`}><span class="ov-prick" style="--c:${x.c}"></span><span class="t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><svg class="i ov-pil"><use href="#i-chev"/></svg></button>`).join('')}</div>`
+      : `<div class="ov-tomt"><b>Allt rullar</b>Inget har fastnat och ingen väntar på er.</div>`}
+  </section>
+
+  <section class="ov-k ov-flode" style="--i:6">
+    <header><h2>Händer nu</h2>${S.jobbar.length ? `<span class="ov-live"><i></i>${S.jobbar.length} jobbar</span>` : ''}</header>
+    ${hand.length ? `<div class="ov-hand">${hand.map((x) => `<button class="ov-h" ${x.open ? `data-open="${x.open}"` : `data-go="${x.go}"`}><span class="ov-hp" style="--c:${x.c}"></span>${avatar(x.av)}<span class="t"><span><b class="vem">${esc(x.av || 'Någon')}</b> ${x.t}</span><small>${nar(x.tid)}</small></span></button>`).join('')}</div>`
+      : `<div class="ov-tomt"><b>Tyst än så länge</b>Samtal, ja och betalningar dyker upp här.</div>`}
+  </section>
+
+  <section class="ov-k ov-topp" style="--i:7">
+    <header><h2>Veckans topp</h2><span class="mono">ja · samtal</span></header>
+    <div class="ov-tlista">${topp.map((x, i) => `<div class="ov-tr${i === 0 && (x.ja || x.n) ? ' etta' : ''}"><span class="ov-pl">${i + 1}</span>${avatar(x.p.n)}<span class="t"><b>${esc(x.p.n)}</b>${x.k ? `<small>${kr(x.k)}</small>` : ''}</span><span class="ov-tal2"><b>${x.ja}</b><small>${x.n}</small></span></div>`).join('')}</div>
+  </section>
+
+  ${kolumner.length ? `<section class="ov-k ov-proj" style="--i:8">
+    <header><h2>Projekt</h2><button class="btn ghost sm" data-go="kunder" style="margin-left:auto">Alla kunder</button></header>
+    <div class="ov-kol">${kolumner.map((g) => `<div class="ov-kolumn" style="--c:${g.c}"><span class="ov-kh"><i></i>${g.t}<small>${g.l.length}</small></span>${g.l.map((f) => `<button class="ov-kort" data-open="${f.id}"><b>${esc(f.namn)}</b><small>${esc(KFAS[f.kund?.fas]?.t || 'Ingen status')}</small><span>${avatar(f.ansvarig)}${kVarde(f) ? `<em>${kr(kVarde(f))}</em>` : ''}</span></button>`).join('')}</div>`).join('')}</div>
+  </section>` : ''}
+
+  ${sidor.length || bilder.length ? `<section class="ov-k ov-port" style="--i:9">
+    <header><h2>Våra sajter</h2><button class="btn ghost sm" data-go="exempel" style="margin-left:auto">Exempel</button></header>
+    <div class="ov-porthost" id="ovPort"></div>
+  </section>` : ''}
   </div>`;
 }
+function ovMontera(v) {
+  const forst = OV.forra !== 'oversikt';
+  // Kantljus-glöd som följer musen
+  if (!OV.glod) {
+    OV.glod = true;
+    let raf = 0, ex = 0, ey = 0;
+    document.addEventListener('pointermove', (e) => {
+      ex = e.clientX; ey = e.clientY;
+      if (raf || S.view !== 'oversikt') return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        for (const k of $$('.ov-k')) { const r = k.getBoundingClientRect(); k.style.setProperty('--mx', `${ex - r.left}px`); k.style.setProperty('--my', `${ey - r.top}px`); }
+      });
+    }, { passive: true });
+  }
+  $$('[data-ov="ny"]', v).forEach((b) => b.onclick = () => laggTillKund());
+  const kt = $('.ov-karta', v);
+  if (kt) kt.onkeydown = (e) => { if (e.key === 'Enter') ga('karta'); };
+  if (forst) {
+    v.classList.add('ov-start');
+    setTimeout(() => v.classList.remove('ov-start'), 1600);
+    $$('[data-tal]', v).forEach((el) => {
+      const mal = +el.dataset.tal, krf = el.hasAttribute('data-kr');
+      if (!mal) return;
+      const t0 = performance.now(), D = 900;
+      const steg = (t) => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3), x = Math.round(mal * e); el.textContent = krf ? kr(x) : x; if (p < 1) requestAnimationFrame(steg); };
+      requestAnimationFrame(steg);
+    });
+  }
+  ovKarta(v);
+  ovPort(v);
+}
+async function ovKarta(v) {
+  const host = $('#ovKarta', v);
+  if (!host) return;
+  if (!OV.kartaEl) { OV.kartaEl = document.createElement('div'); OV.kartaEl.className = 'ov-kmap'; }
+  host.appendChild(OV.kartaEl);
+  try { await laddaLeaflet(); } catch { return; }
+  if (!OV.karta) {
+    OV.karta = L.map(OV.kartaEl, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false }).setView([59.3375, 18.075], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18 }).addTo(OV.karta);
+    OV.lager = L.layerGroup().addTo(OV.karta);
+  }
+  requestAnimationFrame(() => OV.karta.invalidateSize());
+  const aktiv = new Set(allaSamtal().filter((s) => dagSedan(s.tid) < 1).map((s) => s.f.id));
+  const synliga = new Set(), pts = [];
+  for (const f of S.data) {
+    const p = S.demo ? demoPlats(f) : harPlats(f) ? f.plats : null;
+    if (!p) continue;
+    synliga.add(f.id); pts.push([p.lat, p.lng]);
+    const c = f.status === 'kund' ? '#45c97f' : f.status === 'att_ringa' ? '#ff7a2c' : ST[f.status]?.c || '#999';
+    const k = [p.lat, p.lng, c, aktiv.has(f.id)].join('|');
+    const g = OV.mark.get(f.id);
+    if (g && g.k === k) continue;
+    if (g) OV.lager.removeLayer(g.m);
+    const m = L.marker([p.lat, p.lng], { interactive: false, icon: L.divIcon({ className: 'kp-wrap', html: `<span class="ovp${aktiv.has(f.id) ? ' akt' : ''}" style="--c:${c}"></span>`, iconSize: [14, 14], iconAnchor: [7, 7] }) }).addTo(OV.lager);
+    OV.mark.set(f.id, { m, k });
+  }
+  for (const [id, x] of OV.mark) if (!synliga.has(id)) { OV.lager.removeLayer(x.m); OV.mark.delete(id); }
+  if (!OV.anpassad && pts.length) { OV.anpassad = true; OV.karta.fitBounds(pts, { padding: [30, 30], maxZoom: 15 }); }
+}
+function ovPort(v) {
+  const host = $('#ovPort', v);
+  if (!host) return;
+  const sidor = (SIDV.lista || []).slice(0, 6), bilder = (EXV.lista || []).filter((x) => x.thumb).slice(0, 8);
+  const nyckel = sidor.map((s) => s.id).join() + '|' + bilder.map((b) => b.id).join();
+  if (!OV.port || OV.portNyckel !== nyckel) {
+    OV.portNyckel = nyckel;
+    OV.port = document.createElement('div');
+    OV.port.className = 'ov-portrad';
+    const kort = [
+      ...sidor.map((s) => `<button class="ov-sajt" data-sida="${s.kund_id}"><span class="ov-ram"><iframe src="${s.url}" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-scripts" scrolling="no"></iframe></span><b>${esc(s.titel)}</b></button>`),
+      ...bilder.map((b) => `<button class="ov-sajt" data-ex="${b.id}"><span class="ov-ram"><img src="${b.thumb}" alt=""></span><b>${esc(b.titel)}</b></button>`),
+    ];
+    OV.port.innerHTML = kort.join('');
+    $$('[data-sida]', OV.port).forEach((b) => b.onclick = () => visaSida(b.dataset.sida));
+    $$('[data-ex]', OV.port).forEach((b) => b.onclick = () => exVisa(b.dataset.ex));
+  }
+  host.appendChild(OV.port);
+}
+
 function veckonr() {
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7));
   const w1 = new Date(d.getFullYear(), 0, 4);
@@ -1896,7 +2249,7 @@ async function hamtaSidor() {
   SIDV.hamtar = true;
   try { SIDV.lista = await api('/sidor'); } catch { SIDV.lista = SIDV.lista || []; }
   SIDV.hamtar = false;
-  if (S.view === 'kunder') render(false);
+  if (S.view === 'kunder' || S.view === 'oversikt') render(false);
   if (S.open) ritaLada();
 }
 const SKRAP = /(^|\/)(__MACOSX|\.git|node_modules|\.DS_Store|Thumbs\.db|desktop\.ini)(\/|$)/i;
@@ -3195,6 +3548,7 @@ function koppla(v) {
     if (el.classList.contains('tr2')) el.addEventListener('keydown', (e) => { if (e.key === 'Enter') oppna(el.dataset.open); });
   });
   $$('[data-go]', v).forEach((b) => b.onclick = () => ga(b.dataset.go));
+  if (S.view === 'oversikt') ovMontera(v);
   $$('[data-filter]', v).forEach((b) => b.onclick = () => { S.f.st = b.dataset.filter; ga('ringlista'); });
   $$('[data-st]', v).forEach((b) => b.onclick = () => { S.f.st = b.dataset.st; render(false); });
   $$('[data-lp]', v).forEach((b) => b.onclick = () => { S.logPerson = b.dataset.lp; render(false); });
@@ -3596,7 +3950,7 @@ async function hamtaExempel() {
   EXV.hamtar = true;
   try { EXV.lista = await api('/exempel'); } catch (e) { EXV.lista = EXV.lista || []; toast(e.message, true); }
   EXV.hamtar = false;
-  if (S.view === 'exempel') render(false);
+  if (S.view === 'exempel' || S.view === 'oversikt') render(false);
 }
 function vyExempel() {
   if (EXV.lista === null) setTimeout(hamtaExempel);
