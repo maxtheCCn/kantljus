@@ -1260,7 +1260,7 @@ button.jb:hover{background:rgb(255 255 255/.04)}
       <button class="nv" data-view="telefon"><svg class="i"><use href="#i-phone"/></svg>Telefon<span class="n" id="nTel"></span></button>
       <button class="nv" data-view="karta"><svg class="i"><use href="#i-map"/></svg>Karta</button>
       <button class="nv" data-view="ringlista"><svg class="i"><use href="#i-list"/></svg>Företag<span class="n" id="nRing"></span></button>
-      <button class="nv" data-view="kunder"><svg class="i"><use href="#i-star"/></svg>Kunder<span class="n" id="nKund"></span></button>
+      <button class="nv" data-view="kunder" id="navKund" hidden><svg class="i"><use href="#i-star"/></svg>Kunder<span class="n" id="nKund"></span></button>
       <button class="nv" data-view="exempel"><svg class="i"><use href="#i-bild"/></svg>Exempel</button>
       <button class="nv" data-view="ekonomi"><svg class="i"><use href="#i-wallet"/></svg>Ekonomi</button>
       <button class="nv" data-view="mal" id="navMal" hidden><svg class="i"><use href="#i-mal"/></svg>Mål</button>
@@ -1704,7 +1704,9 @@ $('#addBtn').onclick = () => (S.view === 'ekonomi' ? nyPost('in') : S.view === '
 function render(anim = true) {
   if (S.view === 'valv' && !kanValv()) S.view = 'oversikt';
   if (S.view === 'mal' && !kanMal()) S.view = 'oversikt';
+  if (S.view === 'kunder' && !kanKunder()) S.view = 'oversikt';
   $('#navMal').hidden = !kanMal();
+  $('#navKund').hidden = !kanKunder();
   $$('.nv[data-view]').forEach((b) => { if (b.dataset.view === S.view || (b.dataset.view === 'telefon' && iTelefon(S.view))) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#title').textContent = iTelefon(S.view) ? 'Telefon' : VIEWS[S.view];
   $('#addBtn').innerHTML = `<svg class="i"><use href="#i-plus"/></svg>${S.view === 'ekonomi' ? 'Ny post' : S.view === 'ring' ? 'Lägg till nummer' : 'Lägg till en kund'}`;
@@ -1854,7 +1856,7 @@ function vyOversikt() {
   const ejLive = kunder.filter((f) => ['hemsida_klar', 'redo'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 3);
   if (ejLive.length) atg.push({ c: '#5ac8ff', t: ejLive.length === 1 ? `Hemsidan för ${ejLive[0].namn} är klar men inte publicerad` : `${ejLive.length} klara hemsidor är inte publicerade`, s: ejLive.map((f) => f.namn).join(', '), open: ejLive[0].id, n: ejLive.length });
   const utanStatus = kunder.filter((f) => !KFAS[f.kund?.fas]);
-  if (utanStatus.length) atg.push({ c: '#9aa0a6', t: utanStatus.length === 1 ? `${utanStatus[0].namn} saknar status` : `${utanStatus.length} kunder saknar status`, s: utanStatus.slice(0, 3).map((f) => f.namn).join(', '), go: 'kunder', n: utanStatus.length });
+  if (utanStatus.length) atg.push({ c: '#9aa0a6', t: utanStatus.length === 1 ? `${utanStatus[0].namn} saknar status` : `${utanStatus.length} kunder saknar status`, s: utanStatus.slice(0, 3).map((f) => f.namn).join(', '), go: kanKunder() ? 'kunder' : undefined, open: kanKunder() ? undefined : utanStatus[0].id, n: utanStatus.length });
 
   // Ringar
   const intakt = S.poster.filter((p) => p.typ === 'in').reduce((a, p) => a + p.belopp, 0);
@@ -1952,7 +1954,7 @@ function vyOversikt() {
   </section>
 
   ${kolumner.length ? `<section class="ov-k ov-proj" style="--i:8">
-    <header><h2>Projekt</h2><button class="btn ghost sm" data-go="kunder" style="margin-left:auto">Alla kunder</button></header>
+    <header><h2>Projekt</h2>${kanKunder() ? '<button class="btn ghost sm" data-go="kunder" style="margin-left:auto">Alla kunder</button>' : ''}</header>
     <div class="ov-kol">${kolumner.map((g) => `<div class="ov-kolumn" style="--c:${g.c}"><span class="ov-kh"><i></i>${g.t}<small>${g.l.length}</small></span>${g.l.map((f) => `<button class="ov-kort" data-open="${f.id}"><b>${esc(f.namn)}</b><small>${esc(KFAS[f.kund?.fas]?.t || 'Ingen status')}</small><span>${avatar(f.ansvarig)}${kVarde(f) ? `<em>${kr(kVarde(f))}</em>` : ''}</span></button>`).join('')}</div>`).join('')}</div>
   </section>` : ''}
 
@@ -2506,6 +2508,8 @@ async function visaSida(kid, lage = 'dator') {
 // Intäkterna i Ekonomi räknas som inklusive 25 % moms. Målet räknas efter moms: belopp / 1,25.
 const MAL = { belopp: 50000, start: '2026-11-29', slut: '2027-06-12', moms: 0.25, personer: ['Max', 'John-John', 'William', 'Douglas'] };
 const kanMal = () => MAL.personer.includes(S.me);
+// Kunder: bara grundare/vd och delägare (Max är vd, William och John-John är medgrundare)
+const kanKunder = () => GRUNDARE.includes(S.me);
 const exMoms = (n) => n / (1 + MAL.moms);
 const dagMs = 86400000;
 const dagNr = (iso) => Math.floor(new Date(iso + 'T12:00:00').getTime() / dagMs);
@@ -3385,7 +3389,7 @@ function liveRita() {
   ];
   const box = $('#lvKpis');
   if (!box.children.length) {
-    box.innerHTML = k.map(([id, l, , suf, c]) => { const klick = ['samtal', 'ja', 'nej', 'kunder'].includes(id); return `<${klick ? 'button type="button"' : 'div'} class="lv-k${klick ? ' klick' : ''}" data-k="${id}" style="--c:${c}"><span class="l">${l}${klick ? '<em>Visa</em>' : ''}</span><span class="v"><span class="odo" data-v></span>${suf ? `<small>${suf}</small>` : ''}</span></${klick ? 'button' : 'div'}>`; }).join('');
+    box.innerHTML = k.map(([id, l, , suf, c]) => { const klick = ['samtal', 'ja', 'nej', 'kunder'].includes(id) && (id !== 'kunder' || kanKunder()); return `<${klick ? 'button type="button"' : 'div'} class="lv-k${klick ? ' klick' : ''}" data-k="${id}" style="--c:${c}"><span class="l">${l}${klick ? '<em>Visa</em>' : ''}</span><span class="v"><span class="odo" data-v></span>${suf ? `<small>${suf}</small>` : ''}</span></${klick ? 'button' : 'div'}>`; }).join('');
     $$('.lv-k.klick', box).forEach((b) => b.onclick = () => liveLista(b.dataset.k));
   }
   for (const [id, , v] of k) {
@@ -3490,6 +3494,7 @@ const ANDRA_TILL = [['kund', 'Kund'], ['aterkom', 'Ring tillbaka senare'], ['ing
 function liveLista(typ) {
   let rader;
   if (typ === 'kunder') {
+    if (!kanKunder()) return;
     rader = S.data.filter((f) => f.status === 'kund').map((f) => ({ f, s: senaste(f) }));
   } else if (LISTOR[typ]) {
     const sedda = new Set();
