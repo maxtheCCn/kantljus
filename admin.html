@@ -999,6 +999,13 @@ button.jb:hover{background:rgb(255 255 255/.04)}
 .cbtn.ja{border:0;background:var(--ok);color:#06210f}
 .cbtn.nej{color:var(--bad);border-color:rgb(232 128 111/.45)}
 .cbtn.nej:hover{background:rgb(232 128 111/.08);border-color:var(--bad)}
+.cbtn.mojlig{color:#ffc061;border-color:rgb(255 192 97/.45);background:rgb(255 192 97/.05)}
+.cbtn.mojlig:hover{background:rgb(255 192 97/.1);border-color:#ffc061}
+.cc.mk{border-color:rgb(255 192 97/.22)}
+.cc.mk .pill{justify-self:start;align-self:start;width:fit-content}
+.cc .mk-gor{justify-content:center;width:100%;color:#1a1204;background:#ffc061;border:0}
+.cc .mk-gor:hover{filter:brightness(1.06)}
+.kfchips .chip.mk-chip{border-color:rgb(255 192 97/.35)}
 .cbtn.nu{border:0;background:linear-gradient(120deg,#ffc061 0%,#ff7a2c 38%,#ff4a1c 72%,#e8341a 100%) 0 0/180% 100%;color:#1a0802;box-shadow:0 14px 34px -16px rgb(255 90 31/.9)}
 .cbtn.nu.on{background:var(--s3);color:var(--ink);box-shadow:inset 0 0 0 1px var(--glod)}
 .cbtn svg{width:20px;height:20px}
@@ -2480,7 +2487,10 @@ function vyKunder() {
   const totalt = engang + manad * 12;
   const inbetalt = betaltKunder();
   const iGrupp = (f, g) => (g === 'ingen' ? !KFAS[f.kund?.fas] : KFAS[f.kund?.fas]?.g === g);
-  if (KF.grupp && !alla.some((f) => iGrupp(f, KF.grupp))) KF.grupp = '';
+  // Möjliga kunder: intresserade som inte är kunder än. Räknas inte in i kunder, värde eller snitt.
+  const mojliga = S.data.filter(iMojlig).sort((a, b) => (String(aktivitet(a) || '') < String(aktivitet(b) || '') ? 1 : -1));
+  if (KF.grupp === 'mojlig' && !mojliga.length) KF.grupp = '';
+  if (KF.grupp && KF.grupp !== 'mojlig' && !alla.some((f) => iGrupp(f, KF.grupp))) KF.grupp = '';
   const k = KF.grupp ? alla.filter((f) => iGrupp(f, KF.grupp)) : alla;
   const grupper = [...KFAS_GRUPP.map((g) => ({ ...g, n: alla.filter((f) => iGrupp(f, g.k)).length })), { k: 'ingen', t: 'Ingen status', c: '#5b5f66', n: alla.filter((f) => iGrupp(f, 'ingen')).length }].filter((g) => g.n);
   const valj = (f) => `<select class="kfas" data-kfas="${f.id}" aria-label="Status för ${esc(f.namn)}" style="--c:${KFAS[f.kund?.fas]?.c || '#5b5f66'}">
@@ -2495,7 +2505,8 @@ function vyKunder() {
     <div class="kpi"><span class="l">Löpande / mån</span><span class="v" style="font-size:32px">${kr(manad)}</span><span class="s">drift och support</span></div>
     <div class="kpi"><span class="l">Snitt per kund</span><span class="v" style="font-size:32px">${kr(alla.length ? totalt / alla.length : 0)}</span><span class="s">kundvärde</span></div>
   </div>
-  ${grupper.length > 1 ? `<div class="chips kfchips"><button class="chip" data-kfgrupp="" aria-pressed="${!KF.grupp}">Alla <span class="mono dim">${alla.length}</span></button>${grupper.map((g) => `<button class="chip" data-kfgrupp="${g.k}" aria-pressed="${KF.grupp === g.k}"><i style="--c:${g.c}"></i>${g.t} <span class="mono dim">${g.n}</span></button>`).join('')}</div>` : ''}
+  ${grupper.length > 1 || mojliga.length ? `<div class="chips kfchips"><button class="chip" data-kfgrupp="" aria-pressed="${!KF.grupp}">Alla kunder <span class="mono dim">${alla.length}</span></button>${grupper.length > 1 ? grupper.map((g) => `<button class="chip" data-kfgrupp="${g.k}" aria-pressed="${KF.grupp === g.k}"><i style="--c:${g.c}"></i>${g.t} <span class="mono dim">${g.n}</span></button>`).join('') : ''}${mojliga.length ? `<button class="chip mk-chip" data-kfgrupp="mojlig" aria-pressed="${KF.grupp === 'mojlig'}"><i style="--c:#ffc061"></i>Möjliga kunder <span class="mono dim">${mojliga.length}</span></button>` : ''}</div>` : ''}
+  ${KF.grupp === 'mojlig' ? vyMojliga(mojliga) : `
   ${k.length ? `<div class="cgrid">${k.map((f) => `
     <article class="cc" data-open="${f.id}" tabindex="0">
       <div><h3>${esc(f.namn)}</h3><span class="mute" style="font-size:13.5px">${esc([f.bransch, f.ort].filter(Boolean).join(' · '))}</span></div>
@@ -2511,7 +2522,27 @@ function vyKunder() {
       </dl>
       <span style="display:flex;align-items:center;justify-content:space-between;gap:8px">${avatar(f.ansvarig)}<span class="mono dim">${f.kund?.fasAv ? `${esc(f.kund.fasAv)} ${nar(f.kund.fasTid)}` : f.webb ? esc(f.webb.replace(/^https?:\/\//, '')) : ''}</span></span>
     </article>`).join('')}</div>`
-  : `<section class="card"><div class="empty"><b>Inga kunder än</b>Tryck på Lägg till en kund och välj ”Ja, blir kund”, eller logga ett samtal som slutar med ”Kund”.</div></section>`}`;
+  : `<section class="card"><div class="empty"><b>Inga kunder än</b>Tryck på Lägg till en kund och välj ”Ja, blir kund”, eller logga ett samtal som slutar med ”Kund”.</div></section>`}`}`;
+}
+const MOJLIG_STATUS = ['intresserad', 'mote', 'offert'];
+const iMojlig = (f) => MOJLIG_STATUS.includes(f.status);
+function vyMojliga(l) {
+  return `<p class="mute" style="margin:-4px 0 14px">Intresserade som inte är kunder än. De räknas inte som kunder förrän ni trycker <b>Gör till kund</b>.</p>
+  <div class="cgrid">${l.map((f) => {
+    const s = senaste(f);
+    return `<article class="cc mk" data-open="${f.id}" tabindex="0">
+      <div><h3>${esc(f.namn)}</h3><span class="mute" style="font-size:13.5px">${esc([f.bransch, f.ort].filter(Boolean).join(' · '))}</span></div>
+      <span class="pill" style="--c:${ST[f.status].c}"><i></i>${f.status === 'intresserad' ? 'Möjlig kund' : ST[f.status].t}</span>
+      <dl>
+        <dt>Senaste samtal</dt><dd>${s ? `${esc(s.av)} · ${nar(s.tid)}` : '—'}</dd>
+        <dt>Kontakt</dt><dd>${esc(f.kontakt || '—')}</dd>
+        <dt>Telefon</dt><dd>${esc(f.telefon || '—')}</dd>
+        ${f.nasta ? `<dt>Följ upp</dt><dd>${dagNamn(f.nasta)}</dd>` : ''}
+      </dl>
+      ${s?.sa ? `<p class="mute" style="font-size:13.5px;margin:0">”${esc(s.sa)}”</p>` : ''}
+      <span style="display:flex;align-items:center;gap:8px">${avatar(f.ansvarig || s?.av)}<button type="button" class="btn sm mk-gor" data-gorkund="${f.id}" style="margin-left:auto;width:auto"><svg class="i"><use href="#i-star"/></svg>Gör till kund</button></span>
+    </article>`;
+  }).join('')}</div>`;
 }
 async function sattKundFas(id, fas) {
   const f = S.data.find((x) => x.id === id);
@@ -2638,6 +2669,7 @@ function ringKort(id) {
           <button class="cbtn ja" data-svar="ja"><svg class="i"><use href="#i-check"/></svg>Tackade ja</button>
           <button class="cbtn nej" data-svar="nej"><svg class="i"><use href="#i-x"/></svg>Tackade nej</button>
         </div>
+        <button class="cbtn mojlig" data-svar="mojlig"><svg class="i"><use href="#i-star"/></svg>Intresserad – möjlig kund</button>
         <button class="cbtn tb" data-tb><svg class="i"><use href="#i-back"/></svg>Svarade inte / Ring tillbaka</button>
         <div class="ck-ask" id="ckAsk" hidden>
           <b>Svarade de inte, eller bad de dig att ringa tillbaka?</b>
@@ -3043,19 +3075,19 @@ function jaFormular(id, notis = '') {
 async function ringSvar(id, svar, notis = '', narDag = '') {
   if (!S.me) { valjPerson(); return; }
   const f = S.data.find((x) => x.id === id);
-  const utfall = svar === 'ja' ? 'intresserad' : svar === 'nej' ? 'nej' : svar === 'aterkom' ? 'aterkom' : 'inget_svar';
-  const sa = (svar === 'ja' ? 'Tackade ja.' : svar === 'nej' ? 'Tackade nej.' : svar === 'aterkom' ? `Bad oss återkomma ${dagNamn(narDag).toLowerCase()}.` : 'Svarade inte.') + (notis ? ' ' + notis : '');
+  const utfall = svar === 'ja' || svar === 'mojlig' ? 'intresserad' : svar === 'nej' ? 'nej' : svar === 'aterkom' ? 'aterkom' : 'inget_svar';
+  const sa = (svar === 'ja' ? 'Tackade ja.' : svar === 'mojlig' ? 'Intresserad, möjlig kund.' : svar === 'nej' ? 'Tackade nej.' : svar === 'aterkom' ? `Bad oss återkomma ${dagNamn(narDag).toLowerCase()}.` : 'Svarade inte.') + (notis ? ' ' + notis : '');
   $$('#mbox button').forEach((b) => (b.disabled = true));
   try {
     const ut = await db.samtal(id, {
       samtal: { id: nyId(), tid: new Date().toISOString(), av: S.me, utfall, sa },
       status: utfall,
-      nasta: svar === 'ja' ? plusDagar(1) : svar === 'aterkom' ? narDag : '',
-      nastaNotis: svar === 'ja' ? 'Tackade ja i ringlistan, ring upp och boka möte' : svar === 'aterkom' ? 'Bad oss återkomma' + (notis ? ': ' + notis : '') : '',
+      nasta: svar === 'ja' || svar === 'mojlig' ? plusDagar(1) : svar === 'aterkom' ? narDag : '',
+      nastaNotis: svar === 'ja' ? 'Tackade ja i ringlistan, ring upp och boka möte' : svar === 'mojlig' ? 'Intresserad – möjlig kund. Följ upp och gör till kund när det är klart' + (notis ? ': ' + notis : '') : svar === 'aterkom' ? 'Bad oss återkomma' + (notis ? ': ' + notis : '') : '',
     });
     await db.spara({ ...ut, ringer: null, ansvarig: ut.ansvarig || S.me });
     stangModal(); render(false);
-    toast(svar === 'ja' ? `${f.namn} tackade ja! Ligger nu under Att följa upp.` : svar === 'nej' ? `${f.namn}: Nej tack, flyttad till Samtal` : svar === 'aterkom' ? `${f.namn} ligger i Ring tillbaka, ring ${dagNamn(narDag).toLowerCase()}` : `${f.namn} svarade inte, ligger i Ring tillbaka`);
+    toast(svar === 'ja' ? `${f.namn} tackade ja! Ligger nu under Att följa upp.` : svar === 'mojlig' ? `${f.namn} ligger nu under Möjliga kunder` : svar === 'nej' ? `${f.namn}: Nej tack, flyttad till Samtal` : svar === 'aterkom' ? `${f.namn} ligger i Ring tillbaka, ring ${dagNamn(narDag).toLowerCase()}` : `${f.namn} svarade inte, ligger i Ring tillbaka`);
   } catch (err) { toast(err.message, true); $$('#mbox button').forEach((b) => (b.disabled = false)); }
 }
 
@@ -4098,6 +4130,7 @@ function koppla(v) {
   $$('[data-sidaupp]', v).forEach((b) => b.onclick = (e) => { e.stopPropagation(); sidaUpp(b.dataset.sidaupp); });
   $$('[data-kfas]', v).forEach((sel) => { sel.onclick = (e) => e.stopPropagation(); sel.onkeydown = (e) => e.stopPropagation(); sel.onchange = () => sattKundFas(sel.dataset.kfas, sel.value); });
   $$('[data-kfgrupp]', v).forEach((b) => b.onclick = () => { KF.grupp = b.dataset.kfgrupp; render(false); });
+  $$('[data-gorkund]', v).forEach((b) => b.onclick = (e) => { e.stopPropagation(); jaFormular(b.dataset.gorkund); });
   $$('article.cc[data-open]', v).forEach((a) => a.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oppna(a.dataset.open); } });
   $$('[data-valvut]', v).forEach((b) => b.onclick = () => valvFlytta(b.dataset.valvut, false));
   if (S.view === 'mal') {
