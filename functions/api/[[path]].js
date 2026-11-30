@@ -417,7 +417,8 @@ export async function onRequest({ request, env, params }) {
       const sedan = Date.now() - FEL_FONSTER;
       const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM inloggning_fel WHERE ip = ? AND tid >= ?').bind(ip, sedan).first();
       if (n >= MAX_FEL) return svar({ fel: 'For manga forsok' }, 429);
-      const ratt = lika(await hmac(hemlighet(env), 'pkod:' + kod), await hmac(hemlighet(env), 'pkod:' + env[nyckel]));
+      // Mellanslag eller radbrytning före/efter koden (lätt hänt när den klistras in) räknas inte.
+      const ratt = lika(await hmac(hemlighet(env), 'pkod:' + kod.trim()), await hmac(hemlighet(env), 'pkod:' + String(env[nyckel]).trim()));
       if (!ratt) {
         await env.DB.prepare('INSERT INTO inloggning_fel (ip, tid) VALUES (?, ?)').bind(ip, Date.now()).run();
         await new Promise((r) => setTimeout(r, 600));
