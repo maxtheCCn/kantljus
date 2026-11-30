@@ -4363,7 +4363,14 @@ const AI_FORSLAG = () => [
   'Dagens sammanfattning',
   ...(kanKunder() ? ['Visa kundtavlan'] : []),
 ];
-const aiF = (id) => S.data.find((f) => f.id === id);
+// Hittar ett företag på ID – eller, om AI:n skrev namnet i stället, på namnet
+const aiF = (id) => {
+  const x = String(id || '').trim().replace(/^[#@]/, '').trim();
+  if (!x) return null;
+  return S.data.find((f) => f.id === x) || S.data.find((f) => f.id === x.toLowerCase())
+    || S.data.find((f) => (f.namn || '').toLowerCase() === x.toLowerCase())
+    || (x.length >= 4 ? S.data.find((f) => (f.namn || '').toLowerCase().includes(x.toLowerCase())) : null) || null;
+};
 const aiKort = (t, n = 140) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
 function aiRad(f) {
   const sist = (f.samtal || []).slice().sort((a, b) => (a.tid < b.tid ? 1 : -1))[0];
@@ -4411,7 +4418,7 @@ function aiSystem() {
     '[[karta:ID,ID]] – företagen på en karta',
     '[[hemsida:ID]] – företagets hemsida (eller den ni byggt åt dem)',
     '[[logga:ID:ja]] / [[logga:ID:nej]] / [[logga:ID:tillbaka]] – knapp som öppnar samtalskortet så personen själv loggar samtalet',
-    '[[mejl:ID]] följt av raden "Ämne: …", en tom rad, mejltexten, och sist [[/mejl]] – mejlkort med Öppna i mejl och Kopiera',
+    'Mejl skrivs ALLTID så här (både början och slutet behövs):\n[[mejl:ID]]\nÄmne: …\n\nmejltexten\n[[/mejl]]',
     '[[checklista]] följt av rader som börjar med "- " och sist [[/checklista]] – checklista att bocka av',
   ].filter(Boolean).map((w) => '- ' + w).join('\n');
   return `Reasoning: low
@@ -4579,6 +4586,7 @@ function aiInline(t) {
   return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
 }
 function aiText(t) {
+  t = t.replace(/\[\[\s*\/\s*[a-zåäö]+\s*\]\]/gi, '');
   const ut = []; let lista = null;
   const stang = () => { if (lista) { ut.push(`</${lista}>`); lista = null; } };
   for (const r of t.split('\n')) {
@@ -4593,20 +4601,20 @@ function aiText(t) {
 }
 function aiRender(t) {
   const delar = [];
-  const re = /\[\[(mejl|checklista)(?::([a-z0-9]+))?\]\]([\s\S]*?)\[\[\/\1\]\]|\[\[([a-z]+)(?::([^\]]+))?\]\]/gi;
+  const re = /\[\[\s*(mejl|checklista)\s*(?::\s*([^\]]*))?\]\]([\s\S]*?)(?:\[\[\s*\/\s*\1\s*\]\]|$)|\[\[\s*([a-zåäö]+)\s*(?::\s*([^\]]+))?\]\]/gi;
   let sist = 0, m;
   while ((m = re.exec(t))) {
     if (m.index > sist) delar.push(aiText(t.slice(sist, m.index)));
     sist = re.lastIndex;
     if (m[1]) { const typ = m[1].toLowerCase(); delar.push(typ === 'mejl' ? aiWMejl(aiF(m[2]), m[3]) : aiWChecklista(m[3])); continue; }
     const typ = m[4].toLowerCase(), arg = (m[5] || '').trim();
-    const ids = arg.split(/[,\s]+/).map((x) => x.replace(/^#/, '')).filter(Boolean);
+    const ids = (arg.includes(',') ? arg.split(',') : [arg]).map((x) => x.trim().replace(/^[#@]/, '')).filter(Boolean);
     const f = aiF(ids[0]);
     const w = {
       foretag: () => (f ? aiWForetag(f) : ''), kund: () => (f ? (f.status === 'kund' ? aiWKund(f) : aiWForetag(f)) : ''), ring: () => aiWRing(ids),
       siffror: () => aiWSiffror(arg), diagram: () => aiWDiagram(arg), topplista: () => aiWTopp(arg), mal: aiWMal, tavla: aiWTavla,
       tidslinje: () => (f ? aiWTidslinje(f) : ''), karta: () => aiWKarta(ids), hemsida: () => (f ? aiWHemsida(f) : ''),
-      logga: () => { const [id, ut] = arg.split(':'); const ff = aiF(id.replace(/^#/, '')); return ff ? aiWLogga(ff, ut) : ''; },
+      logga: () => { const i = arg.lastIndexOf(':'); const ff = aiF(i > 0 ? arg.slice(0, i) : arg); return ff ? aiWLogga(ff, (i > 0 ? arg.slice(i + 1) : '').trim().toLowerCase()) : ''; },
     }[typ];
     delar.push(w ? w() : '');
   }
@@ -4614,12 +4622,12 @@ function aiRender(t) {
   return delar.join('');
 }
 function aiTillText(t) {
-  return t.replace(/\[\[mejl(?::([a-z0-9]+))?\]\]([\s\S]*?)\[\[\/mejl\]\]/gi, (_, id, x) => `--- Mejl${aiF(id)?.epost ? ' till ' + aiF(id).epost : ''} ---\n${x.trim()}\n--- slut på mejl ---`)
-    .replace(/\[\[checklista\]\]([\s\S]*?)\[\[\/checklista\]\]/gi, (_, x) => x.trim())
+  return t.replace(/\[\[\s*mejl\s*(?::\s*([^\]]*))?\]\]([\s\S]*?)(?:\[\[\s*\/\s*mejl\s*\]\]|$)/gi, (_, id, x) => `--- Mejl${aiF(id)?.epost ? ' till ' + aiF(id).epost : ''} ---\n${x.trim()}\n--- slut på mejl ---`)
+    .replace(/\[\[\s*checklista\s*\]\]([\s\S]*?)(?:\[\[\s*\/\s*checklista\s*\]\]|$)/gi, (_, x) => x.trim())
     .replace(/\[\[([a-z]+)(?::([^\]]+))?\]\]/gi, (_, typ, arg) => {
-      const f = aiF(String(arg || '').split(/[,:\s]/)[0].replace(/^#/, ''));
+      const f = aiF(String(arg || '').split(',')[0].replace(/:(ja|nej|tillbaka)\s*$/i, ''));
       const namn = { foretag: 'Företagskort', kund: 'Kundkort', ring: 'Lista att ringa', siffror: 'Siffror', diagram: 'Diagram', topplista: 'Topplista', mal: 'Mål', tavla: 'Kundtavla', tidslinje: 'Tidslinje', karta: 'Karta', hemsida: 'Hemsida', logga: 'Logga samtal' }[typ.toLowerCase()] || typ;
-      const lista = typ.toLowerCase() === 'ring' || typ.toLowerCase() === 'karta' ? ': ' + String(arg).split(/[,\s]+/).map((x) => aiF(x.replace(/^#/, ''))).filter(Boolean).map((x) => `${x.namn}${x.telefon ? ' (' + x.telefon + ')' : ''}`).join(', ') : '';
+      const lista = typ.toLowerCase() === 'ring' || typ.toLowerCase() === 'karta' ? ': ' + String(arg).split(',').map((x) => aiF(x)).filter(Boolean).map((x) => `${x.namn}${x.telefon ? ' (' + x.telefon + ')' : ''}`).join(', ') : '';
       return `[${namn}${f && !lista ? ': ' + f.namn + (f.telefon ? ', ' + f.telefon : '') : ''}${lista}]`;
     });
 }
