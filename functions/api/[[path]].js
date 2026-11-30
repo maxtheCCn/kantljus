@@ -91,6 +91,7 @@ async function skapaTabeller(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS sidor (id TEXT PRIMARY KEY, meta TEXT NOT NULL, skapad INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS exempel_delar (id TEXT NOT NULL, nr INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (id, nr))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS betyg (id TEXT PRIMARY KEY, data TEXT NOT NULL, tid INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_kvot (dag TEXT PRIMARY KEY, neuroner REAL NOT NULL)'),
   ]);
   tabellerKlara = true;
 }
@@ -404,6 +405,63 @@ export async function onRequest({ request, env, params }) {
         if (rad.person !== person && person !== 'Max') return svar({ fel: 'Bara Max kan stänga av andras nycklar' }, 403);
         await env.DB.prepare('UPDATE nycklar SET aktiv = 0 WHERE hash = ?').bind(rad.hash).run();
         return svar({ ok: true });
+      }
+      return svar({ fel: 'Finns inte' }, 404);
+    }
+
+    // ---------- Kantljus AI ----------
+    // Chattar sparas ALDRIG. Servern skickar frågan vidare till Cloudflares AI och sparar bara ett tal per dag:
+    // hur mycket av gratiskvoten (10 000 neurons/dag, nollställs 00:00 UTC) som använts.
+    if (delar[0] === 'ai') {
+      if (viaNyckel) return svar({ fel: 'Kantljus AI finns bara inne i admin' }, 403);
+      if (!person) return svar({ fel: 'Välj vem du är först' }, 403);
+      const dag = new Date().toISOString().slice(0, 10);
+      const TAK = 10000;
+      const anvant = async () => (await env.DB.prepare('SELECT neuroner FROM ai_kvot WHERE dag = ?').bind(dag).first())?.neuroner || 0;
+      if (delar[1] === 'kvot' && delar.length === 2 && metod === 'GET') return svar({ anvant: await anvant(), tak: TAK, pa: !!env.AI });
+      if (delar.length === 1 && metod === 'POST') {
+        if (!env.AI) return svar({ fel: 'AI-kopplingen är inte påslagen i Cloudflare än.', typ: 'av' }, 503);
+        if ((await anvant()) >= TAK) return svar({ fel: 'Dagens AI-kvot är slut. Den fylls på kl. 01 i natt.', typ: 'kvot' }, 429);
+        const text = await request.text();
+        if (text.length > 90000) return svar({ fel: 'Frågan blev för lång' }, 413);
+        let b;
+        try { b = JSON.parse(text); } catch { return svar({ fel: 'Ogiltig data' }, 400); }
+        const system = String(b?.system || '').slice(0, 60000);
+        const msgs = (Array.isArray(b?.meddelanden) ? b.meddelanden : [])
+          .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+          .slice(-14).map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }));
+        if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return svar({ fel: 'Ingen fråga' }, 400);
+        const plocka = (r) => {
+          if (!r) return '';
+          if (typeof r === 'string') return r;
+          if (typeof r.response === 'string') return r.response;
+          const c = r.choices?.[0]?.message?.content;
+          if (typeof c === 'string') return c;
+          if (Array.isArray(c)) return c.map((x) => x?.text || '').join('');
+          if (typeof r.output_text === 'string') return r.output_text;
+          if (Array.isArray(r.output)) return r.output.filter((o) => o?.type === 'message').flatMap((o) => o.content || []).map((x) => x?.text || '').join('');
+          return '';
+        };
+        // [modell, neurons per miljon tokens in, ut] – den smarta först, en billigare som reserv
+        const MODELLER = [['@cf/openai/gpt-oss-120b', 31818, 68182], ['@cf/qwen/qwen3-30b-a3b-fp8', 4625, 30475]];
+        const ungefar = Math.ceil((system.length + msgs.reduce((a, m) => a + m.content.length, 0)) / 3.5);
+        let fel = null;
+        for (const [modell, pin, put] of MODELLER) {
+          try {
+            const r = await env.AI.run(modell, { messages: [{ role: 'system', content: system }, ...msgs], max_tokens: 3000, temperature: 0.4 });
+            const svarText = plocka(r).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+            const u = r?.usage || {};
+            const tin = u.prompt_tokens ?? u.input_tokens ?? ungefar;
+            const tut = u.completion_tokens ?? u.output_tokens ?? Math.ceil(svarText.length / 3.5);
+            const neur = (tin * pin + tut * put) / 1e6;
+            await env.DB.prepare('INSERT INTO ai_kvot (dag, neuroner) VALUES (?, ?) ON CONFLICT(dag) DO UPDATE SET neuroner = neuroner + excluded.neuroner').bind(dag, neur).run();
+            if (svarText) return svar({ text: svarText, modell, anvant: await anvant(), tak: TAK });
+          } catch (e) {
+            fel = e;
+            if (/neuron|quota|limit|4006|exceed/i.test(String(e?.message || e))) return svar({ fel: 'Dagens AI-kvot är slut. Den fylls på kl. 01 i natt.', typ: 'kvot' }, 429);
+          }
+        }
+        return svar({ fel: 'AI:n svarade inte just nu. Försök igen om en stund.', detalj: String(fel?.message || '').slice(0, 200) }, 502);
       }
       return svar({ fel: 'Finns inte' }, 404);
     }
