@@ -81,6 +81,9 @@ async function personCookie(env, namn) {
 
 // ---------- Chatt + mobilnotiser (Web Push utan innehåll: telefonen hämtar själv texten) ----------
 const KANALER = { alla: null, karna: ['Max', 'John-John', 'William', 'Douglas'] };
+// Hela teamet (för notiser i "Alla"). Ledningen ser ekonomin; webbkonsulterna gör det inte.
+const TEAMET = ['Max', 'William', 'John-John', 'Douglas', 'Benjamin', 'Jakob', 'Filip'];
+const LEDNING = ['Max', 'William', 'John-John', 'Douglas'];
 const farKanal = (kanal, person) => kanal in KANALER && !!person && (KANALER[kanal] === null || KANALER[kanal].includes(person));
 const PUSH_VARDAR = /^(fcm\.googleapis\.com|android\.googleapis\.com|[a-z0-9.-]*\.push\.services\.mozilla\.com|updates\.push\.services\.mozilla\.com|[a-z0-9.-]*\.push\.apple\.com|web\.push\.apple\.com|[a-z0-9.-]*\.notify\.windows\.com)$/i;
 const b64u = (buf) => { let s = ''; for (const b of new Uint8Array(buf)) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
@@ -498,7 +501,7 @@ export async function onRequest({ request, env, params }) {
         const rad = { id: 'c' + tid.toString(36) + Math.random().toString(36).slice(2, 7), av: person, text, tid };
         await env.DB.prepare('INSERT INTO chatt (id, kanal, av, text, tid) VALUES (?, ?, ?, ?, ?)').bind(rad.id, kanal, person, text, tid).run();
         if (Math.random() < 0.02) await env.DB.prepare('DELETE FROM chatt WHERE tid < ?').bind(tid - 90 * 864e5).run();
-        const mottagare = (KANALER[kanal] || ['Max', 'William', 'John-John', 'Douglas', 'Benjamin', 'Jakob']).filter((n) => n !== person);
+        const mottagare = (KANALER[kanal] || TEAMET).filter((n) => n !== person);
         await skickaPush(env, mottagare).catch(() => {});
         return svar(rad);
       }
@@ -859,6 +862,8 @@ export async function onRequest({ request, env, params }) {
 
     // ---------- ekonomi ----------
     if (delar[0] === 'poster') {
+      // Webbkonsulterna ser inte ekonomin: tom lista vid läsning, nej vid ändring.
+      if (!LEDNING.includes(person)) return metod === 'GET' && delar.length === 1 ? svar([]) : svar({ fel: 'Ekonomin är bara för ledningen' }, 403);
       if (delar.length === 1 && metod === 'GET') {
         const { results } = await env.DB.prepare('SELECT data FROM poster ORDER BY datum DESC').all();
         const dolda = iValv ? new Map() : await valvIds(env);

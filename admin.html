@@ -1584,7 +1584,7 @@ body.tangent{padding-top:env(safe-area-inset-top)}
       <button class="nv" data-view="kunder" id="navKund" hidden><svg class="i"><use href="#i-star"/></svg>Kunder<span class="n" id="nKund"></span></button>
       <button class="nv" data-view="exempel"><svg class="i"><use href="#i-bild"/></svg>Exempel</button>
       <button class="nv" data-view="mal" id="navMal" hidden><svg class="i"><use href="#i-mal"/></svg>Mål</button>
-      <button class="nv" data-view="verktyg"><svg class="i"><use href="#i-spark"/></svg>Promptar & skills</button>
+      <button class="nv" data-view="verktyg" id="navVerk" hidden><svg class="i"><use href="#i-spark"/></svg>Promptar & skills</button>
       <button class="nv nv-live paus" data-livenav><svg class="i"><use href="#i-live"/></svg>Live<span class="n"><em class="livepaus">Paus</em></span></button>
     </nav>
     <div class="grow"></div>
@@ -1658,9 +1658,10 @@ const TEAM = [
   { n: 'Max', full: 'Max Engellau', ini: 'ME', roll: 'Grundare & vd' },
   { n: 'William', full: 'William Eriksson', ini: 'WE', roll: 'Co-founder' },
   { n: 'John-John', full: 'John-John Nilson', ini: 'JN', roll: 'Co-founder' },
-  { n: 'Douglas', full: 'Douglas Bley', ini: 'DB', roll: 'Webbkonsult' },
+  { n: 'Douglas', full: 'Douglas Bley', ini: 'DB', roll: 'Head of Web' },
   { n: 'Benjamin', full: 'Benjamin Shaps', ini: 'BS', roll: 'Webbkonsult' },
   { n: 'Jakob', full: 'Jakob Lundberg', ini: 'JL', roll: 'Teamet' },
+  { n: 'Filip', full: 'Filip Agerman', ini: 'FA', roll: 'Webbkonsult' },
 ];
 const ST = {
   att_ringa:   { t: 'Att ringa',      c: '#6b675f' },
@@ -2040,7 +2041,9 @@ function render(anim = true) {
   if (S.view === 'valv' && !kanValv()) S.view = 'oversikt';
   if (S.view === 'mal' && !kanMal()) S.view = 'oversikt';
   if (S.view === 'kunder' && !kanKunder()) S.view = 'oversikt';
+  if ((S.view === 'ekonomi' || iVerktyg(S.view)) && !iLedning()) S.view = 'oversikt';
   $('#navMal').hidden = !kanMal();
+  $('#navVerk').hidden = !iLedning();
   $('#navKund').hidden = !kanKunder();
   $$('.nv[data-view]').forEach((b) => { if (b.dataset.view === S.view || (b.dataset.view === 'telefon' && iTelefon(S.view)) || (b.dataset.view === 'verktyg' && iVerktyg(S.view))) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('#title').textContent = iTelefon(S.view) ? 'Telefon' : iVerktyg(S.view) ? 'Promptar & skills' : VIEWS[S.view];
@@ -2188,7 +2191,7 @@ function vyOversikt() {
   const fast = kunder.filter((f) => KFAS[f.kund?.fas] && !['live', 'betald', 'avslutad', 'underhall', 'pausad', 'annons_live'].includes(f.kund.fas) && dagSedan(f.kund.fasTid) > 7);
   if (fast.length) atg.push({ c: '#ffcf5a', t: fast.length === 1 ? `${fast[0].namn} har stått still i över en vecka` : `${fast.length} projekt har stått still i över en vecka`, s: fast.slice(0, 3).map((f) => f.namn).join(', '), open: fast[0].id, n: fast.length });
   const obetalt = kunder.filter((f) => kVarde(f) > betalt(f.id) && ['faktura', 'paminnelse', 'live', 'hemsida_klar', 'redo'].includes(f.kund?.fas));
-  if (obetalt.length) atg.push({ c: '#45c97f', t: `${kr(obetalt.reduce((a, f) => a + kVarde(f) - betalt(f.id), 0))} väntar på betalning`, s: obetalt.slice(0, 3).map((f) => f.namn).join(', '), go: 'ekonomi', n: obetalt.length });
+  if (obetalt.length && iLedning()) atg.push({ c: '#45c97f', t: `${kr(obetalt.reduce((a, f) => a + kVarde(f) - betalt(f.id), 0))} väntar på betalning`, s: obetalt.slice(0, 3).map((f) => f.namn).join(', '), go: 'ekonomi', n: obetalt.length });
   const ejLive = kunder.filter((f) => ['hemsida_klar', 'redo'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 3);
   if (ejLive.length) atg.push({ c: '#5ac8ff', t: ejLive.length === 1 ? `Hemsidan för ${ejLive[0].namn} är klar men inte publicerad` : `${ejLive.length} klara hemsidor är inte publicerade`, s: ejLive.map((f) => f.namn).join(', '), open: ejLive[0].id, n: ejLive.length });
   const utanStatus = kunder.filter((f) => !KFAS[f.kund?.fas]);
@@ -2267,7 +2270,9 @@ function vyOversikt() {
     ${[
       { l: 'Samtal idag', v: iDagSt.length, d: delta(iDagSt.length, sammaDagForra.length), sp: spSamtal, c: '#5ac8ff', s: 'mot samma dag förra veckan' },
       { l: 'Ja i veckan', v: jaV, d: delta(jaV, jaF), sp: spJa, c: '#45c97f', s: 'mot förra veckan' },
-      { l: 'Intäkter i veckan', v: inV, kr: 1, d: delta(inV, inF), sp: spIn, c: '#ffcf5a', s: 'mot förra veckan' },
+      iLedning()
+        ? { l: 'Intäkter i veckan', v: inV, kr: 1, d: delta(inV, inF), sp: spIn, c: '#ffcf5a', s: 'mot förra veckan' }
+        : { l: 'Samtal i veckan', v: samtal.filter((s) => s.tid >= v0).length, d: delta(samtal.filter((s) => s.tid >= v0).length, samtal.filter((s) => s.tid >= v1 && s.tid < v0).length), sp: spSamtal, c: '#ffcf5a', s: 'mot förra veckan' },
       { l: 'Nya kunder', v: nyaM, d: delta(nyaM, nyaF), sp: spKund, c: '#ff7a2c', s: 'den här månaden' },
     ].map((x) => `<div class="ov-st"><span class="l">${x.l}</span><b data-tal="${x.v}" ${x.kr ? 'data-kr' : ''}>${x.kr ? kr(x.v) : x.v}</b><span class="ov-st-u">${x.d}<small>${x.s}</small></span>${gnista(x.sp, x.c)}</div>`).join('')}
   </section>
@@ -2844,9 +2849,11 @@ async function visaSida(kid, lage = 'dator') {
 // Intäkterna i Ekonomi räknas som inklusive 25 % moms. Målet räknas efter moms: belopp / 1,25.
 const MAL = { belopp: 50000, start: '2026-11-29', slut: '2027-06-12', moms: 0.25, personer: ['Max', 'John-John', 'William', 'Douglas'] };
 const kanMal = () => MAL.personer.includes(S.me);
-// Kunder: bara grundare/vd och delägare (Max är vd, William och John-John är medgrundare)
-// Kunder: alla utom Benjamin och Jakob (Max, William, John-John och Douglas)
-const KUNDER_SER = [...GRUNDARE, 'Douglas'];
+// Ledningen = grundarna + Douglas (Head of Web). Webbkonsulterna (Benjamin, Jakob, Filip …)
+// ser inte Kunder, Ekonomi, Mål eller Promptar & skills. Ekonomin spärras också i servern.
+const LEDNING = [...GRUNDARE, 'Douglas'];
+const iLedning = () => LEDNING.includes(S.me);
+const KUNDER_SER = LEDNING;
 const kanKunder = () => KUNDER_SER.includes(S.me);
 const exMoms = (n) => n / (1 + MAL.moms);
 const dagMs = 86400000;
@@ -3106,7 +3113,7 @@ function laggTillNummer() {
 const PR = { kat: 'alla', oppen: null, omrade: store.get('kl_omrade') || 'Östermalm i Stockholm och området runt omkring, max 30 minuters promenad (cirka 2,5 km) från Stureplan/Östermalmstorg: Östermalm, Lärkstaden, östra Vasastan, Norrmalm, Gärdet och Strandvägen' };
 const OM_OSS = () => `OM OSS (läs först)
 Vi är Kantljus, en liten webbyrå i Stockholm (kantljus.se). Vi bygger snabba, snygga hemsidor åt småföretag, hemsidor som är bättre än deras nuvarande sajt och som får fler kunder att höra av sig.
-Teamet: Max Engellau (grundare och vd), William Eriksson och John-John Nilson (co-founders), Douglas Bley, Benjamin Shaps och Jakob Lundberg.
+Teamet: Max Engellau (grundare och vd), William Eriksson och John-John Nilson (co-founders), Douglas Bley (Head of Web, leder webbkonsulterna), webbkonsulterna Benjamin Shaps och Filip Agerman samt Jakob Lundberg.
 Tjänster:
 - Hemsida: byggd mobil först, snabb, grundläggande SEO ingår, vi hjälper till med texterna och sköter det tekniska.
 - Webbshop: Shopify, betalning med kort och Klarna, frakt och orderbekräftelser.
@@ -4791,7 +4798,7 @@ ${widgets}
 DATA
 SIFFROR (exakta): Idag: ${sv(aiSiffror(d0))}. Den här veckan: ${sv(aiSiffror(vi))}. Den här månaden: ${sv(aiSiffror(m0))}.
 Per person denna vecka: ${perPers}.
-Ekonomi denna månad: pengar in ${kr(inM)}, uttag ${kr(utM)}.
+${iLedning() ? `Ekonomi denna månad: pengar in ${kr(inM)}, uttag ${kr(utM)}.` : 'EKONOMI: du har inte tillgång till ekonomin.'}
 ${mal}
 SENAST ÖPPNADE SAMTALSKORT (av ${me}, nyast först):
 ${rader(AI.senast.map(aiF), 6)}
@@ -4806,7 +4813,7 @@ ${rader(attRinga, 10)}
 ${kanKunder() ? `KUNDER (${kunder.length} st):\n${rader(kunder, 30)}` : 'KUNDER: du har inte tillgång till kunduppgifter.'}
 
 OM ADMIN (för hjälpfrågor)
-Flikar: Översikt (startsida), Live (tillfälligt stängd), Telefon (Att ringa, Ring tillbaka, Samtal, Manus), Karta, Företag (sök, importera, CSV), Chatt (gruppchattar med @), Page Rater (betygsätter hemsidor), Kunder, Exempel (PDF:er och bilder), Mål, Promptar & skills, Live (pausad, längst ner), Valvet (hemligt, tryck på ADMIN uppe till vänster). Lägg till en kund: knappen längst ner till vänster eller N. Lägg till nummer: i Att ringa. Kortkommandon: / söker, N ny kund, K Kantljus AI, 1–9 flikar. Hemsida klar: släpp in filerna i kundkortet.`;
+Flikar: Översikt (startsida), Live (tillfälligt stängd), Telefon (Att ringa, Ring tillbaka, Samtal, Manus), Karta, Företag (sök, importera, CSV), Chatt (gruppchattar med @), Page Rater (betygsätter hemsidor), ${iLedning() ? 'Kunder, ' : ''}Exempel (PDF:er och bilder), ${iLedning() ? 'Mål, Promptar & skills, ' : ''}Live (pausad, längst ner), Valvet (hemligt, tryck på ADMIN uppe till vänster). Lägg till en kund: knappen längst ner till vänster eller N. Lägg till nummer: i Att ringa. Kortkommandon: / söker, N ny kund, K Kantljus AI, 1–9 flikar. Hemsida klar: släpp in filerna i kundkortet.`;
 }
 
 /* ---- widgets: AI:n väljer, admin ritar med riktiga data ---- */
@@ -4839,7 +4846,7 @@ function aiWSiffror(p) {
   const x = aiSiffror(fran);
   const inn = S.poster.filter((q) => q.typ === 'in' && q.datum >= fran).reduce((a, q) => a + q.belopp, 0);
   const t = { idag: 'Idag', vecka: 'Den här veckan', manad: 'Den här månaden' }[p] || 'Den här veckan';
-  return `<div class="aiw aiw-siff"><span class="aiw-t">${t}</span><div>${[['Samtal', x.samtal], ['Företag ringda', x.ringda], ['Ja', x.ja], ['Nej', x.nej], ['Pengar in', kr(inn)]].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div></div>`;
+  return `<div class="aiw aiw-siff"><span class="aiw-t">${t}</span><div>${[['Samtal', x.samtal], ['Företag ringda', x.ringda], ['Ja', x.ja], ['Nej', x.nej], ...(iLedning() ? [['Pengar in', kr(inn)]] : [])].map(([l, v]) => `<span><small>${l}</small><b>${v}</b></span>`).join('')}</div></div>`;
 }
 function aiStaplar(data, fmt) {
   const mx = Math.max(1, ...data.map((d) => d[1])), w = 100 / data.length;
