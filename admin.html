@@ -1578,14 +1578,14 @@ body.tangent{padding-top:env(safe-area-inset-top)}
       <button class="nv" data-view="telefon"><svg class="i"><use href="#i-phone"/></svg>Telefon<span class="n" id="nTel"></span></button>
       <button class="nv" data-view="chatt"><svg class="i"><use href="#i-chatt"/></svg>Chatt<span class="n nchatt" id="nChatt"></span></button>
       <button class="nv" data-view="karta"><svg class="i"><use href="#i-map"/></svg>Karta</button>
-      <button class="nv" data-view="ringlista"><svg class="i"><use href="#i-list"/></svg>Företag<span class="n" id="nRing"></span></button>
+      <button class="nv" data-view="ringlista" id="navForetag" hidden><svg class="i"><use href="#i-list"/></svg>Företag<span class="n" id="nRing"></span></button>
       <button class="nv" data-view="rater"><svg class="i"><use href="#i-gauge"/></svg>Page Rater</button>
-      <button class="nv nv-ai" data-view="ai"><svg class="i"><use href="#i-ai"/></svg>Kantljus AI</button>
+      <button class="nv nv-ai" data-view="ai" id="navAi" hidden><svg class="i"><use href="#i-ai"/></svg>Kantljus AI</button>
       <button class="nv" data-view="kunder" id="navKund" hidden><svg class="i"><use href="#i-star"/></svg>Kunder<span class="n" id="nKund"></span></button>
-      <button class="nv" data-view="exempel"><svg class="i"><use href="#i-bild"/></svg>Exempel</button>
+      <button class="nv" data-view="exempel" id="navExempel" hidden><svg class="i"><use href="#i-bild"/></svg>Exempel</button>
       <button class="nv" data-view="mal" id="navMal" hidden><svg class="i"><use href="#i-mal"/></svg>Mål</button>
       <button class="nv" data-view="verktyg" id="navVerk" hidden><svg class="i"><use href="#i-spark"/></svg>Promptar & skills</button>
-      <button class="nv nv-live paus" data-livenav><svg class="i"><use href="#i-live"/></svg>Live<span class="n"><em class="livepaus">Paus</em></span></button>
+      <button class="nv nv-live paus" data-livenav id="navLive" hidden><svg class="i"><use href="#i-live"/></svg>Live<span class="n"><em class="livepaus">Paus</em></span></button>
     </nav>
     <div class="grow"></div>
     <button class="lk-side" id="lkSide"><span class="lk-plus"><svg class="i"><use href="#i-plus"/></svg></span>Lägg till en kund</button>
@@ -2041,7 +2041,8 @@ function render(anim = true) {
   if (S.view === 'valv' && !kanValv()) S.view = 'oversikt';
   if (S.view === 'mal' && !kanMal()) S.view = 'oversikt';
   if (S.view === 'kunder' && !kanKunder()) S.view = 'oversikt';
-  if ((S.view === 'ekonomi' || iVerktyg(S.view)) && !iLedning()) S.view = 'oversikt';
+  if ((['ekonomi', 'ai', 'ringlista', 'exempel'].includes(S.view) || iVerktyg(S.view)) && !iLedning()) S.view = 'oversikt';
+  ['#navAi', '#navForetag', '#navExempel', '#navLive'].forEach((s) => { $(s).hidden = !iLedning(); });
   $('#navMal').hidden = !kanMal();
   $('#navVerk').hidden = !iLedning();
   $('#navKund').hidden = !kanKunder();
@@ -2054,8 +2055,8 @@ function render(anim = true) {
   $('#nRing').textContent = aktiva || '';
   const tal = {
     ring: S.data.filter(iRinglistan).length,
-    tillbaka: S.data.filter((f) => iTillbaka(f) && !(f.status === 'aterkom' && f.nasta && f.nasta > idag())).length,
-    samtal: allaSamtal().length,
+    tillbaka: S.data.filter((f) => minTillbaka(f) && !(f.status === 'aterkom' && f.nasta && f.nasta > idag())).length,
+    samtal: allaSamtal().filter((s) => iLedning() || s.av === S.me).length,
   };
   $('#nTel').textContent = tal.ring + tal.tillbaka || '';
   $('#nKund').textContent = S.data.filter((f) => f.status === 'kund').length || '';
@@ -2170,7 +2171,7 @@ function vyOversikt() {
   const spKund = dagar14.map((d) => kunder.filter((f) => (f.kund?.sedan || '') === d).length);
 
   // Din dag
-  const tillbakaNu = S.data.filter((f) => iTillbaka(f) && (!f.nasta || f.nasta <= dag));
+  const tillbakaNu = S.data.filter((f) => minTillbaka(f) && (!f.nasta || f.nasta <= dag));
   const moten = S.data.filter((f) => f.status === 'mote' && f.nasta && f.nasta >= dag && f.nasta <= plusDagar(1));
   const minaProjekt = kunder.filter((f) => (f.ansvarig === me || !f.ansvarig) && ['ska_borja', 'arbetar', 'andringar', 'andrar', 'demo_gors', 'grafik_gors', 'video_gors'].includes(f.kund?.fas));
   const attRinga = S.data.filter(iRinglistan).length;
@@ -2184,17 +2185,18 @@ function vyOversikt() {
 
   // Behöver åtgärd
   const atg = [];
-  const sena = S.data.filter((f) => iTillbaka(f) && f.nasta && f.nasta < dag);
+  const kunderOv = iLedning() ? kunder : [];
+  const sena = S.data.filter((f) => minTillbaka(f) && f.nasta && f.nasta < dag);
   if (sena.length) atg.push({ c: '#ff6b6b', t: sena.length === 1 ? '1 ring tillbaka är försenad' : `${sena.length} ring tillbaka är försenade`, s: sena.slice(0, 3).map((f) => f.namn).join(', '), go: 'tillbaka', n: sena.length });
-  const demoTyst = kunder.filter((f) => ['demo_skickad', 'demo_svar', 'exempel_skickade'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 5);
+  const demoTyst = kunderOv.filter((f) => ['demo_skickad', 'demo_svar', 'exempel_skickade'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 5);
   if (demoTyst.length) atg.push({ c: '#b48cff', t: demoTyst.length === 1 ? `${demoTyst[0].namn} har inte svarat på demo eller exempel` : `${demoTyst.length} har inte svarat på demo eller exempel`, s: 'Över 5 dagar sedan', open: demoTyst[0].id, n: demoTyst.length });
-  const fast = kunder.filter((f) => KFAS[f.kund?.fas] && !['live', 'betald', 'avslutad', 'underhall', 'pausad', 'annons_live'].includes(f.kund.fas) && dagSedan(f.kund.fasTid) > 7);
+  const fast = kunderOv.filter((f) => KFAS[f.kund?.fas] && !['live', 'betald', 'avslutad', 'underhall', 'pausad', 'annons_live'].includes(f.kund.fas) && dagSedan(f.kund.fasTid) > 7);
   if (fast.length) atg.push({ c: '#ffcf5a', t: fast.length === 1 ? `${fast[0].namn} har stått still i över en vecka` : `${fast.length} projekt har stått still i över en vecka`, s: fast.slice(0, 3).map((f) => f.namn).join(', '), open: fast[0].id, n: fast.length });
-  const obetalt = kunder.filter((f) => kVarde(f) > betalt(f.id) && ['faktura', 'paminnelse', 'live', 'hemsida_klar', 'redo'].includes(f.kund?.fas));
+  const obetalt = kunderOv.filter((f) => kVarde(f) > betalt(f.id) && ['faktura', 'paminnelse', 'live', 'hemsida_klar', 'redo'].includes(f.kund?.fas));
   if (obetalt.length && iLedning()) atg.push({ c: '#45c97f', t: `${kr(obetalt.reduce((a, f) => a + kVarde(f) - betalt(f.id), 0))} väntar på betalning`, s: obetalt.slice(0, 3).map((f) => f.namn).join(', '), go: 'ekonomi', n: obetalt.length });
-  const ejLive = kunder.filter((f) => ['hemsida_klar', 'redo'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 3);
+  const ejLive = kunderOv.filter((f) => ['hemsida_klar', 'redo'].includes(f.kund?.fas) && dagSedan(f.kund.fasTid) > 3);
   if (ejLive.length) atg.push({ c: '#5ac8ff', t: ejLive.length === 1 ? `Hemsidan för ${ejLive[0].namn} är klar men inte publicerad` : `${ejLive.length} klara hemsidor är inte publicerade`, s: ejLive.map((f) => f.namn).join(', '), open: ejLive[0].id, n: ejLive.length });
-  const utanStatus = kunder.filter((f) => !KFAS[f.kund?.fas]);
+  const utanStatus = kunderOv.filter((f) => !KFAS[f.kund?.fas]);
   if (utanStatus.length) atg.push({ c: '#9aa0a6', t: utanStatus.length === 1 ? `${utanStatus[0].namn} saknar status` : `${utanStatus.length} kunder saknar status`, s: utanStatus.slice(0, 3).map((f) => f.namn).join(', '), go: kanKunder() ? 'kunder' : undefined, open: kanKunder() ? undefined : utanStatus[0].id, n: utanStatus.length });
 
   // Ringar
@@ -2212,15 +2214,15 @@ function vyOversikt() {
 
   // Projekt
   const kolumner = [...KFAS_GRUPP.filter((g) => g.k !== 'efter'), { k: 'ingen', t: 'Ingen status', c: '#5b5f66' }]
-    .map((g) => ({ ...g, l: kunder.filter((f) => (g.k === 'ingen' ? !KFAS[f.kund?.fas] : KFAS[f.kund?.fas]?.g === g.k)) }))
+    .map((g) => ({ ...g, l: kunderOv.filter((f) => (g.k === 'ingen' ? !KFAS[f.kund?.fas] : KFAS[f.kund?.fas]?.g === g.k)) }))
     .filter((g) => g.l.length);
 
   // Händer nu
   const hand = [
-    ...samtal.slice(0, 20).map((s) => ({ tid: s.tid, av: s.av, c: JA.includes(s.utfall) ? '#45c97f' : s.utfall === 'nej' ? '#ff6b6b' : '#5ac8ff', t: `${JA.includes(s.utfall) ? 'fick ja från' : s.utfall === 'nej' ? 'fick nej från' : s.utfall === 'aterkom' ? 'ska ringa tillbaka' : 'ringde'} <b>${esc(s.f.namn)}</b>`, open: s.f.id })),
+    ...(iLedning() ? samtal : samtal.filter((s) => s.av === me)).slice(0, 20).map((s) => ({ tid: s.tid, av: s.av, c: JA.includes(s.utfall) ? '#45c97f' : s.utfall === 'nej' ? '#ff6b6b' : '#5ac8ff', t: `${JA.includes(s.utfall) ? 'fick ja från' : s.utfall === 'nej' ? 'fick nej från' : s.utfall === 'aterkom' ? 'ska ringa tillbaka' : 'ringde'} <b>${esc(s.f.namn)}</b>`, open: s.f.id })),
     ...S.poster.filter((p) => p.typ === 'in').slice(0, 10).map((p) => ({ tid: p.skapad_tid || p.datum + 'T12:00:00', av: p.skapad_av, c: '#ffcf5a', t: `fick in <b>${kr(p.belopp)}</b>${p.kund_namn ? ' från ' + esc(p.kund_namn) : ''}`, go: 'ekonomi' })),
-    ...kunder.filter((f) => f.kund?.fasTid).map((f) => ({ tid: f.kund.fasTid, av: f.kund.fasAv, c: KFAS[f.kund.fas]?.c || '#9aa0a6', t: `satte <b>${esc(f.namn)}</b> till ${esc(KFAS[f.kund.fas]?.t.toLowerCase() || 'ingen status')}`, open: f.id })),
-    ...(SIDV.lista || []).map((m) => ({ tid: m.tid, av: m.av, c: '#5ac8ff', t: `lade in hemsidan för <b>${esc(m.titel)}</b>`, open: m.kund_id })),
+    ...kunderOv.filter((f) => f.kund?.fasTid).map((f) => ({ tid: f.kund.fasTid, av: f.kund.fasAv, c: KFAS[f.kund.fas]?.c || '#9aa0a6', t: `satte <b>${esc(f.namn)}</b> till ${esc(KFAS[f.kund.fas]?.t.toLowerCase() || 'ingen status')}`, open: f.id })),
+    ...(iLedning() ? SIDV.lista || [] : []).map((m) => ({ tid: m.tid, av: m.av, c: '#5ac8ff', t: `lade in hemsidan för <b>${esc(m.titel)}</b>`, open: m.kund_id })),
   ].filter((x) => x.tid).sort((a, b) => (a.tid < b.tid ? 1 : -1)).slice(0, 9);
 
   // Topplista (veckan)
@@ -2230,8 +2232,8 @@ function vyOversikt() {
     return { p, n: s.length, ja: s.filter((x) => JA.includes(x.utfall)).length, k };
   }).sort((a, b) => b.ja - a.ja || b.n - a.n || b.k - a.k);
 
-  const sidor = (SIDV.lista || []).slice(0, 6);
-  const bilder = (EXV.lista || []).filter((x) => x.thumb).slice(0, 8);
+  const sidor = iLedning() ? (SIDV.lista || []).slice(0, 6) : [];
+  const bilder = iLedning() ? (EXV.lista || []).filter((x) => x.thumb).slice(0, 8) : [];
   const pa = S.data.filter((f) => f.plats && Number.isFinite(f.plats.lat)).length;
 
   return `<div class="ov">
@@ -2439,7 +2441,8 @@ function vyRinglista() {
 
 /* ================= SAMTAL ================= */
 function vySamtal() {
-  const alla = allaSamtal().filter((s) => S.logPerson === 'alla' || s.av === S.logPerson);
+  const led = iLedning();
+  const alla = allaSamtal().filter((s) => (led ? S.logPerson === 'alla' || s.av === S.logPerson : s.av === S.me));
   const grupper = [];
   for (const s of alla) {
     const d = isoDag(new Date(s.tid));
@@ -2447,8 +2450,8 @@ function vySamtal() {
     if (g && g.d === d) g.l.push(s); else grupper.push({ d, l: [s] });
   }
   return `
-  <div class="ringtop"><div><h2>Samtal</h2><p>Alla samtal teamet har loggat, nyast först.</p></div></div>
-  <div class="chips"><button class="chip" data-lp="alla" aria-pressed="${S.logPerson === 'alla'}">Alla</button>${TEAM.map((p) => `<button class="chip" data-lp="${p.n}" aria-pressed="${S.logPerson === p.n}">${p.n}<span class="mono">${allaSamtal().filter((s) => s.av === p.n).length}</span></button>`).join('')}</div>
+  <div class="ringtop"><div><h2>${led ? 'Samtal' : 'Dina samtal'}</h2><p>${led ? 'Alla samtal teamet har loggat, nyast först.' : 'Samtal du har loggat, nyast först.'}</p></div></div>
+  ${led ? `<div class="chips"><button class="chip" data-lp="alla" aria-pressed="${S.logPerson === 'alla'}">Alla</button>${TEAM.map((p) => `<button class="chip" data-lp="${p.n}" aria-pressed="${S.logPerson === p.n}">${p.n}<span class="mono">${allaSamtal().filter((s) => s.av === p.n).length}</span></button>`).join('')}</div>` : ''}
   <section class="card">${grupper.length ? grupper.map((g) => `<div class="day">${dagNamn(g.d)} · ${g.l.length} samtal</div><div class="feed">${g.l.map(feedRad).join('')}</div>`).join('')
     : '<div class="empty"><b>Inga samtal här än</b>Samtal som loggas på ett företag visas här.</div>'}</section>`;
 }
@@ -2526,6 +2529,14 @@ const RING_STATUS = ['att_ringa'];
 const TILLBAKA_STATUS = ['inget_svar', 'aterkom'];
 const iRinglistan = (f) => RING_STATUS.includes(f.status);
 const iTillbaka = (f) => TILLBAKA_STATUS.includes(f.status);
+// Ring tillbaka: ledningen ser alla, webbkonsulterna bara företag de själva ringde senast
+// (eller själva flyttade hit om ingen har ringt).
+const minTillbaka = (f) => {
+  if (!iTillbaka(f)) return false;
+  if (iLedning()) return true;
+  const s = senaste(f);
+  return s ? s.av === S.me : (f.andringar || []).slice(-1)[0]?.av === S.me;
+};
 const ringerAktiv = (f) => f.ringer && f.ringer.av && Date.now() - new Date(f.ringer.tid) < 20 * 60e3;
 const siffror = (t) => String(t || '').replace(/[^\d+]/g, '').replace(/^\+46/, '0');
 const forsok = (f) => (f.samtal || []).filter((s) => TILLBAKA_STATUS.includes(s.utfall)).length;
@@ -2540,7 +2551,7 @@ function tillbakaOrdning() {
   // De som bad oss återkomma och vars tid är inne först, sedan de som inte svarade (äldst försök först)
   const d = idag();
   const prio = (f) => (f.status === 'aterkom' && (!f.nasta || f.nasta <= d) ? 0 : f.status === 'inget_svar' ? 1 : 2);
-  return S.data.filter(iTillbaka).sort((a, b) =>
+  return S.data.filter(minTillbaka).sort((a, b) =>
     prio(a) - prio(b) ||
     (!!ringerAktiv(a) && a.ringer.av !== S.me) - (!!ringerAktiv(b) && b.ringer.av !== S.me) ||
     (a.status === 'aterkom' && b.status === 'aterkom' ? String(a.nasta || '').localeCompare(String(b.nasta || '')) : 0) ||
@@ -2571,7 +2582,7 @@ function ringRad(f, i, tillbaka) {
 }
 function vyRing() {
   const l = ringOrdning();
-  const tb = S.data.filter(iTillbaka).length;
+  const tb = S.data.filter(minTillbaka).length;
   const idagRingda = allaSamtal().filter((s) => s.tid >= idag() && s.av === S.me).length;
   return `
   <div class="ringtop"><div><h2>${l.length ? `${l.length} nummer att ringa` : 'Inga nya nummer att ringa'}</h2>
@@ -2654,7 +2665,7 @@ function ringKort(id) {
           <a class="ck-tile" href="${f.webb ? esc(/^https?:/.test(f.webb) ? f.webb : 'https://' + f.webb) : sok}" target="_blank" rel="noopener"><svg class="i"><use href="#i-search"/></svg><span><small>Hemsida${f.hemsidaBetyg ? ` · betyg ${esc(f.hemsidaBetyg)}/5` : ''}</small>${f.webb ? esc(f.webb.replace(/^https?:\/\//, '')) : f.hemsidaNotis ? 'Ingen hemsida' : 'Kolla deras sajt innan du ringer'}</span><em>${f.webb ? 'Öppna ↗' : 'Googla ↗'}</em></a>
           ${(() => { const sb = rtSenast(f); return `<button type="button" class="ck-tile ck-rtk" data-rtkort="${f.id}"><svg class="i"><use href="#i-gauge"/></svg><span><small>Page Rater${sb ? ` · senast ${sb.poang}/100` : ''}</small>${f.webb ? 'Betygsätt deras sajt' : 'Hitta och betygsätt deras sajt'}</span><em>${sb ? 'Igen →' : 'Kör →'}</em></button>`; })()}
           <div class="ck-rt" id="ckRt" hidden></div>
-          <button type="button" class="ck-tile ck-aik" data-aifraga="${f.id}"><svg class="i"><use href="#i-ai"/></svg><span><small>Kantljus AI</small>Fråga om ${esc(f.namn)}</span><em>Öppna →</em></button>
+          ${iLedning() ? `<button type="button" class="ck-tile ck-aik" data-aifraga="${f.id}"><svg class="i"><use href="#i-ai"/></svg><span><small>Kantljus AI</small>Fråga om ${esc(f.namn)}</span><em>Öppna →</em></button>` : ''}
           ${f.hemsidaNotis ? `<div class="ck-tile ck-wide" style="grid-column:1/-1;border-color:rgb(255 90 31/.35);background:linear-gradient(100deg,rgb(255 90 31/.08),transparent 70%),var(--bg)"><svg class="i" style="color:#ff9a66"><use href="#i-search"/></svg><span><small>Vad som är dåligt med sajten</small>${esc(f.hemsidaNotis)}</span></div>` : ''}
           <div class="ck-tile"><svg class="i"><use href="#i-cal"/></svg><span><small>Status</small>${st[1]}${hist.length ? ' · ' + nar(hist[0].tid) : ''}</span></div>
           <div class="ck-tile"><svg class="i"><use href="#i-chat"/></svg><span><small>Samtal hittills</small>${hist.length ? hist.length + (hist.length === 1 ? ' samtal' : ' samtal') : 'Inga än'}</span></div>
@@ -3666,6 +3677,7 @@ const evHtml = (e, ny) => `<div class="lv-ev${ny ? ' new' : ''}" style="--c:${EV
 // databasens dagliga gratiskvot. Sätt till false när Live bara hämtar det som ändrats.
 const LIVE_PAUS = true;
 function oppnaLive() {
+  if (!iLedning()) { if (location.hash === '#live') history.replaceState(null, '', '#oversikt'); return; }
   if (LIVE_PAUS) {
     if (location.hash === '#live') history.replaceState(null, '', '#' + (S.view || 'oversikt'));
     modal(`<div style="display:grid;gap:14px;text-align:center;justify-items:center;padding:8px 4px">
@@ -5816,10 +5828,10 @@ document.addEventListener('keydown', (e) => {
   if (LV.pa) return;
   if (e.key === 'Escape') { if ($('#modal').classList.contains('on') && S.me) return stangModal(); if (S.open) return stangLada(); }
   if (skriver || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === '/') { e.preventDefault(); if (S.view !== 'ringlista') ga('ringlista'); $('#q')?.focus(); }
+  if (e.key === '/' && iLedning()) { e.preventDefault(); if (S.view !== 'ringlista') ga('ringlista'); $('#q')?.focus(); }
   if (e.key === 'n' || e.key === 'N') { e.preventDefault(); laggTillKund(); }
   if (e.key === 'l' || e.key === 'L') { e.preventDefault(); oppnaLive(); }
-  if (e.key === 'k' || e.key === 'K') { e.preventDefault(); if (S.view !== 'ai') ga('ai'); setTimeout(() => $('#aiIn')?.focus(), 60); }
+  if ((e.key === 'k' || e.key === 'K') && iLedning()) { e.preventDefault(); if (S.view !== 'ai') ga('ai'); setTimeout(() => $('#aiIn')?.focus(), 60); }
   if (['1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(e.key)) ga(['oversikt', 'telefon', 'chatt', 'karta', 'ringlista', 'rater', 'ai', 'kunder', 'exempel'][+e.key - 1]);
 });
 

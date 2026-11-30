@@ -522,6 +522,7 @@ export async function onRequest({ request, env, params }) {
     if (delar[0] === 'ai') {
       if (viaNyckel) return svar({ fel: 'Kantljus AI finns bara inne i admin' }, 403);
       if (!person) return svar({ fel: 'Välj vem du är först' }, 403);
+      if (!LEDNING.includes(person)) return svar({ fel: 'Kantljus AI är bara för ledningen' }, 403);
       const dag = new Date().toISOString().slice(0, 10);
       const TAK = 10000;
       const anvant = async () => (await env.DB.prepare('SELECT neuroner FROM ai_kvot WHERE dag = ?').bind(dag).first())?.neuroner || 0;
