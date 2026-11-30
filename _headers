@@ -11,3 +11,8 @@
   Cache-Control: no-store
 /skills/*
   X-Robots-Tag: noindex, nofollow
+/sw.js
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+/manifest.webmanifest
+  X-Robots-Tag: noindex

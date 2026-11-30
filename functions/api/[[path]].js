@@ -79,6 +79,46 @@ async function personCookie(env, namn) {
   return `${PCOOKIE}=${v}; Path=/api; Max-Age=${TTL}; HttpOnly; Secure; SameSite=Strict`;
 }
 
+// ---------- Chatt + mobilnotiser (Web Push utan innehåll: telefonen hämtar själv texten) ----------
+const KANALER = { alla: null, karna: ['Max', 'John-John', 'William', 'Douglas'] };
+const farKanal = (kanal, person) => kanal in KANALER && !!person && (KANALER[kanal] === null || KANALER[kanal].includes(person));
+const PUSH_VARDAR = /^(fcm\.googleapis\.com|android\.googleapis\.com|[a-z0-9.-]*\.push\.services\.mozilla\.com|updates\.push\.services\.mozilla\.com|[a-z0-9.-]*\.push\.apple\.com|web\.push\.apple\.com|[a-z0-9.-]*\.notify\.windows\.com)$/i;
+const b64u = (buf) => { let s = ''; for (const b of new Uint8Array(buf)) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+async function vapidNycklar(env) {
+  const las = async () => { const r = await env.DB.prepare("SELECT varde FROM installningar WHERE nyckel = 'vapid'").first(); return r ? JSON.parse(r.varde) : null; };
+  let v = await las();
+  if (v) return v;
+  const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+  const priv = await crypto.subtle.exportKey('jwk', kp.privateKey);
+  const pub = b64u(await crypto.subtle.exportKey('raw', kp.publicKey));
+  await env.DB.prepare("INSERT OR IGNORE INTO installningar (nyckel, varde) VALUES ('vapid', ?)").bind(JSON.stringify({ priv, pub })).run();
+  return las();
+}
+async function skickaPush(env, personer) {
+  if (!personer.length) return;
+  const { results } = await env.DB.prepare(`SELECT id, data FROM push WHERE person IN (${personer.map(() => '?').join(',')})`).bind(...personer).all();
+  if (!results.length) return;
+  const v = await vapidNycklar(env);
+  const nyckel = await crypto.subtle.importKey('jwk', v.priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const jwt = {};
+  const enc = (o) => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  await Promise.all(results.slice(0, 40).map(async (r) => {
+    let sub;
+    try { sub = JSON.parse(r.data); } catch { return; }
+    let u;
+    try { u = new URL(sub.endpoint); } catch { return; }
+    if (u.protocol !== 'https:' || !PUSH_VARDAR.test(u.hostname)) return;
+    if (!jwt[u.origin]) {
+      const h = enc({ typ: 'JWT', alg: 'ES256' }), c = enc({ aud: u.origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:teamet@kantljus.se' });
+      jwt[u.origin] = h + '.' + c + '.' + b64u(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, nyckel, new TextEncoder().encode(h + '.' + c)));
+    }
+    try {
+      const svar = await fetch(u.href, { method: 'POST', headers: { TTL: '86400', Urgency: 'high', Authorization: `vapid t=${jwt[u.origin]}, k=${v.pub}`, 'Content-Length': '0' } });
+      if (svar.status === 404 || svar.status === 410) await env.DB.prepare('DELETE FROM push WHERE id = ?').bind(r.id).run();
+    } catch {}
+  }));
+}
+
 async function skapaTabeller(env) {
   if (tabellerKlara) return;
   await env.DB.batch([
@@ -92,6 +132,10 @@ async function skapaTabeller(env) {
     env.DB.prepare('CREATE TABLE IF NOT EXISTS exempel_delar (id TEXT NOT NULL, nr INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY (id, nr))'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS betyg (id TEXT PRIMARY KEY, data TEXT NOT NULL, tid INTEGER NOT NULL)'),
     env.DB.prepare('CREATE TABLE IF NOT EXISTS ai_kvot (dag TEXT PRIMARY KEY, neuroner REAL NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS chatt (id TEXT PRIMARY KEY, kanal TEXT NOT NULL, av TEXT NOT NULL, text TEXT NOT NULL, tid INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS chatt_kanal_tid ON chatt (kanal, tid)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS push (id TEXT PRIMARY KEY, person TEXT NOT NULL, data TEXT NOT NULL, tid INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS installningar (nyckel TEXT PRIMARY KEY, varde TEXT NOT NULL)'),
   ]);
   tabellerKlara = true;
 }
@@ -409,6 +453,65 @@ export async function onRequest({ request, env, params }) {
       return svar({ fel: 'Finns inte' }, 404);
     }
 
+    // ---------- Chatt ----------
+    if (delar[0] === 'chatt' || delar[0] === 'push') {
+      if (viaNyckel) return svar({ fel: 'Chatten finns bara inne i admin' }, 403);
+      if (!person) return svar({ fel: 'Välj vem du är först' }, 403);
+      if (delar[0] === 'push') {
+        if (delar[1] === 'nyckel' && metod === 'GET') return svar({ nyckel: (await vapidNycklar(env)).pub });
+        const b = await request.json().catch(() => ({}));
+        const ep = typeof b?.sub?.endpoint === 'string' ? b.sub.endpoint : typeof b?.endpoint === 'string' ? b.endpoint : '';
+        let u;
+        try { u = new URL(ep); } catch { return svar({ fel: 'Ogiltig prenumeration' }, 400); }
+        if (u.protocol !== 'https:' || !PUSH_VARDAR.test(u.hostname)) return svar({ fel: 'Okänd notistjänst' }, 400);
+        const id = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ep))).slice(0, 40);
+        if (metod === 'POST') {
+          const data = JSON.stringify({ endpoint: ep, keys: b.sub?.keys || {} });
+          if (data.length > 2000) return svar({ fel: 'För stort' }, 413);
+          await env.DB.prepare('INSERT INTO push (id, person, data, tid) VALUES (?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET person = excluded.person, data = excluded.data, tid = excluded.tid').bind(id, person, data, Date.now()).run();
+          return svar({ ok: true });
+        }
+        if (metod === 'DELETE') { await env.DB.prepare('DELETE FROM push WHERE id = ?').bind(id).run(); return svar({ ok: true }); }
+        return svar({ fel: 'Finns inte' }, 404);
+      }
+      // GET /api/chatt/notis – telefonen frågar vad notisen ska säga
+      if (delar[1] === 'notis' && metod === 'GET') {
+        const mina = Object.keys(KANALER).filter((k) => farKanal(k, person));
+        const r = await env.DB.prepare(`SELECT kanal, av, text, tid FROM chatt WHERE kanal IN (${mina.map(() => '?').join(',')}) AND tid > ? AND av != ? ORDER BY tid DESC LIMIT 1`).bind(...mina, Date.now() - 15 * 60000, person).first();
+        if (!r) return svar({ tom: true });
+        return svar({ kanal: r.kanal, titel: r.kanal === 'karna' ? 'Kantljus · Max, JJ, William & Douglas' : 'Kantljus · Alla', text: `${r.av}: ${r.text}`.slice(0, 180) });
+      }
+      const kanal = url.searchParams.get('kanal') || (await request.clone().json().catch(() => ({})))?.kanal || 'alla';
+      if (!farKanal(kanal, person)) return svar({ fel: 'Du är inte med i den chatten' }, 403);
+      if (delar.length === 1 && metod === 'GET') {
+        const sedan = Number(url.searchParams.get('sedan')) || 0;
+        const { results } = sedan
+          ? await env.DB.prepare('SELECT id, av, text, tid FROM chatt WHERE kanal = ? AND tid > ? ORDER BY tid LIMIT 200').bind(kanal, sedan).all()
+          : await env.DB.prepare('SELECT id, av, text, tid FROM chatt WHERE kanal = ? ORDER BY tid DESC LIMIT 80').bind(kanal).all();
+        return svar(sedan ? results : results.reverse());
+      }
+      if (delar.length === 1 && metod === 'POST') {
+        const b = await request.json().catch(() => ({}));
+        const text = typeof b.text === 'string' ? b.text.trim().slice(0, 2000) : '';
+        if (!text) return svar({ fel: 'Skriv något' }, 400);
+        const tid = Date.now();
+        const rad = { id: 'c' + tid.toString(36) + Math.random().toString(36).slice(2, 7), av: person, text, tid };
+        await env.DB.prepare('INSERT INTO chatt (id, kanal, av, text, tid) VALUES (?, ?, ?, ?, ?)').bind(rad.id, kanal, person, text, tid).run();
+        if (Math.random() < 0.02) await env.DB.prepare('DELETE FROM chatt WHERE tid < ?').bind(tid - 90 * 864e5).run();
+        const mottagare = (KANALER[kanal] || ['Max', 'William', 'John-John', 'Douglas', 'Benjamin', 'Jakob']).filter((n) => n !== person);
+        await skickaPush(env, mottagare).catch(() => {});
+        return svar(rad);
+      }
+      if (delar.length === 2 && metod === 'DELETE' && /^c[a-z0-9]{6,20}$/.test(delar[1])) {
+        const r = await env.DB.prepare('SELECT av FROM chatt WHERE id = ? AND kanal = ?').bind(delar[1], kanal).first();
+        if (!r) return svar({ ok: true });
+        if (r.av !== person && person !== 'Max') return svar({ fel: 'Bara den som skrev meddelandet (eller Max) kan ta bort det' }, 403);
+        await env.DB.prepare('DELETE FROM chatt WHERE id = ?').bind(delar[1]).run();
+        return svar({ ok: true });
+      }
+      return svar({ fel: 'Finns inte' }, 404);
+    }
+
     // ---------- Kantljus AI ----------
     // Chattar sparas ALDRIG. Servern skickar frågan vidare till Cloudflares AI och sparar bara ett tal per dag:
     // hur mycket av gratiskvoten (10 000 neurons/dag, nollställs 00:00 UTC) som använts.
@@ -592,7 +695,18 @@ export async function onRequest({ request, env, params }) {
         const { results } = await env.DB.prepare('SELECT data FROM jobbar ORDER BY tid DESC').all();
         const lista = results.map((r) => JSON.parse(r.data));
         const dolda = iValv ? new Map() : await valvIds(env);
-        return svar(lista.filter((j) => !dolda.has(j.foretag_id)));
+        const extra = {};
+        if (person) {
+          const olast = {};
+          for (const k of Object.keys(KANALER)) {
+            if (!farKanal(k, person)) continue;
+            const sedan = Math.max(0, Number(url.searchParams.get('c_' + k)) || 0);
+            const r = await env.DB.prepare('SELECT COUNT(*) AS n, MAX(tid) AS sist FROM chatt WHERE kanal = ? AND tid > ? AND av != ?').bind(k, sedan, person).first();
+            olast[k] = { n: r?.n || 0, sist: r?.sist || 0 };
+          }
+          extra['x-chatt'] = JSON.stringify(olast);
+        }
+        return svar(lista.filter((j) => !dolda.has(j.foretag_id)), 200, extra);
       }
       if (!person) return svar({ fel: 'Välj vem du är först' }, 403);
       const kropp = await request.json().catch(() => ({}));
