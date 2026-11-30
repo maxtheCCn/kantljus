@@ -62,6 +62,8 @@ const PCOOKIE = 'kl_person2';
 const kodNyckel = (namn) => 'KOD_' + String(namn).toUpperCase().replace(/[ÅÄ]/g, 'A').replace(/Ö/g, 'O').replace(/[^A-Z]/g, '');
 const giltigtNamn = (n) => typeof n === 'string' && /^[A-Za-zÅÄÖåäö-]{2,30}$/.test(n);
 
+// Inloggningen är kopplad till personens nuvarande kod: byts KOD_<NAMN> blir alla gamla inloggningar ogiltiga.
+const kodAvtryck = async (env, namn) => (await hmac(hemlighet(env), 'kodavtryck:' + (env[kodNyckel(namn)] || ''))).slice(0, 16);
 async function verifieradPerson(request, env) {
   const cookie = request.headers.get('cookie') || '';
   const m = cookie.match(new RegExp('(?:^|;\\s*)' + PCOOKIE + '=([^;]+)'));
@@ -69,11 +71,11 @@ async function verifieradPerson(request, env) {
   const [namn, exp, sig] = decodeURIComponent(m[1]).split('.');
   if (!namn || !exp || !sig || Number(exp) < Date.now() / 1000) return null;
   if (!env[kodNyckel(namn)]) return null;
-  return lika(sig, await hmac(hemlighet(env), 'person2.' + namn + '.' + exp)) ? namn : null;
+  return lika(sig, await hmac(hemlighet(env), 'person3.' + namn + '.' + exp + '.' + (await kodAvtryck(env, namn)))) ? namn : null;
 }
 async function personCookie(env, namn) {
   const exp = Math.floor(Date.now() / 1000) + TTL;
-  const v = encodeURIComponent(namn + '.' + exp + '.' + (await hmac(hemlighet(env), 'person2.' + namn + '.' + exp)));
+  const v = encodeURIComponent(namn + '.' + exp + '.' + (await hmac(hemlighet(env), 'person3.' + namn + '.' + exp + '.' + (await kodAvtryck(env, namn)))));
   return `${PCOOKIE}=${v}; Path=/api; Max-Age=${TTL}; HttpOnly; Secure; SameSite=Strict`;
 }
 
