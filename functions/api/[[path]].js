@@ -82,7 +82,7 @@ async function personCookie(env, namn) {
 // ---------- Chatt + mobilnotiser (Web Push utan innehåll: telefonen hämtar själv texten) ----------
 const KANALER = { alla: null, karna: ['Max', 'John-John', 'William', 'Douglas'] };
 // Hela teamet (för notiser i "Alla"). Ledningen ser ekonomin; webbkonsulterna gör det inte.
-const TEAMET = ['Max', 'William', 'John-John', 'Douglas', 'Benjamin', 'Jakob', 'Filip'];
+const TEAMET = ['Max', 'William', 'John-John', 'Douglas', 'Benjamin', 'Jakob', 'Philip'];
 const LEDNING = ['Max', 'William', 'John-John', 'Douglas'];
 const farKanal = (kanal, person) => kanal in KANALER && !!person && (KANALER[kanal] === null || KANALER[kanal].includes(person));
 const PUSH_VARDAR = /^(fcm\.googleapis\.com|android\.googleapis\.com|[a-z0-9.-]*\.push\.services\.mozilla\.com|updates\.push\.services\.mozilla\.com|[a-z0-9.-]*\.push\.apple\.com|web\.push\.apple\.com|[a-z0-9.-]*\.notify\.windows\.com)$/i;

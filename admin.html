@@ -1661,7 +1661,7 @@ const TEAM = [
   { n: 'Douglas', full: 'Douglas Bley', ini: 'DB', roll: 'Head of Web' },
   { n: 'Benjamin', full: 'Benjamin Shaps', ini: 'BS', roll: 'Webbkonsult' },
   { n: 'Jakob', full: 'Jakob Lundberg', ini: 'JL', roll: 'Teamet' },
-  { n: 'Filip', full: 'Filip Agerman', ini: 'FA', roll: 'Webbkonsult' },
+  { n: 'Philip', full: 'Philip Agerman', ini: 'FA', roll: 'Webbkonsult' },
 ];
 const ST = {
   att_ringa:   { t: 'Att ringa',      c: '#6b675f' },
@@ -2849,7 +2849,7 @@ async function visaSida(kid, lage = 'dator') {
 // Intäkterna i Ekonomi räknas som inklusive 25 % moms. Målet räknas efter moms: belopp / 1,25.
 const MAL = { belopp: 50000, start: '2026-11-29', slut: '2027-06-12', moms: 0.25, personer: ['Max', 'John-John', 'William', 'Douglas'] };
 const kanMal = () => MAL.personer.includes(S.me);
-// Ledningen = grundarna + Douglas (Head of Web). Webbkonsulterna (Benjamin, Jakob, Filip …)
+// Ledningen = grundarna + Douglas (Head of Web). Webbkonsulterna (Benjamin, Jakob, Philip …)
 // ser inte Kunder, Ekonomi, Mål eller Promptar & skills. Ekonomin spärras också i servern.
 const LEDNING = [...GRUNDARE, 'Douglas'];
 const iLedning = () => LEDNING.includes(S.me);
@@ -3113,7 +3113,7 @@ function laggTillNummer() {
 const PR = { kat: 'alla', oppen: null, omrade: store.get('kl_omrade') || 'Östermalm i Stockholm och området runt omkring, max 30 minuters promenad (cirka 2,5 km) från Stureplan/Östermalmstorg: Östermalm, Lärkstaden, östra Vasastan, Norrmalm, Gärdet och Strandvägen' };
 const OM_OSS = () => `OM OSS (läs först)
 Vi är Kantljus, en liten webbyrå i Stockholm (kantljus.se). Vi bygger snabba, snygga hemsidor åt småföretag, hemsidor som är bättre än deras nuvarande sajt och som får fler kunder att höra av sig.
-Teamet: Max Engellau (grundare och vd), William Eriksson och John-John Nilson (co-founders), Douglas Bley (Head of Web, leder webbkonsulterna), webbkonsulterna Benjamin Shaps och Filip Agerman samt Jakob Lundberg.
+Teamet: Max Engellau (grundare och vd), William Eriksson och John-John Nilson (co-founders), Douglas Bley (Head of Web, leder webbkonsulterna), webbkonsulterna Benjamin Shaps och Philip Agerman samt Jakob Lundberg.
 Tjänster:
 - Hemsida: byggd mobil först, snabb, grundläggande SEO ingår, vi hjälper till med texterna och sköter det tekniska.
 - Webbshop: Shopify, betalning med kort och Klarna, frakt och orderbekräftelser.
