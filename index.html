@@ -626,6 +626,27 @@ body{font-size:16px}
 .step p{font-size:15px}
 .cell .vis{max-height:150px;overflow:hidden}
 }
+/* Om oss-kort på startsidan */
+.mer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.mer a{position:relative;display:flex;flex-direction:column;gap:10px;padding:clamp(20px,calc(2.2vw / var(--z)),30px);min-height:220px;transition:background .3s}
+.mer a+a{border-left:1px solid var(--line)}
+.mer a:hover{background:var(--s1)}
+.mer h3{font:600 22px/1.2 var(--sans);letter-spacing:-.02em;margin-top:auto}
+.mer p{color:var(--mute);font-size:15.5px;text-wrap:pretty}
+.mer .num{font-size:28px;color:var(--glod);letter-spacing:-.02em}
+.mer .faces{display:flex}
+.mer .faces i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--sans);font-style:normal;background:var(--s2);border:2px solid var(--bg);margin-left:-8px}
+.mer .faces i:first-child{margin-left:0;background:var(--glod);color:#0c0c0d}
+.mer .go{position:absolute;top:clamp(20px,calc(2.2vw / var(--z)),30px);right:clamp(20px,calc(2.2vw / var(--z)),30px);width:38px;height:38px}
+.mer a:hover .go{background:var(--glod);border-color:var(--glod);color:#0c0c0d}
+.om-top{padding-bottom:clamp(24px,calc(3vw / var(--z)),48px)}
+.om-top+.band{border-top:0}
+.om-cta{padding-top:0}
+.om-cta .cta-band{margin-top:0}
+@media (max-width:900px){
+.mer.swipe{border:0}
+.mer.swipe a,.mer.swipe a+a{border:1px solid var(--line);min-height:190px}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 .w{color:var(--ink)}
@@ -647,9 +668,8 @@ body{font-size:16px}
 <nav class="links" aria-label="Huvudmeny">
 <a href="#fore-efter">Före &amp; efter</a>
 <a href="#tjanster">Tjänster</a>
-<a href="#teamet">Teamet</a>
 <a href="#priser">Priser</a>
-<a href="#process">Process</a>
+<a href="#om">Om oss</a>
 <a href="#fragor">Frågor</a>
 </nav>
 <a class="btn pri" href="#boka">Boka samtal</a>
@@ -659,9 +679,8 @@ body{font-size:16px}
 <nav class="sheet" id="sheet" aria-label="Meny">
 <a href="#fore-efter">Före &amp; efter</a>
 <a href="#tjanster">Tjänster</a>
-<a href="#teamet">Teamet</a>
 <a href="#priser">Priser</a>
-<a href="#process">Process</a>
+<a href="#om">Om oss</a>
 <a href="#fragor">Frågor</a>
 <a class="btn pri" href="#boka">Boka ett gratis samtal</a>
 </nav>
@@ -731,12 +750,6 @@ body{font-size:16px}
 </div>
 </figure>
 <p class="cap">Hörnets Bageri är påhittat. Exemplet visar hur vi brukar tänka när vi gör om en sajt.</p>
-<div class="changes swipe">
-<div><h3><i class="dot"></i>Erbjudandet först</h3><p>Det första du ser är vad bageriet gör och när brödet är klart.</p></div>
-<div><h3><i class="dot"></i>En knapp som säljer</h3><p>”Beställ till helgen” syns direkt i stället för att gömmas under Kontakt.</p></div>
-<div><h3><i class="dot"></i>Läsbart på mobilen</h3><p>Sidan anpassar sig efter skärmen. Ingen behöver zooma för att hitta öppettiderna.</p></div>
-<div><h3><i class="dot"></i>Ett eget utseende</h3><p>Färger och typsnitt som känns som just det här bageriet, inte som en mall.</p></div>
-</div>
 <div class="more"><a class="btn ghost" href="#exempel">Se hela exemplet<svg><use href="#arr"/></svg></a></div>
 </div>
 </section>
@@ -756,62 +769,7 @@ body{font-size:16px}
 </div>
 </section>
 
-<section class="band" id="ingar">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Ingår alltid</div>
-<h2>Det här får du, oavsett vad du väljer.</h2>
-</div>
-<div class="bento swipe">
-<div class="cell wide" id="speedCell">
-<div class="vis"><div class="speed"><div class="skel"><i></i><i></i><i></i></div><div class="rowk mono"><span>Laddar sidan</span><span>Mål: under 1 s</span></div><div class="tr"><div class="fill"></div></div></div></div>
-<h3>Snabb som standard</h3><p>Varje sajt byggs för att ladda på under en sekund. Snabba sidor rankar bättre på Google och tappar färre besökare på vägen.</p>
-</div>
-<div class="cell"><div class="vis"><div class="phone-ic"><i></i><i></i><i></i><i></i><i></i></div></div><h3>Mobil först</h3><p>De flesta av dina kunder hittar dig i telefonen. Därför designar vi för den först.</p></div>
-<div class="cell"><div class="vis"><div class="tree">ditt-foretag.se/
-├─ domän
-├─ kod
-├─ texter
-└─ bilder
-<b>ägare:</b> <em>du</em></div></div><h3>Du äger allt</h3><p>Domän, kod och innehåll står på dig. Vill du byta byrå tar du med dig allt.</p></div>
-<div class="cell"><div class="vis"><div class="chat"><span class="them">Kan ni byta bilden på startsidan?</span><span class="us">Klart. Den ligger uppe nu.</span></div></div><h3>Direkt kontakt</h3><p>Du pratar direkt med de som bygger din sajt. Inga mellanhänder.</p></div>
-<div class="cell"><div class="vis"><div class="rcpt"><div>Pris<span>Bestäms i samtalet</span></div><div>Extra timmar<span>0</span></div><div class="tot">Överraskningar<span>0</span></div></div></div><h3>Fast pris</h3><p>Du vet vad det kostar innan vi börjar. Inga timmar som tickar i bakgrunden.</p></div>
-<div class="cell wide"><div class="vis"><div class="serp"><div class="q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>bageri södermalm</div><div class="res"><small>hornetsbageri.se</small><b>Hörnets Bageri | Surdeg varje morgon på Södermalm</b><span>Nybakat bröd och bullar från klockan sex. Öppet i dag till 18.00.</span><nav><span>Dagens bröd</span><span>Beställ till helgen</span><span>Hitta hit</span></nav></div></div></div><h3>Sökordsoptimering (SEO)</h3><p>Vi bygger in orden dina kunder söker på i rubriker, texter och beskrivningar, och sätter upp din profil på Google Maps. Då hittar de dig, och du ser seriös ut redan i sökresultatet.</p></div>
-</div>
-</div>
-</section>
 
-<section class="band" id="teamet">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Teamet</div>
-<h2>Vi som bygger din sajt.</h2>
-<p class="intro">Ett litet team där alla både bygger och pratar med kunderna. Max leder arbetet och är den du pratar med först.</p>
-</div>
-<div class="team">
-<article class="boss">
-<div class="portrait" aria-hidden="true"><span class="orb" data-lit></span><span class="ini">ME</span></div>
-<div class="who">
-<span class="pill">Grundare &amp; vd</span>
-<h3>Max Engellau</h3>
-<p>Grundade Kantljus och ansvarar för varje projekt, från första samtalet till lansering.</p>
-<a class="tel" href="tel:+46709399896">070-939 98 96</a>
-<span class="tel-l mono">Ring Max direkt</span>
-<a class="mail-me" href="mailto:maxengellau@kantljus.se">maxengellau@kantljus.se</a>
-</div>
-</article>
-<div class="crew">
-<p class="crew-intro">De bygger sajterna, håller kontakten med kunderna och hjälper till när något ska ändras.</p>
-<ul class="swipe">
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">WE</span></span><span><b>William Eriksson</b><span class="t">Co-founder</span><a class="em" href="mailto:williameriksson@kantljus.se">williameriksson@kantljus.se</a></span></li>
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">JN</span></span><span><b>John-John Nilson</b><span class="t">Co-founder</span><a class="em" href="mailto:johnjohnnilson@kantljus.se">johnjohnnilson@kantljus.se</a></span></li>
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">DB</span></span><span><b>Douglas Bley</b><span class="t">Webbkonsult</span><a class="em" href="mailto:douglasbley@kantljus.se">douglasbley@kantljus.se</a></span></li>
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">BS</span></span><span><b>Benjamin Shaps</b><span class="t">Webbkonsult</span></span></li>
-</ul>
-</div>
-</div>
-</div>
-</section>
 
 <section class="band" id="priser">
 <div class="wrap">
@@ -849,35 +807,19 @@ body{font-size:16px}
 </section>
 
 
-<section class="band" id="process">
+
+
+<section class="band" id="mer">
 <div class="wrap">
 <div class="head">
-<div class="tag"><i class="dot"></i>Process</div>
-<h2>Från första samtalet till en sajt som är live.</h2>
+<div class="tag"><i class="dot"></i>Om oss</div>
+<h2>Vilka vi är och hur vi jobbar.</h2>
 </div>
-<ol class="steps" id="steps">
-<li class="step"><span class="orb"></span><span class="mono">Dag 1</span><h3>Samtal</h3><p>Vi pratar i 15 minuter om ditt företag och vad sajten ska göra. Efteråt får du ett fast pris.</p></li>
-<li class="step"><span class="orb"></span><span class="mono">Vecka 1</span><h3>Design</h3><p>Du ser det första utkastet på en riktig länk, inte i en pdf. Du säger vad du tycker, vi justerar.</p></li>
-<li class="step"><span class="orb"></span><span class="mono">Vecka 2</span><h3>Bygge</h3><p>Vi bygger klart, fyller på med dina texter och bilder och testar allt på mobil och dator.</p></li>
-<li class="step"><span class="orb"></span><span class="mono">Vecka 3</span><h3>Lansering</h3><p>Vi kopplar domänen, fixar Google och visar hur du uppdaterar själv. Sedan är du live.</p></li>
-</ol>
-</div>
-</section>
-
-<section class="band" id="fragor">
-<div class="wrap faq">
-<div class="side">
-<h2>Bra frågor.</h2>
-<p>Hittar du inte svaret? Mejla <a href="mailto:hej@kantljus.se">hej@kantljus.se</a> så svarar vi.</p>
-</div>
-<div class="qa">
-<details><summary>Vad kostar en hemsida?<i></i></summary><p>Det beror på vad sidan ska göra, vilka funktioner den behöver och ungefär hur lång tid den tar att bygga. Boka ett gratis samtal, så går vi igenom det och du får ett fast pris innan vi börjar.</p></details>
-<details><summary>Har ni gjort hemsidor förut?<i></i></summary><p>Ja, vi har bland annat gjort hemsida åt Westra Security.</p></details>
-<details><summary>Kan jag ändra texter och bilder själv?<i></i></summary><p>Ja. Vi visar hur du gör när sajten är klar. Vill du hellre slippa fixar vi det åt dig med drift och ändringar.</p></details>
-<details><summary>Äger jag sajten?<i></i></summary><p>Ja. Domänen, koden och allt innehåll är ditt. Vill du byta byrå någon gång tar du med dig allt.</p></details>
-<details><summary>Hur lång tid tar det?<i></i></summary><p>Oftast två till tre veckor från första samtalet. Det går snabbast när texter och bilder finns på plats.</p></details>
-<details><summary>Jag har redan en hemsida. Kan ni göra om den?<i></i></summary><p>Ja, det gillar vi mest. Vi behåller det som fungerar och bygger om resten, och ser till att du inte tappar din plats på Google.</p></details>
-<details><summary>Gör ni sökordsoptimering (SEO)?<i></i></summary><p>Ja. Grunderna ingår alltid: en snabb sajt, rätt sökord i rubriker och texter, beskrivningar som syns på Google och hjälp att sätta upp din företagsprofil på Google Maps.</p></details>
+<div class="mer swipe">
+<a href="#teamet"><span class="faces" aria-hidden="true"><i>ME</i><i>WE</i><i>JN</i><i>DB</i><i>BS</i></span><h3>Teamet</h3><p>Ett litet team där du pratar direkt med de som bygger.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
+<a href="#ingar"><span class="mono num">06</span><h3>Ingår alltid</h3><p>Snabb sajt, mobil först, SEO och du äger allt.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
+<a href="#process"><span class="mono num">3 v</span><h3>Så går det till</h3><p>Från första samtalet till en sajt som är live.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
+<a href="#fragor"><span class="mono num">?</span><h3>Bra frågor</h3><p>Pris, tid, ägande och om ni kan göra om min sajt.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
 </div>
 </div>
 </section>
@@ -1020,6 +962,108 @@ body{font-size:16px}
 </ul></div>
 </div>
 <div class="cta-band"><div><h2>Vill du ha samma lyft?</h2><p>Boka ett gratis samtal så berättar vi vad vi skulle göra med din sajt.</p></div><div class="acts"><a class="btn pri" href="#boka" data-pick="Företag">Boka ett gratis samtal<svg><use href="#arr"/></svg></a><a class="btn ghost" href="#top" data-back>Till startsidan</a></div></div>
+</div>
+</section>
+</div>
+<div class="pv" data-view="om" hidden>
+<section class="page om-top">
+<span class="orb page-orb" data-lit aria-hidden="true"></span>
+<div class="wrap">
+<a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
+<span class="pill">Om Kantljus</span>
+<h1 class="rim" data-lit data-enter>Så jobbar vi.</h1>
+<p class="lead2" data-enter style="--d:.1s">Vilka vi är, vad som alltid ingår och hur det går till från första samtalet till en sajt som är live.</p>
+</div>
+</section>
+<section class="band" id="ingar">
+<div class="wrap">
+<div class="head">
+<div class="tag"><i class="dot"></i>Ingår alltid</div>
+<h2>Det här får du, oavsett vad du väljer.</h2>
+</div>
+<div class="bento swipe">
+<div class="cell wide" id="speedCell">
+<div class="vis"><div class="speed"><div class="skel"><i></i><i></i><i></i></div><div class="rowk mono"><span>Laddar sidan</span><span>Mål: under 1 s</span></div><div class="tr"><div class="fill"></div></div></div></div>
+<h3>Snabb som standard</h3><p>Varje sajt byggs för att ladda på under en sekund. Snabba sidor rankar bättre på Google och tappar färre besökare på vägen.</p>
+</div>
+<div class="cell"><div class="vis"><div class="phone-ic"><i></i><i></i><i></i><i></i><i></i></div></div><h3>Mobil först</h3><p>De flesta av dina kunder hittar dig i telefonen. Därför designar vi för den först.</p></div>
+<div class="cell"><div class="vis"><div class="tree">ditt-foretag.se/
+├─ domän
+├─ kod
+├─ texter
+└─ bilder
+<b>ägare:</b> <em>du</em></div></div><h3>Du äger allt</h3><p>Domän, kod och innehåll står på dig. Vill du byta byrå tar du med dig allt.</p></div>
+<div class="cell"><div class="vis"><div class="chat"><span class="them">Kan ni byta bilden på startsidan?</span><span class="us">Klart. Den ligger uppe nu.</span></div></div><h3>Direkt kontakt</h3><p>Du pratar direkt med de som bygger din sajt. Inga mellanhänder.</p></div>
+<div class="cell"><div class="vis"><div class="rcpt"><div>Pris<span>Bestäms i samtalet</span></div><div>Extra timmar<span>0</span></div><div class="tot">Överraskningar<span>0</span></div></div></div><h3>Fast pris</h3><p>Du vet vad det kostar innan vi börjar. Inga timmar som tickar i bakgrunden.</p></div>
+<div class="cell wide"><div class="vis"><div class="serp"><div class="q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>bageri södermalm</div><div class="res"><small>hornetsbageri.se</small><b>Hörnets Bageri | Surdeg varje morgon på Södermalm</b><span>Nybakat bröd och bullar från klockan sex. Öppet i dag till 18.00.</span><nav><span>Dagens bröd</span><span>Beställ till helgen</span><span>Hitta hit</span></nav></div></div></div><h3>Sökordsoptimering (SEO)</h3><p>Vi bygger in orden dina kunder söker på i rubriker, texter och beskrivningar, och sätter upp din profil på Google Maps. Då hittar de dig, och du ser seriös ut redan i sökresultatet.</p></div>
+</div>
+</div>
+</section>
+<section class="band" id="teamet">
+<div class="wrap">
+<div class="head">
+<div class="tag"><i class="dot"></i>Teamet</div>
+<h2>Vi som bygger din sajt.</h2>
+<p class="intro">Ett litet team där alla både bygger och pratar med kunderna. Max leder arbetet och är den du pratar med först.</p>
+</div>
+<div class="team">
+<article class="boss">
+<div class="portrait" aria-hidden="true"><span class="orb" data-lit></span><span class="ini">ME</span></div>
+<div class="who">
+<span class="pill">Grundare &amp; vd</span>
+<h3>Max Engellau</h3>
+<p>Grundade Kantljus och ansvarar för varje projekt, från första samtalet till lansering.</p>
+<a class="tel" href="tel:+46709399896">070-939 98 96</a>
+<span class="tel-l mono">Ring Max direkt</span>
+<a class="mail-me" href="mailto:maxengellau@kantljus.se">maxengellau@kantljus.se</a>
+</div>
+</article>
+<div class="crew">
+<p class="crew-intro">De bygger sajterna, håller kontakten med kunderna och hjälper till när något ska ändras.</p>
+<ul class="swipe">
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">WE</span></span><span><b>William Eriksson</b><span class="t">Co-founder</span><a class="em" href="mailto:williameriksson@kantljus.se">williameriksson@kantljus.se</a></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">JN</span></span><span><b>John-John Nilson</b><span class="t">Co-founder</span><a class="em" href="mailto:johnjohnnilson@kantljus.se">johnjohnnilson@kantljus.se</a></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">DB</span></span><span><b>Douglas Bley</b><span class="t">Webbkonsult</span><a class="em" href="mailto:douglasbley@kantljus.se">douglasbley@kantljus.se</a></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">BS</span></span><span><b>Benjamin Shaps</b><span class="t">Webbkonsult</span></span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="band" id="process">
+<div class="wrap">
+<div class="head">
+<div class="tag"><i class="dot"></i>Process</div>
+<h2>Från första samtalet till en sajt som är live.</h2>
+</div>
+<ol class="steps" id="steps">
+<li class="step"><span class="orb"></span><span class="mono">Dag 1</span><h3>Samtal</h3><p>Vi pratar i 15 minuter om ditt företag och vad sajten ska göra. Efteråt får du ett fast pris.</p></li>
+<li class="step"><span class="orb"></span><span class="mono">Vecka 1</span><h3>Design</h3><p>Du ser det första utkastet på en riktig länk, inte i en pdf. Du säger vad du tycker, vi justerar.</p></li>
+<li class="step"><span class="orb"></span><span class="mono">Vecka 2</span><h3>Bygge</h3><p>Vi bygger klart, fyller på med dina texter och bilder och testar allt på mobil och dator.</p></li>
+<li class="step"><span class="orb"></span><span class="mono">Vecka 3</span><h3>Lansering</h3><p>Vi kopplar domänen, fixar Google och visar hur du uppdaterar själv. Sedan är du live.</p></li>
+</ol>
+</div>
+</section>
+<section class="band" id="fragor">
+<div class="wrap faq">
+<div class="side">
+<h2>Bra frågor.</h2>
+<p>Hittar du inte svaret? Mejla <a href="mailto:hej@kantljus.se">hej@kantljus.se</a> så svarar vi.</p>
+</div>
+<div class="qa">
+<details><summary>Vad kostar en hemsida?<i></i></summary><p>Det beror på vad sidan ska göra, vilka funktioner den behöver och ungefär hur lång tid den tar att bygga. Boka ett gratis samtal, så går vi igenom det och du får ett fast pris innan vi börjar.</p></details>
+<details><summary>Har ni gjort hemsidor förut?<i></i></summary><p>Ja, vi har bland annat gjort hemsida åt Westra Security.</p></details>
+<details><summary>Kan jag ändra texter och bilder själv?<i></i></summary><p>Ja. Vi visar hur du gör när sajten är klar. Vill du hellre slippa fixar vi det åt dig med drift och ändringar.</p></details>
+<details><summary>Äger jag sajten?<i></i></summary><p>Ja. Domänen, koden och allt innehåll är ditt. Vill du byta byrå någon gång tar du med dig allt.</p></details>
+<details><summary>Hur lång tid tar det?<i></i></summary><p>Oftast två till tre veckor från första samtalet. Det går snabbast när texter och bilder finns på plats.</p></details>
+<details><summary>Jag har redan en hemsida. Kan ni göra om den?<i></i></summary><p>Ja, det gillar vi mest. Vi behåller det som fungerar och bygger om resten, och ser till att du inte tappar din plats på Google.</p></details>
+<details><summary>Gör ni sökordsoptimering (SEO)?<i></i></summary><p>Ja. Grunderna ingår alltid: en snabb sajt, rätt sökord i rubriker och texter, beskrivningar som syns på Google och hjälp att sätta upp din företagsprofil på Google Maps.</p></details>
+</div>
+</div>
+</section>
+<section class="band om-cta">
+<div class="wrap">
+<div class="cta-band"><div><h2>Redo att synas?</h2><p>Boka ett gratis samtal så går vi igenom vad du behöver och ger dig ett pris.</p></div><div class="acts"><a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a></div></div>
 </div>
 </section>
 </div>
@@ -1278,7 +1322,7 @@ summarize();
 const wipe = document.getElementById('wipe');
 const pages = [...document.querySelectorAll('[data-view]')];
 const names = pages.map(p => p.dataset.view);
-const titles = { home: 'Kantljus webbyrå', boka: 'Boka samtal | Kantljus', exempel: 'Exempel: Hörnets Bageri | Kantljus' };
+const titles = { home: 'Kantljus webbyrå', om: 'Om oss | Kantljus', boka: 'Boka samtal | Kantljus', exempel: 'Exempel: Hörnets Bageri | Kantljus' };
 let current = 'home', homeY = 0, byClick = false, point = null, pending = null, canBack = false, busy = false;
 function target(hash) {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
