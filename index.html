@@ -573,6 +573,59 @@ body{font-size:16px}
 .bar b{display:none}
 .lbl{margin-left:0}
 }
+/* ---------- Kortare sida: mindre luft, svep i sidled på mobil ---------- */
+.band{padding-block:clamp(56px,calc(6.5vw / var(--z)),108px)}
+.head{margin-bottom:clamp(28px,calc(3.6vw / var(--z)),56px)}
+.changes{margin-top:clamp(28px,calc(3vw / var(--z)),44px);padding-top:24px}
+.svc a{padding-block:clamp(18px,calc(2vw / var(--z)),28px)}
+.cell{min-height:240px}
+.team{align-items:start}
+@media (min-width:901px){
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.svc li+li{border-left:1px solid var(--line)}
+.svc a,.svc li a{display:flex;flex-direction:column;align-items:stretch;gap:14px;height:100%;padding:clamp(20px,calc(2vw / var(--z)),30px);border-top:0}
+.svc .pic{width:62%;margin-bottom:4px}
+.svc h3{font-size:clamp(24px,calc(2.1vw / var(--z)),34px)}
+.svc p{font-size:16px}
+.svc .go{position:absolute;top:clamp(20px,calc(2vw / var(--z)),30px);right:clamp(20px,calc(2vw / var(--z)),30px);width:42px;height:42px}
+.cell{min-height:210px}
+}
+@media (max-width:900px){
+.boss{grid-template-columns:auto minmax(0,1fr);gap:16px 18px;padding:22px}
+.boss .portrait{width:84px}
+.boss .ini{font-size:26px}
+.boss h3{font-size:30px;margin:10px 0 6px}
+.boss p{grid-column:1/-1;font-size:15px}
+.band{padding-block:52px}
+.head{margin-bottom:24px;gap:12px}
+.swipe{display:grid;grid-auto-flow:column;grid-auto-columns:min(80%,340px);grid-template-columns:none!important;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{scroll-snap-align:start;min-width:0}
+.changes.swipe{border-top:0;padding-top:0;margin-top:20px}
+.changes.swipe>div{border:1px solid var(--line);padding:18px}
+.changes h3{font-size:18px}
+.changes p{font-size:15px}
+.bento.swipe{background:none;border:0}
+.bento.swipe .cell{border:1px solid var(--line);min-height:0;grid-column:auto;padding:20px}
+.bento.swipe .cell p{font-size:15px}
+.plans.swipe{border:0}
+.plans.swipe .plan,.plans.swipe .plan+.plan{border:1px solid var(--line)}
+.plan .for{min-height:0}
+.factors{margin-top:12px;border-top:1px solid var(--line);padding:20px;gap:10px}
+.factors p{display:none}
+.extra{padding:20px}
+.svc .chips{display:none}
+.svc a{padding-block:16px}
+.crew-intro{display:none}
+.crew{border-top:0;margin-top:12px}
+.crew ul.swipe{grid-auto-columns:min(72%,280px)}
+.crew ul.swipe li,.crew ul.swipe li:last-child{border:1px solid var(--line);padding:16px;align-items:flex-start}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+.steps::before,.steps::after{display:none}
+.step{padding:40px 0 0}
+.step p{font-size:15px}
+.cell .vis{max-height:150px;overflow:hidden}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 .w{color:var(--ink)}
@@ -649,7 +702,6 @@ body{font-size:16px}
 </div>
 </section>
 
-<figure class="street" aria-hidden="true"><img src="img/gata.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></figure>
 
 <section class="band" id="fore-efter">
 <div class="wrap">
@@ -679,7 +731,7 @@ body{font-size:16px}
 </div>
 </figure>
 <p class="cap">Hörnets Bageri är påhittat. Exemplet visar hur vi brukar tänka när vi gör om en sajt.</p>
-<div class="changes">
+<div class="changes swipe">
 <div><h3><i class="dot"></i>Erbjudandet först</h3><p>Det första du ser är vad bageriet gör och när brödet är klart.</p></div>
 <div><h3><i class="dot"></i>En knapp som säljer</h3><p>”Beställ till helgen” syns direkt i stället för att gömmas under Kontakt.</p></div>
 <div><h3><i class="dot"></i>Läsbart på mobilen</h3><p>Sidan anpassar sig efter skärmen. Ingen behöver zooma för att hitta öppettiderna.</p></div>
@@ -710,7 +762,7 @@ body{font-size:16px}
 <div class="tag"><i class="dot"></i>Ingår alltid</div>
 <h2>Det här får du, oavsett vad du väljer.</h2>
 </div>
-<div class="bento">
+<div class="bento swipe">
 <div class="cell wide" id="speedCell">
 <div class="vis"><div class="speed"><div class="skel"><i></i><i></i><i></i></div><div class="rowk mono"><span>Laddar sidan</span><span>Mål: under 1 s</span></div><div class="tr"><div class="fill"></div></div></div></div>
 <h3>Snabb som standard</h3><p>Varje sajt byggs för att ladda på under en sekund. Snabba sidor rankar bättre på Google och tappar färre besökare på vägen.</p>
@@ -750,7 +802,7 @@ body{font-size:16px}
 </article>
 <div class="crew">
 <p class="crew-intro">De bygger sajterna, håller kontakten med kunderna och hjälper till när något ska ändras.</p>
-<ul>
+<ul class="swipe">
 <li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">WE</span></span><span><b>William Eriksson</b><span class="t">Co-founder</span><a class="em" href="mailto:williameriksson@kantljus.se">williameriksson@kantljus.se</a></span></li>
 <li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">JN</span></span><span><b>John-John Nilson</b><span class="t">Co-founder</span><a class="em" href="mailto:johnjohnnilson@kantljus.se">johnjohnnilson@kantljus.se</a></span></li>
 <li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">DB</span></span><span><b>Douglas Bley</b><span class="t">Webbkonsult</span><a class="em" href="mailto:douglasbley@kantljus.se">douglasbley@kantljus.se</a></span></li>
@@ -768,7 +820,7 @@ body{font-size:16px}
 <h2>Ett kort samtal. Sen får du ett pris.</h2>
 <p class="intro">Ingen sajt är den andra lik. Boka en tid för ett samtal, så går vi igenom vad du behöver. Efteråt får du ett pris för just din sajt, innan vi börjar bygga.</p>
 </div>
-<div class="plans">
+<div class="plans swipe">
 <div class="plan">
 <h3>Start</h3>
 <p class="for">För dig som behöver en snygg sajt på en enda sida.</p>
