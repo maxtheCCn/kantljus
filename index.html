@@ -647,6 +647,24 @@ body{font-size:16px}
 .mer.swipe{border:0}
 .mer.swipe a,.mer.swipe a+a{border:1px solid var(--line);min-height:190px}
 }
+/* Redo att synas: kompakt, utan bild */
+#kontakt .contact{align-items:center;row-gap:0}
+.contact h2{grid-column:1/span 5;font-size:clamp(40px,calc(4.6vw / var(--z)),76px);line-height:.95;margin:0}
+.gocard{grid-column:6/-1;padding:clamp(20px,calc(2.4vw / var(--z)),32px);gap:clamp(14px,calc(2vw / var(--z)),24px)}
+.gocard .face{width:clamp(44px,calc(4vw / var(--z)),60px)}
+.gocard b{font-size:clamp(22px,calc(2.2vw / var(--z)),32px)}
+.gocard .s{margin-top:6px;font-size:15.5px}
+.gocard .go{width:52px;height:52px}
+.ways{margin-top:clamp(24px,calc(2.6vw / var(--z)),36px);gap:20px}
+.ways>div{gap:6px;padding-top:14px}
+.ways .mail{font-size:clamp(18px,calc(1.6vw / var(--z)),24px)}
+.ways p{font-size:15.5px}
+@media (max-width:900px){
+.contact h2,.gocard{grid-column:1/-1}
+.contact h2{font-size:clamp(40px,11vw,56px);margin-bottom:20px}
+.ways{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ways>div:last-child{grid-column:1/-1}
+}
 @media (prefers-reduced-motion:reduce){
 *,*::before,*::after{animation:none!important;transition:none!important}
 .w{color:var(--ink)}
@@ -825,7 +843,6 @@ body{font-size:16px}
 </section>
 
 <section class="band" id="kontakt">
-<div class="cup" aria-hidden="true"><img src="img/kaffe.webp" width="1672" height="941" alt="" loading="lazy" decoding="async"></div>
 <div class="wrap contact">
 <h2 class="rim" data-lit>Redo att synas?</h2>
 <a class="gocard" href="#boka"><span class="face" aria-hidden="true"><span class="orb" data-lit></span></span><span><b>Boka ett gratis samtal</b><span class="s">Tre korta steg, ungefär två minuter. Sedan hör vi av oss inom en arbetsdag.</span></span><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
