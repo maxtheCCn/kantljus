@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kantljus webbyrå</title>
-<meta name="description" content="Kantljus bygger snabba, snygga hemsidor åt småföretag, med sökordsoptimering (SEO) som syns på Google. Fast pris, mobil först och du äger allt.">
+<title>Kantljus | AI-system för småföretag</title>
+<meta name="description" content="Kantljus bygger färdiga AI-system åt småföretag. Du berättar vad som tar tid, vi bygger systemet som gör det, kopplat till det du redan använder. Fast pris och du äger allt.">
 <meta name="theme-color" content="#0c0c0d">
 <meta property="og:title" content="Kantljus. Ditt företag i rätt ljus.">
 <meta property="og:description" content="Vi bygger snabba, snygga hemsidor åt småföretag.">
@@ -437,6 +437,10 @@ input:focus-visible,textarea:focus-visible{outline:none}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .more{margin-top:32px}
 .totop{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.base-r{display:inline-flex;align-items:center;gap:18px}
+.admin-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;color:var(--mute);transition:color .2s,border-color .2s,background .2s}
+.admin-btn svg{width:14px;height:14px}
+.base .admin-btn:hover,.admin-btn:focus-visible{color:var(--ink);border-color:var(--glod);background:rgb(255 107 44/.08)}
 .totop:hover{color:var(--ink)}
 
 /* page transition: a dark disc with a lit edge grows from the click */
@@ -669,6 +673,101 @@ body{font-size:16px}
 *,*::before,*::after{animation:none!important;transition:none!important}
 .w{color:var(--ink)}
 }
+
+/* fixes */
+.nw{white-space:nowrap}
+.crew li>span:last-child{min-width:0}
+.crew .em{overflow-wrap:anywhere;max-width:100%}
+@media (max-width:400px){.serp nav{display:none}}
+@media (min-width:1100px){.plans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:901px) and (max-width:1099px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plans>.plan:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+
+/* nav links always visible on computers and tablets */
+.links{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1.5px;background:var(--glod);transition:right .25s}
+.links a:hover::after,.links a:focus-visible::after{right:0}
+@media (min-width:600px) and (max-width:900px){
+.links{display:flex;gap:18px;font-size:14px}
+.nav .wrap>.btn{display:inline-flex;min-height:40px;padding:0 16px;font-size:14px}
+.menu-btn{display:none}
+}
+
+/* clients marquee */
+.ref{padding-block:0 clamp(48px,calc(6vw / var(--z)),96px)}
+.ref .tag{margin-bottom:22px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ref-marquee{position:relative;overflow:hidden;border-block:1px solid var(--line);padding-block:clamp(18px,calc(2vw / var(--z)),28px);contain:paint}
+.ref-marquee::before,.ref-marquee::after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:1;pointer-events:none}
+.ref-marquee::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ref-marquee::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.ref-track{display:flex;width:max-content;animation:refmq 40s linear infinite;will-change:transform;backface-visibility:hidden;transform:translate3d(0,0,0)}
+.ref-track span{transition:none;display:inline-flex;align-items:center;gap:clamp(28px,calc(3vw / var(--z)),48px);padding-right:clamp(28px,calc(3vw / var(--z)),48px);white-space:nowrap;font:600 clamp(28px,calc(3.4vw / var(--z)),52px)/1.1 var(--sans);letter-spacing:-.035em;color:var(--mute)}
+.ref-track span:nth-child(even){color:var(--ink)}
+@keyframes refmq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media (prefers-reduced-motion:reduce){.ref-track{animation:none;flex-wrap:wrap;width:auto}}
+
+/* services as a 2x2 grid on phones and small tablets, no long scroll */
+@media (max-width:900px){
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.svc>li{border:0}
+.svc>li:nth-child(even){border-left:1px solid var(--line)}
+.svc>li:nth-child(n+3){border-top:1px solid var(--line)}
+.svc a,.svc li a{display:flex;flex-direction:column;align-items:flex-start;gap:12px;height:100%;padding:16px 16px 20px;border-top:0}
+.svc .pic{width:72px;margin:0}
+.svc h3{font-size:clamp(19px,5.2vw,26px);line-height:1.1;letter-spacing:-.03em;padding-right:40px}
+.svc .txt{display:none}
+.svc .go{position:absolute;top:14px;right:14px;width:36px;height:36px}
+.svc a:hover h3{transform:none}
+}
+
+.svc-sub{display:none}
+@media (max-width:900px){.svc-sub{display:block;margin-top:-4px;color:var(--mute);font-size:14px;line-height:1.35}}
+
+/* legal pages */
+.legal-body{max-width:46em}
+.legal-body h2{font:600 clamp(20px,calc(1.7vw / var(--z)),26px)/1.25 var(--sans);letter-spacing:-.02em;margin:clamp(32px,calc(3vw / var(--z)),48px) 0 12px}
+.legal-body h2:first-child{margin-top:0}
+.legal-body p,.legal-body li{color:var(--mute);font-size:16px;line-height:1.65}
+.legal-body p{margin:0 0 12px}
+.legal-body ul{margin:0 0 12px;padding-left:1.2em;display:grid;gap:8px}
+.legal-body b{color:var(--ink);font-weight:500}
+.legal-body a,.consent a{color:var(--ink);border-bottom:1px solid var(--glod)}
+.legal-links{display:inline-flex;flex-wrap:wrap;gap:16px}
+.legal-links a:hover{color:var(--ink)}
+.consent{flex-basis:100%;margin:8px 0 0;font-size:13.5px;color:var(--mute)}
+
+/* compact page headers so the content shows on the first screen */
+.pv[data-view="ai-system"] .page,.pv[data-view="priser"] .page,.pv[data-view="om"] .page,.pv[data-view="integritet"] .page,.pv[data-view="villkor"] .page{padding-block:clamp(96px,calc(8vw / var(--z)),124px) clamp(28px,calc(3vw / var(--z)),44px)}
+.pv[data-view="ai-system"] .page h1,.pv[data-view="priser"] .page h1,.pv[data-view="om"] .page h1,.pv[data-view="integritet"] .page h1,.pv[data-view="villkor"] .page h1{font-size:clamp(40px,calc(4.8vw / var(--z)),76px);line-height:.98}
+.pv[data-view="ai-system"] .lead2,.pv[data-view="priser"] .lead2,.pv[data-view="om"] .lead2,.pv[data-view="integritet"] .lead2,.pv[data-view="villkor"] .lead2{margin-top:14px;font-size:clamp(16px,calc(1.25vw / var(--z)),19px)}
+.pv[data-view="ai-system"] .pill,.pv[data-view="priser"] .pill,.pv[data-view="om"] .pill,.pv[data-view="integritet"] .pill,.pv[data-view="villkor"] .pill{margin-bottom:14px}
+.pv[data-view="ai-system"] .page-orb,.pv[data-view="priser"] .page-orb,.pv[data-view="om"] .page-orb,.pv[data-view="integritet"] .page-orb,.pv[data-view="villkor"] .page-orb{width:clamp(80px,calc(9vw / var(--z)),140px);top:clamp(90px,calc(8vw / var(--z)),120px)}
+
+/* prices: no sideways carousel on small screens, cards stack instead */
+@media (max-width:900px){
+.plans.swipe{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible;margin-inline:0;padding-inline:0;gap:12px}
+.plans.swipe>.plan{scroll-snap-align:none;padding:20px}
+.plans.swipe .for{min-height:0}
+}
+@media (max-width:600px){
+.plans.swipe{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.plans.swipe>.plan{padding:14px 12px 16px;gap:10px;border-radius:14px}
+.plans.swipe .plan h3{font-size:17px;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.plans.swipe .plan .pill{font-size:11px;padding:4px 8px;margin:0}
+.plans.swipe .plan .for{display:none}
+.plans.swipe .plan .feat{gap:6px}
+.plans.swipe .plan .feat li{font-size:13px;line-height:1.35;gap:7px}
+.pv[data-view="priser"] .page{padding-bottom:20px}
+.pv[data-view="priser"] .lead2{font-size:14.5px;margin-top:10px}
+.pv[data-view="priser"] .page .pill{display:none}
+.pv[data-view="priser"] .page h1{font-size:36px}
+}
+
+/* about text */
+.om-text .legal-body{max-width:40em}
+.om-text .legal-body p{font-size:clamp(17px,calc(1.35vw / var(--z)),20px);line-height:1.6;color:var(--ink);margin-bottom:20px}
+.om-text .legal-body p+p{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -684,8 +783,7 @@ body{font-size:16px}
 <div class="wrap">
 <a class="brand" href="#top" aria-label="Kantljus, till toppen"><span class="orb" data-lit></span><svg viewBox="13 14 374 88" aria-hidden="true"><use href="#wm" fill="#ff5a1f" transform="translate(2.8 0)"/><use href="#wm" fill="#f3f0e8"/></svg></a>
 <nav class="links" aria-label="Huvudmeny">
-<a href="#fore-efter">Före &amp; efter</a>
-<a href="#tjanster">Tjänster</a>
+<a href="#ai-system">AI-system</a>
 <a href="#priser">Priser</a>
 <a href="#om">Om oss</a>
 <a href="#fragor">Frågor</a>
@@ -695,8 +793,7 @@ body{font-size:16px}
 </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Meny">
-<a href="#fore-efter">Före &amp; efter</a>
-<a href="#tjanster">Tjänster</a>
+<a href="#ai-system">AI-system</a>
 <a href="#priser">Priser</a>
 <a href="#om">Om oss</a>
 <a href="#fragor">Frågor</a>
@@ -712,14 +809,14 @@ body{font-size:16px}
 <span class="orb o3" data-lit></span>
 </div>
 <div class="hero-main wrap">
-<h1 data-lit><span class="line"><span>Ditt företag</span></span><span class="line"><span>i rätt ljus.</span></span></h1>
+<h1 data-lit><span class="line"><span>AI byggd för</span></span><span class="line"><span>ditt företag.</span></span></h1>
 </div>
 <div class="wrap">
 <div class="hero-foot">
-<p class="lead">Vi bygger snabba, snygga hemsidor åt småföretag. Så att kunden väljer dig, inte konkurrenten.</p>
+<p class="lead">Du berättar vad som tar tid. Vi bygger ett färdigt AI-system för just det, kopplat till det du redan använder.</p>
 <div class="ctas">
 <a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a>
-<a class="btn ghost" href="#exempel">Se före &amp; efter</a>
+<a class="btn ghost" href="tel:+46709399896">Ring 070-939 98 96</a>
 </div>
 </div>
 </div>
@@ -727,124 +824,14 @@ body{font-size:16px}
 
 <div class="ticker" aria-hidden="true">
 <div class="track" id="track">
-<span>Hemsidor <i class="dot"></i></span><span class="alt">webbshoppar <i class="dot"></i></span><span>Logotyper <i class="dot"></i></span><span class="alt">SEO <i class="dot"></i></span><span>Mobil först <i class="dot"></i></span><span class="alt">fast pris <i class="dot"></i></span>
-<span>Hemsidor <i class="dot"></i></span><span class="alt">webbshoppar <i class="dot"></i></span><span>Logotyper <i class="dot"></i></span><span class="alt">SEO <i class="dot"></i></span><span>Mobil först <i class="dot"></i></span><span class="alt">fast pris <i class="dot"></i></span>
+<span>Skräddarsydd AI <i class="dot"></i></span><span class="alt">färdiga system <i class="dot"></i></span><span>Byggt för dig <i class="dot"></i></span><span class="alt">kopplat till allt <i class="dot"></i></span><span>Fast pris <i class="dot"></i></span><span class="alt">du äger allt <i class="dot"></i></span>
+<span>Skräddarsydd AI <i class="dot"></i></span><span class="alt">färdiga system <i class="dot"></i></span><span>Byggt för dig <i class="dot"></i></span><span class="alt">kopplat till allt <i class="dot"></i></span><span>Fast pris <i class="dot"></i></span><span class="alt">du äger allt <i class="dot"></i></span>
 </div>
 </div>
-
-<section class="band" id="varfor">
-<div class="wrap manifest">
-<div class="tag"><i class="dot"></i>Varför Kantljus</div>
-<p id="manifest">Din hemsida är det första en ny kund ser av dig. Oftast ser den ut som alla andras: lite för långsam, lite för grå, lite för 2015. Vi bygger sajten som får dig att <span class="key">sticka ut från bakgrunden.</span> Och kunden att höra av sig.</p>
-</div>
-</section>
-
-
-<section class="band" id="fore-efter">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Före &amp; efter</div>
-<h2>Samma bageri. Ett helt annat intryck.</h2>
-<p class="intro">Dra i reglaget. Till vänster en hemsida som många småföretag har i dag. Till höger samma företag, som vi skulle bygga det.</p>
-</div>
-<figure class="frame">
-<div class="bar" aria-hidden="true"><b></b><b></b><b></b><span class="lbl">Före</span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x=".75" y="5" width="8.5" height="6.25" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.75 5V3.5a2.25 2.25 0 0 1 4.5 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>hornetsbageri.se</span><span class="lbl">Efter</span></div>
-<div class="view" tabindex="0" role="slider" aria-label="Jämför före och efter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 procent efter">
-<div class="site before" aria-hidden="true"><div class="bs"><div class="bs-page">
-<div class="bs-head"><div class="bs-title">Hörnets Bageri</div><div class="bs-sub">~*~ Välkommen till vår hemsida! ~*~</div></div>
-<div class="bs-nav"><span>Hem</span><span>Om oss</span><span>Våra bröd</span><span>Priser</span><span>Kontakt</span><span>Gästbok</span></div>
-<div class="bs-news"><span>!!! NYHET !!! Nu har vi även kaffe !!! Välkommen in !!! Vi har öppet som vanligt !!! NYHET !!!</span></div>
-<table class="bs-body"><tr>
-<td class="bs-side"><b>MENY</b><ul><li>Hem</li><li class="v">Om oss</li><li>Våra bröd</li><li>Tårtor</li><li>Priser (pdf)</li><li>Kontakt</li><li>Länkar</li></ul><div class="bs-badge">Sidan visas bäst i<br>Internet Explorer<br>1024 x 768</div></td>
-<td class="bs-main"><h2>Om oss</h2><p>Hörnets Bageri startade 1998. Vi bakar bröd, bullar och tårtor varje dag. Ring oss om du vill beställa något!! Vi har även kaffe.</p><p>Klicka på länkarna till vänster för mer information om våra produkter och priser.</p>
-<div class="bs-row"><div class="bs-img"><b>x</b>brod_bild1.jpg</div>
-<table class="bs-hours"><caption>Öppettider</caption><tr><td>Mån-Fre</td><td>7.00 - 18.00</td></tr><tr><td>Lördag</td><td>8.00 - 15.00</td></tr><tr><td>Söndag</td><td>Stängt</td></tr></table></div>
-<div class="bs-call">Ring: 08-555 123 45</div>
-</td></tr></table>
-<div class="bs-foot">Du är besökare nr:<span class="bs-count">004213</span><br>Senast uppdaterad: 2014-03-02 | Copyright (c) Hörnets Bageri | <u>Till toppen</u></div>
-</div></div></div>
-<div class="site after" aria-hidden="true"><img class="img-d" src="img/efter-dator.webp" width="1200" height="680" alt="" loading="lazy" decoding="async"><img class="img-m" src="img/efter-mobil.webp" width="390" height="760" alt="" loading="lazy" decoding="async"></div>
-<div class="handle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 26 26"><path d="M10 8l-5 5 5 5M16 8l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-</div>
-</figure>
-<p class="cap">Hörnets Bageri är påhittat. Exemplet visar hur vi brukar tänka när vi gör om en sajt.</p>
-<div class="more"><a class="btn ghost" href="#exempel">Se hela exemplet<svg><use href="#arr"/></svg></a></div>
-</div>
-</section>
-
-<section class="band" id="tjanster">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Tjänster</div>
-<h2>Allt för att synas. Inget du inte behöver.</h2>
-</div>
-<ul class="svc">
-<li><a href="#boka" data-pick="Företag"><span class="pic"><img src="img/tj-hemsida.webp" width="1000" height="750" alt="En mobil i mörker med orange ljuskant" loading="lazy" decoding="async"></span><h3>Hemsida</h3><div class="txt"><p>En snabb och snygg sajt som är byggd för att få folk att höra av sig. Vi hjälper till med texterna och sköter allt det tekniska.</p><ul class="chips"><li>Design</li><li>Utveckling</li><li>Mobil först</li><li>SEO</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
-<li><a href="#boka" data-pick="Webbshop"><span class="pic"><img src="img/tj-webbshop.webp" width="1000" height="750" alt="En öppen paketlåda med orange ljuskant" loading="lazy" decoding="async"></span><h3>Webbshop</h3><div class="txt"><p>Sälj direkt från sajten. Vi sätter upp butiken, betalningen och frakten så att du kan börja sälja från första dagen.</p><ul class="chips"><li>Shopify</li><li>Kort och Klarna</li><li>Frakt</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
-<li><a href="#boka" data-pick="Logga och profil"><span class="pic"><img src="img/tj-logga.webp" width="1000" height="750" alt="Visitkort med Kantljus logga" loading="lazy" decoding="async"></span><h3>Logga &amp; profil</h3><div class="txt"><p>Behöver du en ny look först? Vi tar fram logga, färger och typsnitt som håller överallt, från skylten till Instagram.</p><ul class="chips"><li>Logotyp</li><li>Färger och typsnitt</li><li>Visitkort</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
-<li><a href="#boka" data-pick="Drift och ändringar"><span class="pic"><img src="img/tj-drift.webp" width="1000" height="750" alt="En skiftnyckel med orange ljuskant" loading="lazy" decoding="async"></span><h3>Drift &amp; ändringar</h3><div class="txt"><p>Vi håller sajten snabb, säker och uppdaterad. Du mejlar det du vill ändra, vi fixar det.</p><ul class="chips"><li>Uppdateringar</li><li>Säkerhetskopior</li><li>Support</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
-</ul>
-</div>
-</section>
-
-
-
-<section class="band" id="priser">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Priser</div>
-<h2>Ett kort samtal. Sen får du ett pris.</h2>
-<p class="intro">Ingen sajt är den andra lik. Boka en tid för ett samtal, så går vi igenom vad du behöver. Efteråt får du ett pris för just din sajt, innan vi börjar bygga.</p>
-</div>
-<div class="plans swipe">
-<div class="plan">
-<h3>Start</h3>
-<p class="for">För dig som behöver en snygg sajt på en enda sida.</p>
-<ul class="feat"><li><i class="dot"></i>En sida med allt viktigt</li><li><i class="dot"></i>Kontaktformulär</li><li><i class="dot"></i>Byggd för mobilen</li><li><i class="dot"></i>Grundläggande SEO</li></ul>
-</div>
-<div class="plan tip">
-<h3>Företag <span class="pill">Vårt tips</span></h3>
-<p class="for">För de flesta småföretag som vill få fler förfrågningar.</p>
-<ul class="feat"><li><i class="dot"></i>Upp till sex sidor</li><li><i class="dot"></i>Hjälp med texterna</li><li><i class="dot"></i>Företagsprofil på Google</li><li><i class="dot"></i>Du kan ändra texter själv</li></ul>
-</div>
-<div class="plan">
-<h3>Webbshop</h3>
-<p class="for">När du vill sälja dina produkter direkt på sajten.</p>
-<ul class="feat"><li><i class="dot"></i>Butik i Shopify</li><li><i class="dot"></i>Betalning med kort och Klarna</li><li><i class="dot"></i>Frakt och orderbekräftelser</li><li><i class="dot"></i>Genomgång så att du kan sköta den</li></ul>
-</div>
-</div>
-<div class="factors">
-<h3>Det här påverkar priset</h3>
-<div><h4><i class="dot"></i>Vad sidan ska göra</h4><p>Visa upp företaget, ta emot förfrågningar eller sälja produkter.</p></div>
-<div><h4><i class="dot"></i>Vilka funktioner den behöver</h4><p>Till exempel bokning, betalning, flera språk eller ett formulär.</p></div>
-<div><h4><i class="dot"></i>Ungefär hur lång tid det tar</h4><p>Hur många sidor det blir och hur mycket text och bild som ska in.</p></div>
-</div>
-<div class="extra"><h3>Drift &amp; ändringar</h3><p>Vi uppdaterar, säkerhetskopierar och gör ändringarna du mejlar in. Ingen bindningstid.</p></div>
-<p class="fine">Samtalet är gratis och du bestämmer själv om du vill gå vidare.</p>
-</div>
-</section>
-
-
-
-
-<section class="band" id="mer">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Om oss</div>
-<h2>Vilka vi är och hur vi jobbar.</h2>
-</div>
-<div class="mer swipe">
-<a href="#teamet"><span class="faces" aria-hidden="true"><i>ME</i><i>WE</i><i>JN</i><i>DB</i><i>BS</i></span><h3>Teamet</h3><p>Ett litet team där du pratar direkt med de som bygger.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
-<a href="#ingar"><span class="mono num">06</span><h3>Ingår alltid</h3><p>Snabb sajt, mobil först, SEO och du äger allt.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
-<a href="#process"><span class="mono num">3 v</span><h3>Så går det till</h3><p>Från första samtalet till en sajt som är live.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
-<a href="#fragor"><span class="mono num">?</span><h3>Bra frågor</h3><p>Pris, tid, ägande och om ni kan göra om min sajt.</p><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
-</div>
-</div>
-</section>
 
 <section class="band" id="kontakt">
 <div class="wrap contact">
-<h2 class="rim" data-lit>Redo att synas?</h2>
+<h2 class="rim" data-lit>Vad tar tid hos dig?</h2>
 <a class="gocard" href="#boka"><span class="face" aria-hidden="true"><span class="orb" data-lit></span></span><span><b>Boka ett gratis samtal</b><span class="s">Tre korta steg, ungefär två minuter. Sedan hör vi av oss inom en arbetsdag.</span></span><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
 <div class="ways">
 <div><span class="mono">Mejla</span><a class="mail" href="mailto:hej@kantljus.se">hej@kantljus.se</a></div>
@@ -852,6 +839,211 @@ body{font-size:16px}
 <div><span class="mono">Svar</span><p>Inom en arbetsdag. Samtalet är gratis och inget är bindande.</p></div>
 </div>
 </div>
+</section>
+<section class="ref" aria-label="Företag vi jobbat med">
+<div class="wrap"><div class="tag"><i class="dot"></i>Företag vi jobbat med</div></div>
+<p class="sr-only">Westra Security, Wahlströms och Teal Capital.</p>
+<div class="ref-marquee" aria-hidden="true"><div class="ref-track"><span>Westra Security<i class="dot"></i></span><span>Wahlströms<i class="dot"></i></span><span>Teal Capital<i class="dot"></i></span><span>Westra Security<i class="dot"></i></span><span>Wahlströms<i class="dot"></i></span><span>Teal Capital<i class="dot"></i></span><span>Westra Security<i class="dot"></i></span><span>Wahlströms<i class="dot"></i></span><span>Teal Capital<i class="dot"></i></span><span>Westra Security<i class="dot"></i></span><span>Wahlströms<i class="dot"></i></span><span>Teal Capital<i class="dot"></i></span><span>Westra Security<i class="dot"></i></span><span>Wahlströms<i class="dot"></i></span><span>Teal Capital<i class="dot"></i></span><span>Westra Security<i class="dot"></i></span><span>Wahlströms<i class="dot"></i></span><span>Teal Capital<i class="dot"></i></span></div></div>
+</section>
+</div>
+<div class="pv" data-view="ai-system" hidden>
+<section class="page">
+<span class="orb page-orb" data-lit aria-hidden="true"></span>
+<div class="wrap">
+<a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
+<span class="pill">AI-system</span>
+<h1 class="rim" data-lit data-enter>Byggt för ditt företag.</h1>
+<p class="lead2" data-enter style="--d:.1s">Vi tar reda på vad som tar tid hos dig och bygger ett färdigt system för just det.</p>
+</div>
+</section>
+<section class="band" id="tjanster" style="padding-top:0">
+<div class="wrap">
+<ul class="svc">
+<li><a href="#boka" data-pick="AI-system"><span class="pic"><img src="img/tj-drift.webp" width="1000" height="750" alt="En skiftnyckel med orange ljuskant" loading="lazy" decoding="async"></span><h3>Ditt eget <span class="nw">AI-system</span></h3><span class="svc-sub">Byggt efter hur du jobbar.</span><div class="txt"><p>Du berättar hur du jobbar och vad som tar tid. Vi bygger ett färdigt system för just det, kopplat till det du redan använder.</p><ul class="chips"><li>Byggt för dig</li><li>Kopplat till dina system</li><li>Färdigt att använda</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
+<li><a href="#boka" data-pick="AI-system"><span class="pic"><img src="img/tj-hemsida.webp" width="1000" height="750" alt="En mobil i mörker med orange ljuskant" loading="lazy" decoding="async"></span><h3>Färdiga system</h3><span class="svc-sub">Receptionist, bokning, offerter.</span><div class="txt"><p>Färdiga system för det vanligaste: en AI-receptionist som svarar och bokar tider, offerter, mejl och fakturor eller rapporter. Vi anpassar dem efter ditt företag.</p><ul class="chips"><li>AI-receptionist</li><li>Bokning</li><li>Offerter</li><li>Mejl och fakturor</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
+<li><a href="#boka" data-pick="Hemsida"><span class="pic"><img src="img/tj-webbshop.webp" width="1000" height="750" alt="En öppen paketlåda med orange ljuskant" loading="lazy" decoding="async"></span><h3>Hemsidor också</h3><span class="svc-sub">Med eller utan AI.</span><div class="txt"><p>Vill du bara ha en ny hemsida eller webbshop bygger vi den. Med eller utan AI.</p><ul class="chips"><li>Mobil först</li><li>SEO</li><li>Shopify och Klarna</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
+<li><a href="#boka" data-pick="Logga och profil"><span class="pic"><img src="img/tj-logga.webp" width="1000" height="750" alt="Visitkort med Kantljus logga" loading="lazy" decoding="async"></span><h3>Logga &amp; drift</h3><span class="svc-sub">Vi sköter det tekniska.</span><div class="txt"><p>Ny look om du behöver, och vi sköter allt det tekniska efteråt. Du mejlar, vi fixar.</p><ul class="chips"><li>Logotyp</li><li>Uppdateringar</li><li>Support</li></ul></div><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a></li>
+</ul>
+</div>
+</section>
+
+
+
+
+
+<section class="band om-cta" style="padding-top:0">
+<div class="wrap">
+<div class="cta-band"><div><h2>Vad tar tid hos dig?</h2><p>Boka ett gratis samtal så går vi igenom vad du behöver och ger dig ett fast pris.</p></div><div class="acts"><a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a></div></div>
+</div>
+</section>
+</div>
+<div class="pv" data-view="priser" hidden>
+<section class="page">
+<span class="orb page-orb" data-lit aria-hidden="true"></span>
+<div class="wrap">
+<a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
+<span class="pill">Priser</span>
+<h1 class="rim" data-lit data-enter>Fast pris. Inga överraskningar.</h1>
+<p class="lead2" data-enter style="--d:.1s">Varje system byggs för ett företag. Boka ett gratis samtal, så får du ett fast pris innan vi börjar bygga.</p>
+</div>
+</section>
+<section class="band" id="priser-lista" style="padding-top:0">
+<div class="wrap">
+<div class="plans swipe">
+<div class="plan tip">
+<h3>Ett system <span class="pill">Vårt tips</span></h3>
+<p class="for">För ett jobb som tar mycket tid, till exempel offerter eller kundservice.</p>
+<ul class="feat"><li><i class="dot"></i>Vi går igenom hur du jobbar</li><li><i class="dot"></i>Byggt för ditt företag</li><li><i class="dot"></i>Kopplat till det du redan använder</li><li><i class="dot"></i>Vi testar ihop innan start</li></ul>
+</div>
+<div class="plan">
+<h3>Flera system</h3>
+<p class="for">När flera delar av företaget ska jobba ihop.</p>
+<ul class="feat"><li><i class="dot"></i>Flera flöden i ett</li><li><i class="dot"></i>Kopplat mellan dina program</li><li><i class="dot"></i>En översikt över allt</li><li><i class="dot"></i>Byggs ut i din takt</li></ul>
+</div>
+<div class="plan">
+<h3>AI + hemsida</h3>
+<p class="for">Ny hemsida eller webbshop med ditt AI-system inbyggt.</p>
+<ul class="feat"><li><i class="dot"></i>Ny hemsida</li><li><i class="dot"></i>AI-systemet inbyggt</li><li><i class="dot"></i>Allt på ett ställe</li><li><i class="dot"></i>En kontaktperson</li></ul>
+</div>
+<div class="plan">
+<h3>Bara hemsida</h3>
+<p class="for">När du bara vill ha en hemsida eller webbshop, utan AI.</p>
+<ul class="feat"><li><i class="dot"></i>En sida eller upp till sex</li><li><i class="dot"></i>Byggd för mobilen</li><li><i class="dot"></i>Hjälp med texterna</li><li><i class="dot"></i>Webbshop med kort och Klarna</li></ul>
+</div>
+</div>
+<div class="factors">
+<h3>Det här påverkar priset</h3>
+<div><h4><i class="dot"></i>Vad det ska göra</h4><p>Vilket jobb systemet ska ta över, eller vad sajten ska visa.</p></div>
+<div><h4><i class="dot"></i>Vad det ska kopplas till</h4><p>Till exempel kalender, mejl, Fortnox, Shopify eller din hemsida.</p></div>
+<div><h4><i class="dot"></i>Ungefär hur lång tid det tar</h4><p>Hur stort systemet blir, eller hur många sidor sajten får.</p></div>
+</div>
+<div class="extra"><h3>Drift &amp; förbättringar</h3><p>Vi sköter driften, följer upp och gör ändringarna du mejlar in. Ingen bindningstid.</p></div>
+<p class="fine">Samtalet är gratis och du bestämmer själv om du vill gå vidare.</p>
+</div>
+</section>
+
+
+
+
+</div>
+<div class="pv" data-view="integritet" hidden>
+<section class="page">
+<span class="orb page-orb" data-lit aria-hidden="true"></span>
+<div class="wrap">
+<a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
+<span class="pill">Juridik</span>
+<h1 class="rim" data-lit data-enter>Integritetspolicy.</h1>
+<p class="lead2" data-enter style="--d:.1s">Så hanterar vi dina personuppgifter. Senast uppdaterad 7 december 2026.</p>
+</div>
+</section>
+<section class="band legal" style="padding-top:0">
+<div class="wrap"><div class="legal-body">
+
+<h2>Vem ansvarar för dina uppgifter?</h2>
+<p>Kantljus i Stockholm är personuppgiftsansvarig för behandlingen som beskrivs här. Du når oss på <a href="mailto:hej@kantljus.se">hej@kantljus.se</a> eller 070-939 98 96.</p>
+
+<h2>Vilka uppgifter vi samlar in</h2>
+<ul>
+<li><b>När du bokar ett samtal på hemsidan:</b> namn, e-post, telefon (om du anger det), företagets namn, bransch, nuvarande hemsida och det du skriver till oss.</li>
+<li><b>När du mejlar eller ringer oss:</b> det du berättar och dina kontaktuppgifter.</li>
+<li><b>När du är kund hos oss:</b> kontaktpersoner, faktureringsuppgifter och det som behövs för uppdraget.</li>
+<li><b>När vi kontaktar företag:</b> företagsnamn, telefonnummer och kontaktperson som företaget själv har gjort offentliga, till exempel på sin hemsida eller i företagskataloger.</li>
+</ul>
+
+<h2>Varför vi använder dem och med vilken rätt</h2>
+<ul>
+<li><b>Svara på din förfrågan och ge dig ett pris.</b> Laglig grund: åtgärder innan ett avtal ingås, och vårt berättigade intresse av att svara dig.</li>
+<li><b>Utföra uppdraget och sköta driften.</b> Laglig grund: avtal.</li>
+<li><b>Bokföring och fakturering.</b> Laglig grund: rättslig förpliktelse enligt bokföringslagen.</li>
+<li><b>Kontakta företag om våra tjänster.</b> Laglig grund: vårt berättigade intresse. Du kan när som helst säga att du inte vill bli kontaktad, så slutar vi.</li>
+</ul>
+
+<h2>Hur länge vi sparar uppgifterna</h2>
+<ul>
+<li>Förfrågningar som inte blir ett uppdrag raderar vi senast 12 månader efter senaste kontakten.</li>
+<li>Kunduppgifter sparar vi så länge avtalet gäller och därefter så länge det behövs för att kunna hantera eventuella krav.</li>
+<li>Bokföringsunderlag sparar vi i sju år enligt bokföringslagen.</li>
+</ul>
+
+<h2>Vilka som får tillgång till uppgifterna</h2>
+<p>Vi säljer aldrig dina uppgifter. Vi använder några leverantörer som behandlar uppgifter för vår räkning, så kallade personuppgiftsbiträden:</p>
+<ul>
+<li>Formulärtjänsten Web3Forms, som skickar det du fyller i på hemsidan till vår e-post.</li>
+<li>Leverantörer av e-post, webbhotell och bokföringsprogram.</li>
+<li>I kunduppdrag: AI-tjänster och andra system som behövs för att bygga och driva det vi har kommit överens om.</li>
+</ul>
+<p>Några av leverantörerna kan behandla uppgifter utanför EU/EES. Då ser vi till att överföringen är laglig, till exempel genom EU-kommissionens standardavtalsklausuler eller ett beslut om adekvat skyddsnivå.</p>
+
+<h2>När vi bygger AI-system åt dig</h2>
+<p>När ett system som vi bygger eller driver hanterar personuppgifter om dina kunder är du personuppgiftsansvarig och vi är personuppgiftsbiträde. Då skriver vi ett personuppgiftsbiträdesavtal innan systemet tas i bruk. Där står vilka uppgifter systemet hanterar, var de lagras, vilka underleverantörer som används och hur länge uppgifterna sparas.</p>
+
+<h2>Dina rättigheter</h2>
+<p>Du har rätt att begära att få veta vilka uppgifter vi har om dig, att få fel rättade, att få uppgifter raderade, att begränsa eller invända mot behandlingen och att få ut dina uppgifter i ett maskinläsbart format. Mejla <a href="mailto:hej@kantljus.se">hej@kantljus.se</a>, så svarar vi inom en månad.</p>
+<p>Om du tycker att vi hanterar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY), imy.se.</p>
+
+<h2 id="cookies">Cookies</h2>
+<p>Hemsidan använder inga cookies för spårning eller marknadsföring, och vi använder inga verktyg för besöksstatistik. Typsnitten ligger på vår egen server, så inget skickas till Google när du besöker sidan. Om vi lägger till något som kräver ditt samtycke frågar vi först.</p>
+
+<h2>Ändringar</h2>
+<p>Vi kan uppdatera policyn. Den senaste versionen finns alltid här, med datum överst.</p>
+</div></div>
+</section>
+</div>
+<div class="pv" data-view="villkor" hidden>
+<section class="page">
+<span class="orb page-orb" data-lit aria-hidden="true"></span>
+<div class="wrap">
+<a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
+<span class="pill">Juridik</span>
+<h1 class="rim" data-lit data-enter>Allmänna villkor.</h1>
+<p class="lead2" data-enter style="--d:.1s">Gäller när företag köper AI-system, hemsidor och drift av oss. Senast uppdaterad 7 december 2026.</p>
+</div>
+</section>
+<section class="band legal" style="padding-top:0">
+<div class="wrap"><div class="legal-body">
+
+<h2>1. Parter</h2>
+<p>Villkoren gäller mellan Kantljus ("vi"), och det företag som köper tjänsterna ("kunden"). Vi säljer bara till företag och andra näringsidkare.</p>
+
+<h2>2. Offert och avtal</h2>
+<p>Efter ett samtal får kunden en skriftlig offert med fast pris och vad som ingår. Avtal ingås när kunden godkänner offerten, till exempel via mejl. Offerten gäller i 30 dagar om inget annat står. Det som står i offerten gäller före dessa villkor.</p>
+
+<h2>3. Pris och betalning</h2>
+<p>Priset står i offerten och anges exklusive moms. Om inget annat avtalats fakturerar vi hälften vid start och resten vid leverans, med 30 dagars betalningsvillkor. Månadsavgifter för drift faktureras i förskott. Vid sen betalning har vi rätt till dröjsmålsränta enligt räntelagen och ersättning för påminnelser.</p>
+
+<h2>4. Kundens ansvar</h2>
+<p>Kunden ger oss det vi behöver i tid, till exempel texter, bilder, tillgång till system och svar på frågor. Kunden ansvarar för att innehåll och material som lämnas till oss inte gör intrång i någon annans rättigheter. Blir leveransen sen för att något saknas från kunden flyttas tidplanen.</p>
+
+<h2>5. Leverans och godkännande</h2>
+<p>Vi visar en första version och justerar efter kundens synpunkter enligt offerten. När kunden har godkänt leveransen, eller börjat använda den i verksamheten, räknas den som levererad. Fel som vi har orsakat och som upptäcks inom 30 dagar efter leverans rättar vi utan kostnad.</p>
+
+<h2>6. Ändringar och tillägg</h2>
+<p>Önskemål som inte ingår i offerten är tillägg. Vi berättar vad ett tillägg kostar innan vi gör det.</p>
+
+<h2>7. AI-system</h2>
+<p>Ett AI-system kan göra fel, till exempel ge ett felaktigt svar eller ett felaktigt förslag. Därför bestämmer vi tillsammans med kunden vad systemet får göra på egen hand och vad kunden ska granska först. Kunden ansvarar för beslut som fattas med hjälp av systemet och för att granska det systemet tar fram innan det skickas vidare, i den mån det är överenskommet. I början följer vi upp hur systemet fungerar och rättar det som blir fel.</p>
+
+<h2>8. Drift och abonnemang</h2>
+<p>Drift och ändringar köps som ett abonnemang utan bindningstid. Det kan sägas upp av båda parter med en månads uppsägningstid. Vid uppsägning hjälper vi kunden att flytta det som är kundens till en ny leverantör.</p>
+
+<h2>9. Tjänster från andra</h2>
+<p>Lösningarna kan bygga på tjänster från andra leverantörer, till exempel AI-tjänster, webbhotell, Shopify eller bokningssystem. För dem gäller leverantörens egna villkor och priser. Vi ansvarar inte för avbrott eller ändringar hos dessa leverantörer, men hjälper kunden att hitta en lösning.</p>
+
+<h2>10. Vem som äger vad</h2>
+<p>När kunden har betalat fullt ut äger kunden domänen, koden, innehållet och den data som systemet hanterar för kundens räkning. Vi får behålla och återanvända allmänna verktyg, mallar och kunskap som inte är specifika för kunden. Vi får nämna kunden som referens om kunden inte säger nej.</p>
+
+<h2>11. Personuppgifter och sekretess</h2>
+<p>Hanterar vi personuppgifter för kundens räkning skriver vi ett personuppgiftsbiträdesavtal. Båda parter håller konfidentiell information hemlig, även efter att avtalet har upphört. Mer om hur vi själva hanterar personuppgifter står i vår <a href="#integritet">integritetspolicy</a>.</p>
+
+<h2>12. Ansvarsbegränsning</h2>
+<p>Vårt ansvar för skada är begränsat till det belopp som kunden har betalat oss för den aktuella tjänsten under de senaste tolv månaderna. Vi ansvarar inte för indirekta skador som utebliven vinst eller förlorad data, utom om vi har varit grovt vårdslösa.</p>
+
+<h2>13. Force majeure</h2>
+<p>Ingen part ansvarar för förseningar eller fel som beror på något utanför partens kontroll, till exempel större avbrott hos leverantörer, myndighetsbeslut eller naturkatastrofer.</p>
+
+<h2>14. Tvist</h2>
+<p>Svensk lag gäller. Tvister som inte kan lösas genom att vi pratar med varandra avgörs av allmän domstol med Stockholms tingsrätt som första instans.</p>
+</div></div>
 </section>
 </div>
 <div class="pv" data-view="boka" hidden>
@@ -874,18 +1066,18 @@ body{font-size:16px}
 <legend tabindex="-1">Vad vill du ha hjälp med?</legend>
 <p class="hint2">Välj ett eller flera.</p>
 <div class="opts">
-<label class="opt"><input type="checkbox" name="behov" value="Start"><span class="card"><b>Start</b><em>En snygg sajt på en enda sida.</em></span></label>
-<label class="opt"><input type="checkbox" name="behov" value="Företag"><span class="card"><b>Företag</b><em>Upp till sex sidor. Vårt tips.</em></span></label>
-<label class="opt"><input type="checkbox" name="behov" value="Webbshop"><span class="card"><b>Webbshop</b><em>Sälj dina produkter direkt på sajten.</em></span></label>
+<label class="opt"><input type="checkbox" name="behov" value="AI-system"><span class="card"><b>AI-system</b><em>Ett färdigt system för ditt företag.</em></span></label>
+<label class="opt"><input type="checkbox" name="behov" value="AI och hemsida"><span class="card"><b>AI + hemsida</b><em>Ny sajt med AI-systemet inbyggt.</em></span></label>
+<label class="opt"><input type="checkbox" name="behov" value="Hemsida"><span class="card"><b>Bara hemsida</b><em>En sida eller upp till sex, utan AI.</em></span></label>
+<label class="opt"><input type="checkbox" name="behov" value="Webbshop"><span class="card"><b>Webbshop</b><em>Sälj dina produkter på sajten.</em></span></label>
 <label class="opt"><input type="checkbox" name="behov" value="Logga och profil"><span class="card"><b>Logga &amp; profil</b><em>Logga, färger och typsnitt.</em></span></label>
-<label class="opt"><input type="checkbox" name="behov" value="Drift och ändringar"><span class="card"><b>Drift &amp; ändringar</b><em>Vi sköter sajten åt dig.</em></span></label>
 <label class="opt"><input type="checkbox" name="behov" value="Vet inte än"><span class="card"><b>Vet inte än</b><em>Vi hjälper dig att välja.</em></span></label>
 </div>
 </fieldset>
 <fieldset class="stepf" hidden>
 <legend tabindex="-1">Berätta om ditt företag.</legend>
 <div class="fields">
-<div class="f"><label for="foretag">Företagets namn</label><input id="foretag" name="foretag" type="text" autocomplete="organization" placeholder="T.ex. Hörnets Bageri"></div>
+<div class="f"><label for="foretag">Företagets namn</label><input id="foretag" name="foretag" type="text" autocomplete="organization" placeholder="T.ex. Norrmalms Bygg"></div>
 <div class="f"><label for="bransch">Vad gör ni?</label><input id="bransch" name="bransch" type="text" placeholder="T.ex. bageri, frisör, snickeri"></div>
 <div class="f full"><label for="sajt">Nuvarande hemsida <span class="opt-l">(om du har en)</span></label><input id="sajt" name="sajt" type="text" inputmode="url" placeholder="foretag.se"></div>
 <fieldset class="chipset"><legend class="legend">När vill du vara live?</legend><div class="picks">
@@ -914,6 +1106,7 @@ body{font-size:16px}
 <button type="button" class="btn pri" id="bkNext">Nästa<svg><use href="#arr"/></svg></button>
 <button type="submit" class="btn pri" id="bkSend" hidden>Skicka förfrågan<svg><use href="#arr"/></svg></button>
 <p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="consent">När du skickar behandlar vi dina uppgifter för att kunna svara dig, enligt vår <a href="#integritet">integritetspolicy</a>.</p>
 </div>
 </form>
 <div class="done" id="done" hidden tabindex="-1">
@@ -933,94 +1126,28 @@ body{font-size:16px}
 </div>
 </section>
 </div>
-<div class="pv" data-view="exempel" hidden>
-<section class="page">
-<span class="orb page-orb" data-lit aria-hidden="true"></span>
-<div class="wrap">
-<a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
-<span class="pill">Konceptexempel</span>
-<h1 class="rim" data-lit data-enter>Hörnets Bageri</h1>
-<p class="lead2" data-enter style="--d:.1s">Så skulle vi göra om hemsidan för ett kvartersbageri. Företaget är påhittat, men problemen ser vi hos väldigt många småföretag.</p>
-<dl class="facts"><div><dt>Bransch</dt><dd>Bageri</dd></div><div><dt>Tjänst</dt><dd>Ny hemsida</dd></div><div><dt>Paket</dt><dd>Företag</dd></div><div><dt>Tid</dt><dd>Cirka tre veckor</dd></div></dl>
-<div class="devices" role="group" aria-label="Visa som"><button type="button" data-device="desktop" aria-pressed="true">Dator</button><button type="button" data-device="phone" aria-pressed="false">Mobil</button></div>
-<figure class="frame">
-<div class="bar" aria-hidden="true"><b></b><b></b><b></b><span class="lbl">Före</span><span class="url"><svg width="10" height="12" viewBox="0 0 10 12"><rect x=".75" y="5" width="8.5" height="6.25" rx="1" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2.75 5V3.5a2.25 2.25 0 0 1 4.5 0V5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>hornetsbageri.se</span><span class="lbl">Efter</span></div>
-<div class="view" tabindex="0" role="slider" aria-label="Jämför före och efter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 procent efter">
-<div class="site before" aria-hidden="true"><div class="bs"><div class="bs-page">
-<div class="bs-head"><div class="bs-title">Hörnets Bageri</div><div class="bs-sub">~*~ Välkommen till vår hemsida! ~*~</div></div>
-<div class="bs-nav"><span>Hem</span><span>Om oss</span><span>Våra bröd</span><span>Priser</span><span>Kontakt</span><span>Gästbok</span></div>
-<div class="bs-news"><span>!!! NYHET !!! Nu har vi även kaffe !!! Välkommen in !!! Vi har öppet som vanligt !!! NYHET !!!</span></div>
-<table class="bs-body"><tr>
-<td class="bs-side"><b>MENY</b><ul><li>Hem</li><li class="v">Om oss</li><li>Våra bröd</li><li>Tårtor</li><li>Priser (pdf)</li><li>Kontakt</li><li>Länkar</li></ul><div class="bs-badge">Sidan visas bäst i<br>Internet Explorer<br>1024 x 768</div></td>
-<td class="bs-main"><h2>Om oss</h2><p>Hörnets Bageri startade 1998. Vi bakar bröd, bullar och tårtor varje dag. Ring oss om du vill beställa något!! Vi har även kaffe.</p><p>Klicka på länkarna till vänster för mer information om våra produkter och priser.</p>
-<div class="bs-row"><div class="bs-img"><b>x</b>brod_bild1.jpg</div>
-<table class="bs-hours"><caption>Öppettider</caption><tr><td>Mån-Fre</td><td>7.00 - 18.00</td></tr><tr><td>Lördag</td><td>8.00 - 15.00</td></tr><tr><td>Söndag</td><td>Stängt</td></tr></table></div>
-<div class="bs-call">Ring: 08-555 123 45</div>
-</td></tr></table>
-<div class="bs-foot">Du är besökare nr:<span class="bs-count">004213</span><br>Senast uppdaterad: 2014-03-02 | Copyright (c) Hörnets Bageri | <u>Till toppen</u></div>
-</div></div></div>
-<div class="site after" aria-hidden="true"><img class="img-d" src="img/efter-dator.webp" width="1200" height="680" alt="" loading="lazy" decoding="async"><img class="img-m" src="img/efter-mobil.webp" width="390" height="760" alt="" loading="lazy" decoding="async"></div>
-<div class="handle" aria-hidden="true"><span class="knob"><svg viewBox="0 0 26 26"><path d="M10 8l-5 5 5 5M16 8l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-</div>
-</figure>
-<p class="cap">Dra i reglaget för att jämföra. Byt till Mobil för att se samma sajt i telefonen.</p>
-<div class="vs">
-<div class="bad"><h2>Det som inte fungerade</h2><ul>
-<li><span class="x" aria-hidden="true">✕</span>Rubriken säger bara välkommen. Ingen ser vad bageriet säljer.</li>
-<li><span class="x" aria-hidden="true">✕</span>Det enda sättet att beställa är att ringa.</li>
-<li><span class="x" aria-hidden="true">✕</span>I mobilen krymper allt till pyttetext.</li>
-<li><span class="x" aria-hidden="true">✕</span>En trasig bild och en besöksräknare tar plats från det viktiga.</li>
-</ul></div>
-<div class="good"><h2>Det vi ändrade</h2><ul>
-<li><i class="dot"></i>Det syns direkt vad bageriet gör och när brödet är klart.</li>
-<li><i class="dot"></i>Knappen ”Beställ till helgen” leder rakt till beställningen.</li>
-<li><i class="dot"></i>Sidan bygger om sig själv för mobilen.</li>
-<li><i class="dot"></i>En egen illustration och färger som känns som bageriet.</li>
-</ul></div>
-</div>
-<div class="cta-band"><div><h2>Vill du ha samma lyft?</h2><p>Boka ett gratis samtal så berättar vi vad vi skulle göra med din sajt.</p></div><div class="acts"><a class="btn pri" href="#boka" data-pick="Företag">Boka ett gratis samtal<svg><use href="#arr"/></svg></a><a class="btn ghost" href="#top" data-back>Till startsidan</a></div></div>
-</div>
-</section>
-</div>
 <div class="pv" data-view="om" hidden>
 <section class="page om-top">
 <span class="orb page-orb" data-lit aria-hidden="true"></span>
 <div class="wrap">
 <a class="back" href="#top" data-back><svg><use href="#arr"/></svg>Startsidan</a>
 <span class="pill">Om Kantljus</span>
-<h1 class="rim" data-lit data-enter>Så jobbar vi.</h1>
-<p class="lead2" data-enter style="--d:.1s">Vilka vi är, vad som alltid ingår och hur det går till från första samtalet till en sajt som är live.</p>
+<h1 class="rim" data-lit data-enter>Om oss.</h1>
+<p class="lead2" data-enter style="--d:.1s">Ett litet team i Stockholm som bygger AI-system åt småföretag.</p>
 </div>
 </section>
-<section class="band" id="ingar">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Ingår alltid</div>
-<h2>Det här får du, oavsett vad du väljer.</h2>
-</div>
-<div class="bento swipe">
-<div class="cell wide" id="speedCell">
-<div class="vis"><div class="speed"><div class="skel"><i></i><i></i><i></i></div><div class="rowk mono"><span>Laddar sidan</span><span>Mål: under 1 s</span></div><div class="tr"><div class="fill"></div></div></div></div>
-<h3>Snabb som standard</h3><p>Varje sajt byggs för att ladda på under en sekund. Snabba sidor rankar bättre på Google och tappar färre besökare på vägen.</p>
-</div>
-<div class="cell"><div class="vis"><div class="phone-ic"><i></i><i></i><i></i><i></i><i></i></div></div><h3>Mobil först</h3><p>De flesta av dina kunder hittar dig i telefonen. Därför designar vi för den först.</p></div>
-<div class="cell"><div class="vis"><div class="tree">ditt-foretag.se/
-├─ domän
-├─ kod
-├─ texter
-└─ bilder
-<b>ägare:</b> <em>du</em></div></div><h3>Du äger allt</h3><p>Domän, kod och innehåll står på dig. Vill du byta byrå tar du med dig allt.</p></div>
-<div class="cell"><div class="vis"><div class="chat"><span class="them">Kan ni byta bilden på startsidan?</span><span class="us">Klart. Den ligger uppe nu.</span></div></div><h3>Direkt kontakt</h3><p>Du pratar direkt med de som bygger din sajt. Inga mellanhänder.</p></div>
-<div class="cell"><div class="vis"><div class="rcpt"><div>Pris<span>Bestäms i samtalet</span></div><div>Extra timmar<span>0</span></div><div class="tot">Överraskningar<span>0</span></div></div></div><h3>Fast pris</h3><p>Du vet vad det kostar innan vi börjar. Inga timmar som tickar i bakgrunden.</p></div>
-<div class="cell wide"><div class="vis"><div class="serp"><div class="q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5"/></svg>bageri södermalm</div><div class="res"><small>hornetsbageri.se</small><b>Hörnets Bageri | Surdeg varje morgon på Södermalm</b><span>Nybakat bröd och bullar från klockan sex. Öppet i dag till 18.00.</span><nav><span>Dagens bröd</span><span>Beställ till helgen</span><span>Hitta hit</span></nav></div></div></div><h3>Sökordsoptimering (SEO)</h3><p>Vi bygger in orden dina kunder söker på i rubriker, texter och beskrivningar, och sätter upp din profil på Google Maps. Då hittar de dig, och du ser seriös ut redan i sökresultatet.</p></div>
-</div>
-</div>
+<section class="band om-text" id="om-text" style="padding-top:0">
+<div class="wrap"><div class="legal-body">
+<p>Kantljus startade med en enkel idé: småföretag förtjänar lika bra digitala verktyg som de stora, utan att behöva en egen IT-avdelning. Vi började med att bygga hemsidor åt företag i Stockholm, och märkte snabbt att det som tar mest tid för våra kunder sällan är hemsidan. Det är allt runt omkring: samtal som inte hinns med, offerter som skrivs på kvällarna och mejl som hopar sig.</p>
+<p>Därför bygger vi i dag färdiga AI-system, anpassade efter varje företag. Vi börjar alltid med att lyssna på hur du jobbar och vad som tar tid. Sedan bygger vi ett system för just det, kopplat till det du redan använder, och följer upp så att det fungerar i vardagen. Hemsidor bygger vi fortfarande, med eller utan AI.</p>
+<p>Vi är sex personer. Max Engellau grundade Kantljus, och William Eriksson och John-John Nilson är medgrundare. Du pratar alltid direkt med de som bygger, du får ett fast pris innan vi börjar och du äger allt vi gör åt dig. Vi har bland annat jobbat med Westra Security, Wahlströms och Teal Capital.</p>
+</div></div>
 </section>
 <section class="band" id="teamet">
 <div class="wrap">
 <div class="head">
 <div class="tag"><i class="dot"></i>Teamet</div>
-<h2>Vi som bygger din sajt.</h2>
+<h2>Vi som bygger åt dig.</h2>
 <p class="intro">Ett litet team där alla både bygger och pratar med kunderna. Max leder arbetet och är den du pratar med först.</p>
 </div>
 <div class="team">
@@ -1036,29 +1163,16 @@ body{font-size:16px}
 </div>
 </article>
 <div class="crew">
-<p class="crew-intro">De bygger sajterna, håller kontakten med kunderna och hjälper till när något ska ändras.</p>
+<p class="crew-intro">De bygger AI-systemen och sajterna, och håller kontakten med kunderna.</p>
 <ul class="swipe">
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">WE</span></span><span><b>William Eriksson</b><span class="t">Co-founder</span><a class="em" href="mailto:williameriksson@kantljus.se">williameriksson@kantljus.se</a></span></li>
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">JN</span></span><span><b>John-John Nilson</b><span class="t">Co-founder</span><a class="em" href="mailto:johnjohnnilson@kantljus.se">johnjohnnilson@kantljus.se</a></span></li>
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">DB</span></span><span><b>Douglas Bley</b><span class="t">Webbkonsult</span><a class="em" href="mailto:douglasbley@kantljus.se">douglasbley@kantljus.se</a></span></li>
-<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">BS</span></span><span><b>Benjamin Shaps</b><span class="t">Webbkonsult</span></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">WE</span></span><span><b>William Eriksson</b><span class="t">Co-founder, <span class="nw">AI-system</span></span><a class="em" href="mailto:williameriksson@kantljus.se">williameriksson@kantljus.se</a></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">JN</span></span><span><b>John-John Nilson</b><span class="t">Co-founder, hemsidor</span><a class="em" href="mailto:johnjohnnilson@kantljus.se">johnjohnnilson@kantljus.se</a></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">DB</span></span><span><b>Douglas Bley</b><span class="t">Hemsidor</span><a class="em" href="mailto:douglasbley@kantljus.se">douglasbley@kantljus.se</a></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">BS</span></span><span><b>Benjamin Shaps</b><span class="t">Kundkontakt</span></span></li>
+<li><span class="face" aria-hidden="true"><span class="orb"></span><span class="ini">JL</span></span><span><b>Jakob Lundberg</b><span class="t">Kundkontakt</span></span></li>
 </ul>
 </div>
 </div>
-</div>
-</section>
-<section class="band" id="process">
-<div class="wrap">
-<div class="head">
-<div class="tag"><i class="dot"></i>Process</div>
-<h2>Från första samtalet till en sajt som är live.</h2>
-</div>
-<ol class="steps" id="steps">
-<li class="step"><span class="orb"></span><span class="mono">Dag 1</span><h3>Samtal</h3><p>Vi pratar i 15 minuter om ditt företag och vad sajten ska göra. Efteråt får du ett fast pris.</p></li>
-<li class="step"><span class="orb"></span><span class="mono">Vecka 1</span><h3>Design</h3><p>Du ser det första utkastet på en riktig länk, inte i en pdf. Du säger vad du tycker, vi justerar.</p></li>
-<li class="step"><span class="orb"></span><span class="mono">Vecka 2</span><h3>Bygge</h3><p>Vi bygger klart, fyller på med dina texter och bilder och testar allt på mobil och dator.</p></li>
-<li class="step"><span class="orb"></span><span class="mono">Vecka 3</span><h3>Lansering</h3><p>Vi kopplar domänen, fixar Google och visar hur du uppdaterar själv. Sedan är du live.</p></li>
-</ol>
 </div>
 </section>
 <section class="band" id="fragor">
@@ -1068,19 +1182,20 @@ body{font-size:16px}
 <p>Hittar du inte svaret? Mejla <a href="mailto:hej@kantljus.se">hej@kantljus.se</a> så svarar vi.</p>
 </div>
 <div class="qa">
-<details><summary>Vad kostar en hemsida?<i></i></summary><p>Det beror på vad sidan ska göra, vilka funktioner den behöver och ungefär hur lång tid den tar att bygga. Boka ett gratis samtal, så går vi igenom det och du får ett fast pris innan vi börjar.</p></details>
-<details><summary>Har ni gjort hemsidor förut?<i></i></summary><p>Ja, vi har bland annat gjort hemsida åt Westra Security.</p></details>
-<details><summary>Kan jag ändra texter och bilder själv?<i></i></summary><p>Ja. Vi visar hur du gör när sajten är klar. Vill du hellre slippa fixar vi det åt dig med drift och ändringar.</p></details>
-<details><summary>Äger jag sajten?<i></i></summary><p>Ja. Domänen, koden och allt innehåll är ditt. Vill du byta byrå någon gång tar du med dig allt.</p></details>
-<details><summary>Hur lång tid tar det?<i></i></summary><p>Oftast två till tre veckor från första samtalet. Det går snabbast när texter och bilder finns på plats.</p></details>
-<details><summary>Jag har redan en hemsida. Kan ni göra om den?<i></i></summary><p>Ja, det gillar vi mest. Vi behåller det som fungerar och bygger om resten, och ser till att du inte tappar din plats på Google.</p></details>
-<details><summary>Gör ni sökordsoptimering (SEO)?<i></i></summary><p>Ja. Grunderna ingår alltid: en snabb sajt, rätt sökord i rubriker och texter, beskrivningar som syns på Google och hjälp att sätta upp din företagsprofil på Google Maps.</p></details>
+<details><summary>Vad kan ni bygga åt mig?<i></i></summary><p>Ett färdigt AI-system för det som tar tid hos just dig. Det kan vara kundservice och bokning, offerter, mejl och fakturor eller rapporter. Berätta hur du jobbar, så säger vi vad som går och vad det kostar.</p></details>
+<details><summary>Vad händer om systemet gör fel?<i></i></summary><p>Vi bestämmer tillsammans vad systemet får göra. I början följer vi upp allt och rättar det som blir fel, och när det är osäkert lämnar det över till dig.</p></details>
+<details><summary>Vad kostar det?<i></i></summary><p>Det beror på vad det ska göra och vad det ska kopplas till. Boka ett gratis samtal, så går vi igenom det och du får ett fast pris innan vi börjar.</p></details>
+<details><summary>Har ni gjort det här förut?<i></i></summary><p>Ja. Vi har bland annat jobbat med Westra Security, Wahlströms och Teal Capital, och bygger nu AI-system åt småföretag i Stockholm.</p></details>
+<details><summary>Äger jag systemet?<i></i></summary><p>Ja. Koden, datan och inställningarna är dina. Vill du byta byrå någon gång tar du med dig allt.</p></details>
+<details><summary>Hur lång tid tar det?<i></i></summary><p>Oftast två till tre veckor från första samtalet till ett system som fungerar.</p></details>
+<details><summary>Måste jag byta program?<i></i></summary><p>Nej. Vi kopplar systemet till det du redan använder, som kalender, mejl, Fortnox eller Shopify.</p></details>
+<details><summary>Kan jag köpa bara en hemsida?<i></i></summary><p>Ja. Vi bygger hemsidor och webbshoppar även utan AI, och kan lägga till ett AI-system senare om du vill.</p></details>
 </div>
 </div>
 </section>
 <section class="band om-cta">
 <div class="wrap">
-<div class="cta-band"><div><h2>Redo att synas?</h2><p>Boka ett gratis samtal så går vi igenom vad du behöver och ger dig ett pris.</p></div><div class="acts"><a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a></div></div>
+<div class="cta-band"><div><h2>Vad tar tid hos dig?</h2><p>Boka ett gratis samtal så går vi igenom vad du behöver och ger dig ett fast pris.</p></div><div class="acts"><a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a></div></div>
 </div>
 </section>
 </div>
@@ -1090,12 +1205,12 @@ body{font-size:16px}
 <div class="wrap">
 <svg class="giant" viewBox="13 14 372 88" role="img" aria-label="Kantljus" data-lit><use class="b" href="#wm"/><use class="f" href="#wm"/></svg>
 <div class="cols">
-<div class="about"><b>Kantljus</b><span>En liten webbyrå i Stockholm. Vi bygger hemsidor åt småföretag som är bättre än sin nuvarande sajt.</span></div>
-<div class="c2"><b>Sajten</b><a href="#fore-efter">Före &amp; efter</a><a href="#tjanster">Tjänster</a><a href="#teamet">Teamet</a><a href="#priser">Priser</a><a href="#process">Process</a><a href="#fragor">Frågor</a></div>
+<div class="about"><b>Kantljus</b><span>En liten byrå i Stockholm. Vi bygger färdiga AI-system åt småföretag, och hemsidor när det behövs.</span></div>
+<div class="c2"><b>Sajten</b><a href="#ai-system">AI-system</a><a href="#teamet">Teamet</a><a href="#priser">Priser</a><a href="#fragor">Frågor</a></div>
 <div class="c3"><b>Kontakt</b><a href="mailto:hej@kantljus.se">hej@kantljus.se</a><a href="tel:+46709399896" class="nowrap">070-939 98 96</a><a href="#boka">Boka samtal</a></div>
 <div class="c4"><b>Stockholm</b><span class="mono"><span class="clock">--:--</span> lokal tid</span></div>
 </div>
-<div class="base"><span>© <span id="year">2026</span> Kantljus</span><span>Byggd av oss, såklart.</span><a href="admin.html" rel="nofollow">Logga in som admin</a><button class="totop" type="button">Till toppen ↑</button></div>
+<div class="base"><span>© <span id="year">2026</span> Kantljus · Stockholm</span><span class="legal-links"><a href="#integritet">Integritetspolicy</a><a href="#villkor">Allmänna villkor</a><a href="#cookies">Cookies</a></span><span class="base-r"><a class="admin-btn" href="/admin" rel="nofollow"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Admin</a><button class="totop" type="button">Till toppen ↑</button></span></div>
 </div>
 </footer>
 <div class="wipe" id="wipe" aria-hidden="true"></div>
@@ -1339,7 +1454,7 @@ summarize();
 const wipe = document.getElementById('wipe');
 const pages = [...document.querySelectorAll('[data-view]')];
 const names = pages.map(p => p.dataset.view);
-const titles = { home: 'Kantljus webbyrå', om: 'Om oss | Kantljus', boka: 'Boka samtal | Kantljus', exempel: 'Exempel: Hörnets Bageri | Kantljus' };
+const titles = { home: 'Kantljus | AI-system för småföretag', om: 'Om oss | Kantljus', integritet: 'Integritetspolicy | Kantljus', villkor: 'Allmänna villkor | Kantljus', 'ai-system': 'AI-system | Kantljus', priser: 'Priser | Kantljus', boka: 'Boka samtal | Kantljus', exempel: 'Exempel: Hörnets Bageri | Kantljus' };
 let current = 'home', homeY = 0, byClick = false, point = null, pending = null, canBack = false, busy = false;
 function target(hash) {
   const id = decodeURIComponent(hash.replace(/^#/, ''));
