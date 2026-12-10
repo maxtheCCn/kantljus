@@ -372,11 +372,8 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--kall);outline
 .legal-body ul{margin:0 0 12px;padding-left:1.2em;display:grid;gap:8px;list-style:disc}
 .legal-body b{color:var(--ink);font-weight:500}
 
-/* sidfot: jätteordmärket, den orange kopian följer ljuset */
-.foot{border-top:1px solid var(--line);padding-top:clamp(40px,calc(5vw / var(--z)),72px);overflow:hidden}
-.giant{display:block;width:100%;height:auto;overflow:visible}
-.giant .b{fill:var(--glod);transform:translate(calc(var(--rx)*2.6px),calc(var(--ry)*2.6px))}
-.giant .f{fill:var(--ink)}
+/* sidfot */
+.foot{border-top:1px solid var(--line);overflow:hidden}
 .cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding-block:clamp(32px,calc(4vw / var(--z)),56px) 26px;color:var(--mute);font-size:15px}
 .cols>div{display:grid;gap:8px;align-content:start}
 .cols .about{grid-column:1/span 4;max-width:24em}
@@ -515,7 +512,7 @@ body{font-size:16px}
 .bk-nav .btn{flex:1 1 auto}
 .endrow .btn{flex:1 1 100%}
 .nextlink .go{width:44px;height:44px}
-.foot{padding-top:36px}
+.foot{padding-top:12px}
 .cols{grid-template-columns:1fr;gap:14px;padding-block:24px 18px;font-size:14.5px}
 .cols .c2{display:none}
 .cols .c3{display:flex;flex-wrap:wrap;gap:4px 18px}
@@ -1024,7 +1021,6 @@ body{font-size:16px}
 
 <footer class="foot">
 <div class="wrap">
-<svg class="giant" viewBox="13 14 372 88" role="img" aria-label="Kantljus" data-lit><use class="b" href="#wm"/><use class="f" href="#wm"/></svg>
 <div class="cols">
 <div class="about"><b>Kantljus</b><span>En liten byrå i Stockholm. Vi designar hemsidor och bygger AI-tjänster och automationer åt småföretag.</span></div>
 <div class="c2"><b>Sajten</b><a href="#hemsidor">Hemsidor</a><a href="#ai-system">AI-system</a><a href="#priser">Priser</a><a href="#om">Om oss</a><a href="#fragor">Frågor</a></div>
