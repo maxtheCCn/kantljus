@@ -56,8 +56,12 @@ ul,ol{padding:0;list-style:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:500 16px/1 var(--sans);white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:box-shadow .25s,border-color .25s,background-position .5s,transform .25s}
 .btn svg{width:16px;height:16px;flex:none;transition:transform .25s}
 .btn:hover svg{transform:translateX(3px)}
-.pri{background:linear-gradient(120deg,#ffc061 0%,#ff7a2c 38%,#ff4a1c 72%,#e8341a 100%) 0 0/180% 100%;color:#1a0802;font-weight:600;box-shadow:inset 0 1px 0 rgb(255 236 205 / .6),inset 0 -1px 0 rgb(120 20 0 / .35),0 0 0 1px rgb(255 140 70 / .35),0 10px 30px -12px rgb(255 90 31 / .8)}
-.pri:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgb(255 236 205 / .7),inset 0 -1px 0 rgb(120 20 0 / .35),0 0 0 1px rgb(255 160 90 / .5),0 14px 38px -10px rgb(255 90 31 / .95)}
+/* huvudknappen: mörk, kanten går från kall till orange och vänder den orange sidan mot lampan */
+@property --hl{syntax:"<percentage>";inherits:false;initial-value:45%}
+@property --fill{syntax:"<color>";inherits:false;initial-value:#17171a}
+.pri{--hl:45%;--fill:var(--s1);color:var(--ink);font-weight:600;border:1.5px solid transparent;background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(75deg,color-mix(in srgb,var(--kall) 30%,var(--line)) 0%,var(--line) var(--hl),var(--glod) 100%) border-box;transition:--hl .45s var(--ease),--fill .3s,transform .25s}
+@supports (rotate:atan2(1,1)){.pri{background:linear-gradient(var(--fill),var(--fill)) padding-box,linear-gradient(atan2(var(--rx),calc(var(--ry) * -1)),color-mix(in srgb,var(--kall) 30%,var(--line)) 0%,var(--line) var(--hl),var(--glod) 100%) border-box}}
+.pri:hover{--hl:16%;--fill:var(--s2);transform:translateY(-1px)}
 .ghost{border-color:var(--line2);color:var(--ink);background:transparent}
 .ghost:hover{border-color:var(--ink);box-shadow:3px 0 0 0 var(--glod)}
 .pill{display:inline-block;font:500 13px/1 var(--sans);color:var(--glod);border:1px solid var(--glod);border-radius:999px;padding:6px 11px}
@@ -1044,7 +1048,7 @@ let current = '';
    Varje synligt [data-lit] räknar ut riktningen till lampan och får --rx/--ry, mjukt med lerp 0,12. */
 let px = innerWidth * 1.15, py = innerHeight * .25, mouse = false;
 addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { px = e.clientX; py = e.clientY; mouse = true; } }, { passive: true });
-const lit = [...document.querySelectorAll('[data-lit]')].map(el => ({ el, x: 1, y: -.18, vis: false }));
+const lit = [...document.querySelectorAll('[data-lit],.btn.pri')].map(el => ({ el, x: 1, y: -.18, vis: false }));
 const visObs = new IntersectionObserver(es => { for (const e of es) { const o = lit.find(l => l.el === e.target); if (o) o.vis = e.isIntersecting; } });
 lit.forEach(o => visObs.observe(o.el));
 let gx = 1, gy = -.18;
