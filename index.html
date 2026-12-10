@@ -93,30 +93,31 @@ ul,ol{padding:0;list-style:none}
 body.open{overflow:hidden}
 .open .nav{background:var(--bg);transform:none}
 
-/* hero: tre orbar på olika djup, enorm rubrik nere till vänster */
-.hero{position:relative;min-height:max(660px,min(calc(100svh / var(--z)),980px));display:flex;flex-direction:column;padding-top:72px;overflow:hidden}
-.stage{position:absolute;inset:0;pointer-events:none}
-.o1{width:clamp(300px,calc(43vw / var(--z)),720px);right:clamp(24px,calc(7vw / var(--z)),140px);top:clamp(96px,calc(13vh / var(--z)),150px);--rim:clamp(5px,calc(.62vw / var(--z)),10px);transform:translateY(calc(var(--sy,0)*.18px))}
-.o2{width:clamp(80px,calc(10.5vw / var(--z)),176px);left:45%;top:15%;--rim:clamp(2.5px,calc(.3vw / var(--z)),4px);z-index:1;transform:translateY(calc(var(--sy,0)*.32px))}
-.o3{width:clamp(22px,calc(2.4vw / var(--z)),40px);left:11%;top:23%;--rim:1.6px;transform:translateY(calc(var(--sy,0)*.5px))}
-.hero>.wrap{width:100%}
-.hero-main{position:relative;margin-top:auto;padding-bottom:28px}
-.hero h1{font:600 clamp(52px,calc(10.4vw / var(--z)),184px)/.88 var(--sans);letter-spacing:-.055em;text-shadow:calc(var(--rx)*.019em*var(--on)) calc(var(--ry)*.019em*var(--on)) 0 var(--glod)}
-.line{display:block;padding:.04em .06em .08em 0;margin-bottom:-.06em}
-.hero-foot{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;padding-block:28px 40px;border-top:1px solid var(--line)}
-.lead{grid-column:1/span 5;font-size:clamp(18px,calc(1.45vw / var(--z)),21px);line-height:1.5;max-width:30em;text-wrap:pretty}
-.ctas{grid-column:6/span 5;display:flex;flex-wrap:wrap;gap:12px}
-.ring-s{display:none}
-.meta{grid-column:11/-1;display:grid;gap:6px;justify-items:end;color:var(--mute)}
-.meta li{display:flex;align-items:center;gap:10px}
+/* hero: en förmörkelse. En stor mörk kropp mitt i bild, kanten glöder mot pekaren,
+   en liten måne går runt den. Rubriken ligger över kroppen. */
+.hero{--W:min(calc(74svh / var(--z)),calc(58vw / var(--z)),860px);--fs:clamp(56px,calc(8.2vw / var(--z)),160px);position:relative;min-height:max(700px,min(calc(100svh / var(--z)),1120px));display:flex;flex-direction:column;padding-top:72px;overflow:hidden;text-align:center}
+.ecl{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:calc(var(--W) + 48px);padding:24px var(--pad)}
+.ecl-orb{position:absolute;left:50%;top:50%;width:var(--W);aspect-ratio:1;translate:-50% -50%;pointer-events:none}
+.sun{inset:0;width:100%;--rim:clamp(6px,calc(.62vw / var(--z)),11px)}
+.orbit{position:absolute;left:50%;top:50%;width:118%;aspect-ratio:1;translate:-50% -50%;animation:spin 90s linear infinite}
+.moon{left:50%;top:0;width:6.4%;translate:-50% -50%;--rim:2.5px;animation:spin 90s linear infinite reverse}
+@keyframes spin{to{rotate:1turn}}
+.dust{width:clamp(16px,calc(1.7vw / var(--z)),28px);left:11%;top:26%;--rim:1.6px;pointer-events:none;transform:translateY(calc(var(--sy,0)*.4px))}
+.hero h1{position:relative;font:600 var(--fs)/.88 var(--sans);letter-spacing:-.055em;text-shadow:calc(var(--rx)*.019em*var(--on)) calc(var(--ry)*.019em*var(--on)) 0 var(--glod)}
+.line{display:block;padding:.04em .06em .08em;margin-bottom:-.06em}
+.hero-sub{position:relative;display:grid;justify-items:center;gap:22px;margin-top:clamp(20px,calc(2.2vw / var(--z)),34px)}
+.lead{font-size:clamp(18px,calc(1.4vw / var(--z)),21px);line-height:1.5;max-width:31em;text-wrap:balance}
+.ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.short{display:none}
+.hero-foot{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 32px;padding-block:18px 24px;border-top:1px solid var(--line);text-align:left}
+.refs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.refs .mono{color:var(--mute);margin-right:6px}
+.refs b{font:600 clamp(16px,calc(1.3vw / var(--z)),19px)/1.2 var(--sans);letter-spacing:-.02em}
+.refs b:nth-of-type(2){color:var(--mute)}
+.refs .dot{font-size:9px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--mute)}
+.meta li{display:flex;align-items:center;gap:9px}
 .meta .dot{font-size:11px}
-
-/* ticker */
-.ticker{border-block:1px solid var(--line);overflow:hidden;padding-block:clamp(12px,calc(1.6vw / var(--z)),22px);user-select:none}
-.track{display:flex;width:max-content;animation:tick 42s linear infinite}
-.track span{display:inline-flex;align-items:center;gap:.42em;padding-right:.42em;font:600 clamp(30px,calc(4.6vw / var(--z)),72px)/1.05 var(--sans);letter-spacing:-.045em;white-space:nowrap}
-.track .alt{color:var(--dim)}
-@keyframes tick{to{transform:translateX(-50%)}}
 
 /* sektioner */
 .band{position:relative;padding-block:clamp(52px,calc(6vw / var(--z)),100px)}
@@ -143,31 +144,59 @@ body.open{overflow:hidden}
 .cards>a:hover .pic img{transform:scale(1.05) rotate(-2deg);filter:brightness(1.15)}
 .cards.shots>a{min-height:0}
 
-/* företag vi jobbat med */
-.refs{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;margin-top:clamp(22px,calc(2.4vw / var(--z)),34px)}
-.refs .mono{color:var(--mute)}
-.refs p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font:600 clamp(20px,calc(1.9vw / var(--z)),28px)/1.2 var(--sans);letter-spacing:-.03em}
-.refs p span:nth-of-type(2){color:var(--mute)}
-.refs .dot{font-size:12px}
-
-/* kontakt */
-.contact{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:center}
-.contact h2{grid-column:1/span 5;font:600 clamp(40px,calc(4.8vw / var(--z)),78px)/.95 var(--sans);letter-spacing:-.05em;text-wrap:balance}
-.gocard{grid-column:6/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,calc(2vw / var(--z)),24px);padding:clamp(20px,calc(2.4vw / var(--z)),32px);background:var(--s1);border:1px solid var(--line2);transition:border-color .3s,box-shadow .3s}
-.gocard:hover,.gocard:focus-visible{border-color:var(--glod);box-shadow:inset -3px 0 0 0 var(--glod)}
 .face{position:relative;width:64px;aspect-ratio:1;display:grid;place-items:center;flex:none}
 .face .orb{inset:0;width:100%;--rim:2.5px}
-.gocard .face{width:clamp(44px,calc(4vw / var(--z)),60px)}
-.gocard .face .orb{--rim:3px}
-.gocard b{display:block;font:600 clamp(22px,calc(2.2vw / var(--z)),32px)/1.05 var(--sans);letter-spacing:-.04em}
-.gocard .s{display:block;color:var(--mute);margin-top:6px;font-size:15.5px}
-.gocard .go{width:52px;height:52px}
-.gocard:hover .go{border-color:var(--glod);color:var(--ink);box-shadow:3px 0 0 0 var(--glod)}
-.ways{grid-column:6/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:clamp(20px,calc(2.2vw / var(--z)),30px)}
-.ways>div{display:grid;gap:6px;align-content:start;justify-items:start;border-top:1px solid var(--line);padding-top:14px}
-.ways .mono{color:var(--mute)}
-.mail{font:600 clamp(18px,calc(1.6vw / var(--z)),24px)/1.1 var(--sans);letter-spacing:-.03em;border-bottom:2px solid var(--line2);padding-bottom:5px;transition:border-color .25s,text-shadow .25s}
-.mail:hover{border-color:var(--glod);text-shadow:calc(var(--rx)*.03em) calc(var(--ry)*.03em) 0 var(--glod)}
+
+/* två produkter bredvid varandra: hemsidor och AI. Raka hörn och delade hårlinjer som korten. */
+.duo-band{padding-block:clamp(36px,calc(3.6vw / var(--z)),56px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line)}
+.prod{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:clamp(24px,calc(2.6vw / var(--z)),40px);min-height:clamp(460px,calc(33vw / var(--z)),600px);transition:background .3s,box-shadow .3s}
+.prod+.prod{border-left:1px solid var(--line)}
+.prod:hover,.prod:focus-visible{background:var(--s1);box-shadow:inset 3px 0 0 0 var(--glod)}
+.ptop{display:flex;justify-content:space-between;align-items:center;color:var(--mute)}
+.ptop b{color:var(--dim);font-weight:400;margin-right:10px}
+.prod:hover .go,.prod:focus-visible .go{border-color:var(--glod);color:var(--ink);box-shadow:3px 0 0 0 var(--glod)}
+.vis{position:relative;display:grid;place-items:center;min-height:0}
+.ptxt{display:grid;gap:12px;justify-items:start}
+.prod h2{font:600 clamp(32px,calc(3.3vw / var(--z)),56px)/1 var(--sans);letter-spacing:-.045em;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.prod:hover h2,.prod:focus-visible h2{transform:translateX(8px)}
+.ptxt p{color:var(--mute);max-width:30em;text-wrap:pretty}
+.ptxt .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+
+/* stilleben: telefonen, lådan och visitkorten. Glider isär när man pekar på kortet. */
+.still{position:relative;width:min(100%,420px);aspect-ratio:4/3}
+.still img{position:absolute;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
+.still .s-box{width:54%;left:-3%;top:34%}
+.still .s-card{width:52%;right:-4%;top:40%}
+.still .s-phone{width:66%;left:17%;top:-2%}
+.prod:hover .s-box{transform:translate(-5%,3%) rotate(-3deg)}
+.prod:hover .s-card{transform:translate(5%,4%) rotate(3deg)}
+.prod:hover .s-phone{transform:translateY(-5%) rotate(-2deg);filter:brightness(1.12)}
+
+/* nätet: AI i mitten, kopplat till programmen du redan använder. Prickarna är data som går fram och tillbaka. */
+.net{position:relative;width:min(100%,400px);aspect-ratio:4/3}
+.net svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.net line{stroke:var(--line2);stroke-width:1;vector-effect:non-scaling-stroke}
+.net circle{fill:var(--glod)}
+.node{position:absolute;width:9%;aspect-ratio:1;translate:-50% -50%}
+.node .orb{inset:0;width:100%;--rim:2px}
+.node .mono{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% 0;white-space:nowrap;color:var(--mute);font-size:12px}
+.node.hub{width:27%}
+.hub .orb{--rim:clamp(3px,calc(.3vw / var(--z)),5px);transition:--rim .4s}
+.prod:hover .hub .orb{--rim:clamp(5px,calc(.5vw / var(--z)),8px)}
+.hub .ini{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(24px,calc(2.6vw / var(--z)),42px)/1 var(--sans);letter-spacing:-.04em}
+
+/* sista ordet: en horisont längst ner, ljuset ligger på kanten */
+.finale{--hz:clamp(84px,calc(8.4vw / var(--z)),150px);position:relative;overflow:hidden;text-align:center;padding-block:clamp(52px,calc(5vw / var(--z)),88px) calc(var(--hz) + clamp(28px,calc(3vw / var(--z)),48px));border-top:1px solid var(--line)}
+.finale .tag{justify-content:center;margin-bottom:18px}
+.finale h2{position:relative;font:600 clamp(44px,calc(6vw / var(--z)),104px)/.95 var(--sans);letter-spacing:-.05em;text-wrap:balance}
+.steps{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 0;margin:clamp(22px,calc(2.4vw / var(--z)),36px) 0 clamp(24px,calc(2.6vw / var(--z)),40px);color:var(--mute)}
+.steps li{display:flex;align-items:center;gap:9px}
+.steps li+li::before{content:"";width:clamp(22px,calc(3vw / var(--z)),56px);height:1px;background:var(--line2);margin-inline:6px 8px}
+.steps b{color:var(--dim);font-weight:400}
+.finale .ctas{position:relative}
+.horizon{left:50%;top:calc(100% - var(--hz));width:max(1500px,calc(150vw / var(--z)));translate:-50% 0;--rim:clamp(4px,calc(.5vw / var(--z)),8px);pointer-events:none}
+.finale::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--hz) * .72);background:linear-gradient(rgb(12 12 13 / 0),var(--bg));pointer-events:none}
 
 /* undersidor */
 .page{position:relative;padding-block:clamp(96px,calc(8vw / var(--z)),124px) clamp(26px,calc(3vw / var(--z)),44px);overflow:hidden}
@@ -373,9 +402,11 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--kall);outline
 /* intro: ljuset tänds långsamt, rubriken stiger upp */
 .js .hero h1 .line>span{display:inline-block;animation:rise 1.1s var(--ease) both}
 .js .hero h1 .line:nth-child(2)>span{animation-delay:.12s}
-.js .hero .orb{animation:light 2.2s cubic-bezier(.3,.1,.2,1) .2s both}
-.js .hero h1{animation:light 2.2s cubic-bezier(.3,.1,.2,1) .3s both}
-.js .hero-foot{animation:fade .9s ease .45s both}
+.js .sun,.js .dust{animation:light 2.6s cubic-bezier(.3,.1,.2,1) .15s both}
+.js .moon{animation:spin 90s linear infinite reverse,fadein 1.6s ease 1.2s both}
+.js .hero h1{animation:light 2.2s cubic-bezier(.3,.1,.2,1) .35s both}
+.js .hero-sub{animation:fade .9s ease .45s both}
+.js .hero-foot{animation:fadein 1s ease .8s both}
 .js .nav .wrap{animation:fadein 1s ease .5s both}
 @keyframes rise{from{transform:translateY(.5em);opacity:0}to{transform:none;opacity:1}}
 @keyframes light{from{--on:0}to{--on:1}}
@@ -385,9 +416,6 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--kall);outline
 @media (max-width:1100px){
 .links{gap:20px}
 .links a:nth-child(n+5){display:none}
-.lead{grid-column:1/span 6}
-.ctas{grid-column:7/-1;justify-content:flex-end}
-.meta{display:none}
 .cards,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cards>a:nth-child(3),.plans>.plan:nth-child(3){border-left:0}
 .cards>a:nth-child(n+3),.plans>.plan:nth-child(n+3){border-top:1px solid var(--line)}
@@ -396,23 +424,12 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--kall);outline
 .links,.nav .wrap>.btn{display:none}
 .menu-btn{display:inline-flex}
 .nav .wrap{height:64px}
-.hero{min-height:0;padding-top:64px}
-.stage{position:relative;height:clamp(232px,62vw,460px)}
-.o1{width:min(60vw,440px);right:var(--pad);top:14px}
-.o2{width:min(18vw,130px);left:var(--pad);top:20%}
-.o3{left:46%;top:6%}
-.o1,.o2,.o3{transform:none}
-.hero-main{margin-top:calc(clamp(232px,62vw,460px)*-.22);padding-bottom:20px}
-.hero h1{font-size:clamp(38px,12.2vw,96px)}
-.hero-foot{grid-template-columns:1fr;gap:18px;padding-block:20px 28px}
-.lead,.ctas{grid-column:1/-1}
-.ctas{justify-content:flex-start;gap:10px}
-.meta{display:flex;grid-column:1/-1;flex-wrap:wrap;gap:4px 16px}
+.hero{padding-top:64px;--W:min(calc(70svh / var(--z)),76vw,860px)}
+.lead{max-width:25em}
+.meta{display:none}
 .head{grid-template-columns:1fr;gap:12px}
 .head .tag,.head h2{grid-column:1/-1}
 .head .tag{padding-top:0}
-.contact h2,.gocard,.ways{grid-column:1/-1}
-.contact h2{margin-bottom:22px}
 .row4{grid-template-columns:1fr;gap:12px;padding:18px}
 .row4 h3,.row4 ul{grid-column:1/-1}
 .trio{grid-template-columns:1fr;gap:16px}
@@ -437,9 +454,42 @@ input:focus-visible,textarea:focus-visible{outline:2px solid var(--kall);outline
 @media (max-width:600px){
 body{font-size:16px}
 .btn{padding:0 18px}
-.ring-l{display:none}
-.ring-s{display:inline}
+.long{display:none}
+.short{display:inline}
+.hero{--W:82vw;--fs:11.8vw;min-height:0}
+.orbit{width:112%}
+.ecl{display:block;flex:none;min-height:0;padding:20px var(--pad) 0}
+.ecl-orb{top:20px;translate:-50% 0}
+.dust{left:5%;top:4px;transform:none}
+.hero h1{margin-top:calc(var(--W) / 2 - var(--fs) * .94)}
+.hero-sub{margin-top:calc(var(--W) / 2 - var(--fs) * .94 + 22px);gap:18px}
 .lead{font-size:17px}
+.hero-foot{margin-top:26px;padding-block:14px 18px}
+.refs{gap:2px 10px}
+.refs .mono{flex-basis:100%;font-size:12px}
+.refs b{font-size:16px}
+.duo-band{padding-block:28px 40px}
+.duo{grid-template-columns:1fr}
+.prod+.prod{border-left:0;border-top:1px solid var(--line)}
+.prod{min-height:0}
+.prod{grid-template-columns:minmax(0,1fr) 36%;grid-template-rows:auto auto auto;gap:4px 14px;padding:18px}
+.ptop{grid-column:1;grid-row:1}
+.ptop .go{display:none}
+.vis{grid-column:2;grid-row:1/3;padding:0;align-self:center}
+.ptxt{display:contents}
+.prod h2{grid-column:1;grid-row:2;align-self:start;font-size:30px;margin-top:4px}
+.ptxt p{grid-column:1/-1;font-size:15px;line-height:1.45;margin-top:10px}
+.ptxt .chips{grid-column:1/-1;gap:6px;margin-top:10px}
+.ptxt .chips li{font-size:13px;padding:5px 11px}
+.ptxt .chips li:nth-child(4){display:none}
+.prod:hover h2{transform:none}
+.node .mono{display:none}
+.hub .ini{font-size:17px}
+.finale{--hz:64px;padding-top:48px}
+.finale .tag{margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:8px 22px;margin:20px 0 24px}
+.steps li+li::before{display:none}
+.horizon{width:290vw}
 .band{padding-block:44px}
 .cards>a{min-height:0;padding:16px 16px 18px;gap:8px}
 .ci .orb{width:24px}
@@ -449,12 +499,6 @@ body{font-size:16px}
 .cards p{font-size:14px;line-height:1.45}
 .cards>a:hover h3{transform:none}
 .cards.shots .pic{width:64%;margin:0}
-.refs{flex-direction:column;gap:6px}
-.refs p{font-size:19px;gap:4px 12px}
-.gocard{grid-template-columns:minmax(0,1fr) auto;padding:18px}
-.gocard .face{display:none}
-.gocard .go{width:44px;height:44px}
-.ways{gap:14px}
 .opts,.fields{grid-template-columns:1fr}
 .plans{grid-template-columns:1fr}
 .plans>.plan{border-left:0!important}
@@ -522,53 +566,77 @@ body{font-size:16px}
 <main id="main">
 <div class="pv" data-view="home">
 <section class="hero" id="top">
-<div class="stage" aria-hidden="true">
-<span class="orb o1" data-lit></span>
-<span class="orb o2" data-lit></span>
-<span class="orb o3" data-lit></span>
-</div>
-<div class="hero-main wrap">
+<div class="ecl">
+<div class="ecl-orb" aria-hidden="true"><span class="orb sun" data-lit></span><span class="orbit"><span class="orb moon" data-lit></span></span></div>
+<span class="orb dust" data-lit aria-hidden="true"></span>
 <h1 data-lit><span class="line"><span>Hemsidor och AI</span></span><span class="line"><span>för ditt företag.</span></span></h1>
+<div class="hero-sub">
+<p class="lead">Vi designar hemsidor och bygger <span class="nw">AI-tjänster</span> och automationer åt ditt företag. Fast pris efter ett gratis samtal.</p>
+<div class="ctas">
+<a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a>
+<a class="btn ghost" href="tel:+46709399896" aria-label="Ring 070-939 98 96"><span class="long">Ring 070-939 98 96</span><span class="short">Ring oss</span></a>
+</div>
+</div>
 </div>
 <div class="wrap">
 <div class="hero-foot">
-<p class="lead">Vi designar hemsidor och bygger AI-tjänster och automationer åt ditt företag. Fast pris efter ett gratis samtal.</p>
-<div class="ctas">
-<a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a>
-<a class="btn ghost" href="tel:+46709399896" aria-label="Ring 070-939 98 96"><span class="ring-l">Ring 070-939 98 96</span><span class="ring-s">Ring oss</span></a>
-</div>
+<p class="refs"><span class="mono">Företag vi jobbat med</span><b>Westra Security</b><i class="dot" aria-hidden="true"></i><b>Wahlströms</b><i class="dot" aria-hidden="true"></i><b>Teal Capital</b></p>
 <ul class="meta mono" aria-label="Så jobbar vi"><li><i class="dot"></i>Gratis samtal</li><li><i class="dot"></i>Fast pris</li><li><i class="dot"></i>Du äger allt</li></ul>
 </div>
 </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-<div class="track" id="track">
-<span>Hemsidor <i class="dot"></i></span><span class="alt">webbshoppar <i class="dot"></i></span><span>AI-tjänster <i class="dot"></i></span><span class="alt">automationer <i class="dot"></i></span><span>Fast pris <i class="dot"></i></span><span class="alt">du äger allt <i class="dot"></i></span>
-<span>Hemsidor <i class="dot"></i></span><span class="alt">webbshoppar <i class="dot"></i></span><span>AI-tjänster <i class="dot"></i></span><span class="alt">automationer <i class="dot"></i></span><span>Fast pris <i class="dot"></i></span><span class="alt">du äger allt <i class="dot"></i></span>
-</div>
-</div>
-
-<section class="band" id="tjanster">
+<section class="band duo-band" id="tjanster">
 <div class="wrap">
-<div class="head"><div class="tag"><i class="dot"></i>Det här gör vi</div><h2 class="rim" data-lit>Hemsidor som syns. AI som jobbar.</h2></div>
-<div class="cards">
-<a href="#hemsidor"><span class="ci"><span class="orb" data-lit aria-hidden="true"></span><span class="mono">01</span></span><h3>Hemsidor<svg aria-hidden="true"><use href="#arr"/></svg></h3><p>Design och bygge, för mobilen och Google.</p></a>
-<a href="#hemsidor"><span class="ci"><span class="orb" data-lit aria-hidden="true"></span><span class="mono">02</span></span><h3>Webbshoppar<svg aria-hidden="true"><use href="#arr"/></svg></h3><p>Sälj på nätet, med kort och Klarna.</p></a>
-<a href="#ai-system"><span class="ci"><span class="orb" data-lit aria-hidden="true"></span><span class="mono">03</span></span><h3>AI-tjänster<svg aria-hidden="true"><use href="#arr"/></svg></h3><p>Receptionist, bokning och offerter.</p></a>
-<a href="#ai-system"><span class="ci"><span class="orb" data-lit aria-hidden="true"></span><span class="mono">04</span></span><h3>Automationer<svg aria-hidden="true"><use href="#arr"/></svg></h3><p>Mejl och fakturor till rätt program.</p></a>
+<div class="duo">
+<a class="prod" href="#hemsidor">
+<div class="ptop mono"><span><b>01</b>Hemsidor</span><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></div>
+<div class="vis" aria-hidden="true"><div class="still">
+<img class="s-box" src="img/tj-webbshop.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
+<img class="s-card" src="img/tj-logga.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
+<img class="s-phone" src="img/tj-hemsida.webp" width="1000" height="750" alt="" loading="lazy" decoding="async">
+</div></div>
+<div class="ptxt">
+<h2 class="rim" data-lit>Hemsidor som syns.</h2>
+<p>Design, texter och bygge. Byggd för mobilen och för att synas på Google.</p>
+<ul class="chips"><li>Hemsida</li><li>Webbshop</li><li>Logga och profil</li><li>Drift</li></ul>
 </div>
-<div class="refs"><span class="mono">Företag vi jobbat med</span><p><span>Westra Security</span><i class="dot" aria-hidden="true"></i><span>Wahlströms</span><i class="dot" aria-hidden="true"></i><span>Teal Capital</span></p></div>
+</a>
+<a class="prod" href="#ai-system">
+<div class="ptop mono"><span><b>02</b>AI-system</span><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></div>
+<div class="vis" aria-hidden="true"><div class="net">
+<svg viewBox="0 0 400 300">
+<line x1="200" y1="150" x2="62" y2="64"/><line x1="200" y1="150" x2="338" y2="58"/><line x1="200" y1="150" x2="56" y2="236"/><line x1="200" y1="150" x2="344" y2="242"/>
+<circle r="3"><animateMotion dur="2.6s" repeatCount="indefinite" path="M62 64L200 150"/></circle>
+<circle r="3"><animateMotion dur="2.6s" begin="-1.3s" repeatCount="indefinite" path="M200 150L338 58"/></circle>
+<circle r="3"><animateMotion dur="3.2s" begin="-.6s" repeatCount="indefinite" path="M56 236L200 150"/></circle>
+<circle r="3"><animateMotion dur="3.2s" begin="-2.2s" repeatCount="indefinite" path="M200 150L344 242"/></circle>
+</svg>
+<span class="node" style="left:15.5%;top:21.3%"><span class="orb" data-lit></span><span class="mono">Kalender</span></span>
+<span class="node" style="left:84.5%;top:19.3%"><span class="orb" data-lit></span><span class="mono">Mejl</span></span>
+<span class="node" style="left:14%;top:78.7%"><span class="orb" data-lit></span><span class="mono">Fortnox</span></span>
+<span class="node" style="left:86%;top:80.7%"><span class="orb" data-lit></span><span class="mono">Shopify</span></span>
+<span class="node hub" style="left:50%;top:50%"><span class="orb" data-lit></span><span class="ini">AI</span></span>
+</div></div>
+<div class="ptxt">
+<h2 class="rim" data-lit>AI som jobbar.</h2>
+<p>AI-tjänster och automationer för det som tar tid, kopplade till det du redan använder.</p>
+<ul class="chips"><li>AI-receptionist</li><li>Automationer</li><li>Offerter</li><li>Mejl och fakturor</li></ul>
+</div>
+</a>
+</div>
 </div>
 </section>
 
-<section class="band" id="kontakt">
-<div class="wrap contact">
+<section class="finale" id="kontakt">
+<span class="orb horizon" data-lit aria-hidden="true"></span>
+<div class="wrap">
+<div class="tag"><i class="dot"></i>Kom igång</div>
 <h2 class="rim" data-lit>Berätta vad du behöver.</h2>
-<a class="gocard" href="#boka"><span class="face" aria-hidden="true"><span class="orb" data-lit></span></span><span><b>Boka ett gratis samtal</b><span class="s">Tre korta steg, ungefär två minuter. Vi hör av oss inom en arbetsdag.</span></span><span class="go" aria-hidden="true"><svg><use href="#arr"/></svg></span></a>
-<div class="ways">
-<div><span class="mono">Mejla</span><a class="mail" href="mailto:hej@kantljus.se">hej@kantljus.se</a></div>
-<div><span class="mono">Ring Max</span><a class="mail nw" href="tel:+46709399896">070-939 98 96</a></div>
+<ol class="steps mono" aria-label="Så går det till"><li><b>01</b>Gratis samtal</li><li><b>02</b>Fast pris</li><li><b>03</b>Vi bygger</li><li><b>04</b>Du äger allt</li></ol>
+<div class="ctas">
+<a class="btn pri" href="#boka">Boka ett gratis samtal<svg><use href="#arr"/></svg></a>
+<a class="btn ghost" href="mailto:hej@kantljus.se" aria-label="Mejla hej@kantljus.se"><span class="long">hej@kantljus.se</span><span class="short">Mejla oss</span></a>
 </div>
 </div>
 </section>
@@ -973,6 +1041,7 @@ body{font-size:16px}
 const root = document.documentElement;
 root.classList.add('js');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) document.querySelectorAll('svg').forEach(v => v.pauseAnimations && v.pauseAnimations());
 let current = '';
 
 /* LJUSKÄLLAN. En osynlig lampa sitter där pekaren är (utan mus cirklar den långsamt runt sidan).
@@ -1023,15 +1092,6 @@ menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contain
 document.querySelectorAll('.sheet a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 const navLinks = [...document.querySelectorAll('.links a')];
-
-/* tickern går lite snabbare när man scrollar */
-const track = document.getElementById('track');
-const tickAnim = track && track.getAnimations ? track.getAnimations()[0] : null;
-let boost = 0, prevY = scrollY;
-if (tickAnim && !reduce) {
-  addEventListener('scroll', () => { boost = Math.min(5, boost + Math.abs(scrollY - prevY) / 40); prevY = scrollY; }, { passive: true });
-  (function decay() { boost *= .92; tickAnim.playbackRate = 1 + boost; requestAnimationFrame(decay); })();
-}
 
 /* bokning: tre steg, en sammanfattning som uppdateras och ärlig skickning */
 const form = document.getElementById('form');
